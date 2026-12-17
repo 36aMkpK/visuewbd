@@ -5,45 +5,41 @@
   <title>Դիտել օնլայն — KINO KA</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0c1016" />
-  <link rel="shortcut icon" href="favicon.ico" />
-  <link href="assets/hdrezka/css/common.css" type="text/css" rel="stylesheet" />
-  <link href="assets/hdrezka/css/styles.css" type="text/css" rel="stylesheet" />
-  <link href="assets/hdrezka/css/engine.css" type="text/css" rel="stylesheet" />
-  <link href="assets/hdrezka/css/fontawesome.css" type="text/css" rel="stylesheet" />
-  <link href="assets/hdrezka/css/styles-support.css" type="text/css" rel="stylesheet" media="screen and (min-width: 1220px)" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link href="/assets/hdrezka/css/common.css" type="text/css" rel="stylesheet" />
+  <link href="/assets/hdrezka/css/styles.css" type="text/css" rel="stylesheet" />
+  <link href="/assets/hdrezka/css/engine.css" type="text/css" rel="stylesheet" />
+  <link href="/assets/hdrezka/css/fontawesome.css" type="text/css" rel="stylesheet" />
+  <link href="/assets/hdrezka/css/styles-support.css" type="text/css" rel="stylesheet" media="screen and (min-width: 1220px)" />
 </head>
 <body id="pmovie">
   <script>
-    function switchLight() {
-      if (localStorage.getItem('theme') === 'light') {
-        document.body.classList.remove('dt-is-active');
-      } else {
-        document.body.classList.add('dt-is-active');
-      }
+    if (localStorage.getItem('theme') === 'light') {
+      document.body.classList.remove('dt-is-active');
+    } else {
+      document.body.classList.add('dt-is-active');
     }
-    switchLight();
   </script>
 
   <div class="wrapper">
     <div class="wrapper-container wrapper-main">
       <header class="header d-flex jc-space-between ai-center hbg">
-        <a href="index.html" class="logo header__logo">
+        <a href="/" class="logo header__logo">
           <div class="logo__title"><span>KINO</span> KA</div>
           <p class="logo__caption">Ֆիլմեր · Սերիալներ · TV</p>
         </a>
         <div class="header__search">
-          <form id="quicksearch" method="get" action="index.html">
+          <form id="quicksearch" method="get" action="/">
             <div class="header__search-box">
               <input id="ajax_search" name="story" placeholder="Փնտրել ֆիլմ կամ սերիալ..." type="text" autocomplete="off" />
               <button type="submit" class="search-btn" aria-label="Փնտրել"><span class="fal fa-search"></span></button>
             </div>
           </form>
         </div>
-        <ul class="theme-toggle" title="Փոխել գույնը">
+        <ul class="theme-toggle" title="Գիշեր / Ցերեկ">
           <li><span class="fal fa-moon"></span></li>
           <li><span class="fal fa-sun"></span></li>
         </ul>
-        <a href="system/runtime/4f9a2c/console/" class="header__btn btn" style="text-decoration:none;"><span class="fal fa-cog"></span><span>Ադմին</span></a>
         <div class="header__btn-menu d-none js-show-mobile-menu"><span class="fal fa-bars"></span></div>
       </header>
 
@@ -51,7 +47,7 @@
         <main class="col-main flex-grow-1">
           <div class="page-padding" id="movie-detail-root">
             <article class="page ignore-select pmovie">
-              <div class="page__subcols js-bg-poster" id="detail-bg" data-imgbg="assets/hdrezka/images/bg.jpg">
+              <div class="page__subcols js-bg-poster" id="detail-bg" data-imgbg="/assets/hdrezka/images/bg.jpg">
                 <header class="page__subcol-header">
                   <h1 id="detail-title">Բեռնվում է...</h1>
                   <div class="pmovie__original-title" id="detail-original"></div>
@@ -62,14 +58,14 @@
                 </header>
                 <div class="page__subcol-side">
                   <div class="pmovie__poster img-fit-cover">
-                    <img id="detail-poster" src="assets/hdrezka/dleimages/no_image.jpg" loading="lazy" alt="Պոստեր" />
+                    <img id="detail-poster" src="/assets/hdrezka/dleimages/no_image.jpg" loading="lazy" alt="Պոստեր" />
                     <div id="detail-badge" class="poster__label blue anim"><span>Ֆիլմ</span><div class="fal fa-camera-movie"></div></div>
                   </div>
                 </div>
                 <div class="page__subcol-ctrl">
                   <div class="bslide__btns d-flex icon-at-right">
                     <button class="bslide__btn-watch js-scroll-to">Դիտել օնլայն</button>
-                    <a href="index.html" class="bslide__btn-trailer" style="display:inline-flex;align-items:center;text-decoration:none;">← Բոլոր ֆիլմերը</a>
+                    <a href="/" class="bslide__btn-trailer" style="display:inline-flex;align-items:center;text-decoration:none;">← Գլխավոր</a>
                   </div>
                 </div>
                 <ul class="page__subcol-info pmovie__header-list" id="detail-info-list"></ul>
@@ -96,16 +92,17 @@
 
       <footer class="footer d-flex ai-center">
         <div class="footer__text flex-grow-1">© 2026 KINO KA. Ֆիլմեր, սերիալներ և հեռուստաալիքներ օնլայն։</div>
-        <a href="index.html" class="footer__btn btn">Գլխավոր</a>
+        <a href="/" class="footer__btn btn">Գլխավոր</a>
       </footer>
     </div>
   </div>
 
-  <script src="assets/hdrezka/js/kinoka-app.js"></script>
-  <script src="data/movies.js"></script>
-  <script src="data/series.js"></script>
-  <script src="data/channels.js"></script>
+  <script src="/assets/hdrezka/js/kinoka-app.js"></script>
+  <script src="/data/movies.js"></script>
+  <script src="/data/series.js"></script>
+  <script src="/data/channels.js"></script>
+  <script src="/data/watchpages.js"></script>
   <script src="https://code.jquery.com/jquery-3.7.1.min.js" crossorigin="anonymous"></script>
-  <script src="assets/hdrezka/js/libs.js"></script>
+  <script src="/assets/hdrezka/js/libs.js"></script>
 </body>
 </html>

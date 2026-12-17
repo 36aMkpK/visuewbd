@@ -1,13 +1,13 @@
-/* KINO KA — Dynamic Data Bridge for HDRezka4K Static Theme (visuewbd) */
+/* KINO KA — Full HDRezka4K Static Bridge (No Admin Link, No Login, Clean / URLs) */
 (function () {
   "use strict";
   window.dle_skin = "hdrezka";
 
-  var FALLBACK_POSTER = "assets/hdrezka/dleimages/no_image.jpg";
-  var FALLBACK_BG = "assets/hdrezka/images/bg.jpg";
-  var PAGE_SIZE = 20;
+  var FALLBACK_POSTER = "/assets/hdrezka/dleimages/no_image.jpg";
+  var FALLBACK_BG = "/assets/hdrezka/images/bg.jpg";
+  var PAGE_SIZE = 24;
 
-  /* Safe UTF-8 Base64 decoder (works with or without HayerovCodec) */
+  /* Safe UTF-8 Base64 decoder */
   function b64DecodeUtf8(str) {
     if (!str || typeof str !== "string") return "";
     try {
@@ -15,9 +15,7 @@
       var bin = atob(clean);
       var bytes = new Uint8Array(bin.length);
       for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      if (window.TextDecoder) {
-        return new TextDecoder("utf-8").decode(bytes);
-      }
+      if (window.TextDecoder) return new TextDecoder("utf-8").decode(bytes);
       var esc = "";
       for (var j = 0; j < bytes.length; j++) {
         esc += "%" + ("00" + bytes[j].toString(16)).slice(-2);
@@ -45,7 +43,6 @@
     }
   }
 
-  /* Ensure HayerovCodec exists before data/*.js scripts execute */
   if (!window.HayerovCodec) {
     window.HayerovCodec = {
       decodeJSON: decodeJSON,
@@ -56,9 +53,7 @@
   function pickText(val) {
     if (!val) return "";
     if (typeof val === "string") return val.trim();
-    if (typeof val === "object") {
-      return String(val.hy || val.ru || val.en || "").trim();
-    }
+    if (typeof val === "object") return String(val.hy || val.ru || val.en || "").trim();
     return String(val).trim();
   }
 
@@ -66,9 +61,8 @@
     var p = String(primary || "").trim();
     var r = String(remote || "").trim();
     if (p) {
-      // Fix accidental leading slash for relative repo paths when running under subpath
-      if (p.indexOf("http://") === 0 || p.indexOf("https://") === 0 || p.indexOf("data:") === 0) return p;
-      return p.replace(/^\/+/, "");
+      if (p.indexOf("http://") === 0 || p.indexOf("https://") === 0 || p.indexOf("data:") === 0 || p.indexOf("/") === 0) return p;
+      return "/" + p.replace(/^\/+/, "");
     }
     if (r) return r;
     return fallback || FALLBACK_POSTER;
@@ -87,9 +81,7 @@
     if (!parts || !Array.isArray(parts.chunks) || !Array.isArray(parts.order)) return "";
     try {
       var out = new Array(parts.chunks.length);
-      for (var i = 0; i < parts.order.length; i++) {
-        out[i] = parts.chunks[parts.order[i]] || "";
-      }
+      for (var i = 0; i < parts.order.length; i++) out[i] = parts.chunks[parts.order[i]] || "";
       return b64DecodeUtf8(out.join(""));
     } catch (e) {
       return "";
@@ -97,20 +89,59 @@
   }
 
   function extractIframeUrl(raw) {
-    var s = b64DecodeUtf8(raw);
-    if (!s) return "";
-    var trimmed = s.trim();
-    if (trimmed.indexOf("http://") === 0 || trimmed.indexOf("https://") === 0 || trimmed.indexOf("//") === 0) {
-      return trimmed;
+    if (!raw) return "";
+    var s = raw;
+    if (typeof raw === "string" && raw.indexOf("http") !== 0 && raw.indexOf("//") !== 0 && raw.indexOf("<") === -1) {
+      s = b64DecodeUtf8(raw) || raw;
     }
+    var trimmed = String(s).trim();
+    if (trimmed.indexOf("http://") === 0 || trimmed.indexOf("https://") === 0 || trimmed.indexOf("//") === 0) return trimmed;
     var m = trimmed.match(/src=["']([^"']+)["']/i);
     return m ? m[1] : "";
+  }
+
+  /* Strip index.html from browser URL cleanly */
+  function cleanHomeUrl() {
+    try {
+      if (window.location.pathname.endsWith("/index.html")) {
+        var newPath = window.location.pathname.replace(/\/index\.html$/, "/") || "/";
+        window.history.replaceState(null, "", newPath + window.location.search + window.location.hash);
+      }
+    } catch (e) {}
+  }
+
+  /* Reliable Dark/Light toggle */
+  window.switchLight = function () {
+    var mode = localStorage.getItem("theme");
+    if (mode === "light") {
+      document.body.classList.remove("dt-is-active");
+    } else {
+      document.body.classList.add("dt-is-active");
+    }
+  };
+
+  function bindThemeToggle() {
+    document.querySelectorAll(".theme-toggle").forEach(function (el) {
+      if (el.getAttribute("data-bound")) return;
+      el.setAttribute("data-bound", "1");
+      el.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        var cur = localStorage.getItem("theme");
+        if (cur === "light") {
+          localStorage.setItem("theme", "dark");
+        } else {
+          localStorage.setItem("theme", "light");
+        }
+        window.switchLight();
+      }, true);
+    });
   }
 
   function normalizeData() {
     var items = [];
 
-    // Movies
+    // 1. Movies
     var movies = Array.isArray(window.HAYEROV_MOVIES) ? window.HAYEROV_MOVIES : [];
     movies.forEach(function (m, idx) {
       if (!m || m.status === "draft") return;
@@ -125,6 +156,7 @@
         badgeClass: "blue",
         badgeIcon: "fa-camera-movie",
         slug: slug,
+        token: m.pageToken ? String(m.pageToken) : "",
         title: title,
         originalTitle: m.originalTitle || (m.title && m.title.en) || "",
         year: m.year ? String(m.year) : "",
@@ -144,11 +176,11 @@
         episodesLabel: "",
         landingUrl: m.landingUrl || "",
         showOnHome: m.showOnHome !== false,
-        href: "movie.html?type=movie&slug=" + encodeURIComponent(slug)
+        href: "/movie.html?type=movie&slug=" + encodeURIComponent(slug)
       });
     });
 
-    // Series
+    // 2. Series
     var series = Array.isArray(window.HAYEROV_SERIES) && window.HAYEROV_SERIES.length
       ? window.HAYEROV_SERIES
       : decodeJSON(window.HAYEROV_SERIES_B64);
@@ -170,6 +202,7 @@
         badgeClass: "red",
         badgeIcon: "fa-popcorn",
         slug: slug,
+        token: s.pageToken ? String(s.pageToken) : "",
         title: title,
         originalTitle: s.originalTitle || "",
         year: s.year ? String(s.year) : "",
@@ -190,11 +223,11 @@
         episodesLabel: epLabel,
         landingUrl: s.landingUrl || "",
         showOnHome: s.showOnHome !== false,
-        href: "movie.html?type=series&slug=" + encodeURIComponent(slug)
+        href: "/movie.html?type=series&slug=" + encodeURIComponent(slug)
       });
     });
 
-    // Channels
+    // 3. TV Channels
     var channels = Array.isArray(window.HAYEROV_CHANNELS) && window.HAYEROV_CHANNELS.length
       ? window.HAYEROV_CHANNELS
       : decodeJSON(window.HAYEROV_CHANNELS_B64);
@@ -202,13 +235,14 @@
       if (!c) return;
       var title = pickText(c.title) || c.slug || ("Ալիք " + (idx + 1));
       var slug = c.slug || String(c.id || idx);
-      var playerHref = c.playerUrl ? c.playerUrl.replace(/^\/+/, "") : ("movie.html?type=channel&slug=" + encodeURIComponent(slug));
+      var playerHref = c.playerUrl ? ("/" + c.playerUrl.replace(/^\/+/, "")) : ("/movie.html?type=channel&slug=" + encodeURIComponent(slug));
       items.push({
         type: "channel",
         typeLabel: "TV",
         badgeClass: "green",
         badgeIcon: "fa-tv",
         slug: slug,
+        token: "",
         title: title,
         originalTitle: "",
         year: "LIVE",
@@ -234,6 +268,46 @@
       });
     });
 
+    // 4. Secret Telegram Watch Pages (loaded only on movie.html if requested via ?type=watch&slug=...)
+    var rawWatch = window.HAYEROV_WATCHPAGES;
+    if (!rawWatch && window.HAYEROV_WATCHPAGES_B64) {
+      rawWatch = decodeJSON(window.HAYEROV_WATCHPAGES_B64);
+    }
+    var watchArr = Array.isArray(rawWatch) ? rawWatch : [];
+    watchArr.forEach(function (w, idx) {
+      if (!w) return;
+      var wSlug = w.slug || w.token || w.id || String(idx);
+      var wTitle = pickText(w.title) || wSlug;
+      items.push({
+        type: "watch",
+        typeLabel: "Դիտել",
+        badgeClass: "blue",
+        badgeIcon: "fa-play",
+        slug: String(wSlug),
+        token: w.token ? String(w.token) : "",
+        title: wTitle,
+        originalTitle: w.originalTitle || "",
+        year: w.year ? String(w.year) : "",
+        duration: w.duration || "",
+        genre: pickText(w.genre),
+        genresList: [],
+        country: pickText(w.country),
+        director: w.director || "",
+        actors: Array.isArray(w.actors) ? w.actors : [],
+        description: pickText(w.description),
+        poster: pickImage(w.poster, w.remotePoster, FALLBACK_POSTER),
+        remotePoster: w.remotePoster || "",
+        wide: pickImage(w.wideBanner || w.poster, w.remoteWide || w.remotePoster, FALLBACK_BG),
+        quality: w.quality || "HD",
+        iframeUrl: extractIframeUrl(w.iframeB64 || w.iframe || w.url || w.embedUrl),
+        episodesList: Array.isArray(w.episodesList) ? w.episodesList : [],
+        episodesLabel: "",
+        landingUrl: "",
+        showOnHome: false,
+        href: "/movie.html?type=watch&slug=" + encodeURIComponent(String(wSlug))
+      });
+    });
+
     return items;
   }
 
@@ -250,38 +324,6 @@
         }
       });
     });
-  }
-
-  /* Trailer modal (works without jQuery UI dialog) */
-  function initTrailerModal() {
-    document.addEventListener("click", function (e) {
-      var trigger = e.target.closest(".js-show-trailer");
-      if (!trigger) return;
-      e.preventDefault();
-      e.stopImmediatePropagation();
-      var rawUrl = trigger.getAttribute("data-trl") || "";
-      var match = rawUrl.match(/(?:v=|youtu\.be\/|embed\/)([A-Za-z0-9_-]{6,})/);
-      var videoId = match ? match[1] : "";
-      if (!videoId) return;
-
-      var existing = document.getElementById("hdr-trailer-modal");
-      if (existing) existing.remove();
-
-      var modal = document.createElement("div");
-      modal.id = "hdr-trailer-modal";
-      modal.style.cssText =
-        "position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.86);display:flex;align-items:center;justify-content:center;padding:20px;";
-      modal.innerHTML =
-        '<div style="position:relative;width:100%;max-width:860px;background:#0c1016;border-radius:10px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6);">' +
-        '<button type="button" aria-label="Close" style="position:absolute;top:10px;right:12px;z-index:2;background:#222;color:#fff;border:0;border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:18px;">&times;</button>' +
-        '<div style="position:relative;padding-top:56.25%;">' +
-        '<iframe src="https://www.youtube.com/embed/' + escHtml(videoId) + '?autoplay=1" style="position:absolute;inset:0;width:100%;height:100%;border:0;" allowfullscreen allow="autoplay; encrypted-media"></iframe>' +
-        '</div></div>';
-      modal.addEventListener("click", function (ev) {
-        if (ev.target === modal || ev.target.closest("button")) modal.remove();
-      });
-      document.body.appendChild(modal);
-    }, true);
   }
 
   function renderCard(item) {
@@ -313,6 +355,9 @@
     var grid = document.getElementById("movie-grid");
     if (!grid) return;
 
+    // Exclude secret watch pages from public home grid
+    var publicItems = allItems.filter(function (i) { return i.type !== "watch"; });
+
     var sliderEl = document.getElementById("owl-big");
     var upcomingEl = document.getElementById("sidebar-upcoming");
     var updatesEl = document.getElementById("sidebar-updates");
@@ -326,9 +371,9 @@
     var paginationEl = document.getElementById("pagination");
     var sectTitleEl = document.getElementById("section-title");
 
-    // Populate Genres
+    // Genres
     var genreSet = {};
-    allItems.forEach(function (it) {
+    publicItems.forEach(function (it) {
       if (it.type === "channel") return;
       it.genresList.forEach(function (g) {
         if (g && g.length < 28) genreSet[g] = true;
@@ -346,9 +391,9 @@
       }).join("");
     }
 
-    // Populate Slider (top 5 movies/series)
-    var featured = allItems.filter(function (i) { return (i.type === "movie" || i.type === "series") && i.showOnHome; }).slice(0, 5);
-    if (!featured.length) featured = allItems.filter(function (i) { return i.type !== "channel"; }).slice(0, 5);
+    // Slider
+    var featured = publicItems.filter(function (i) { return (i.type === "movie" || i.type === "series") && i.showOnHome; }).slice(0, 5);
+    if (!featured.length) featured = publicItems.filter(function (i) { return i.type !== "channel"; }).slice(0, 5);
     if (sliderEl && featured.length) {
       sliderEl.innerHTML = featured.map(function (it) {
         var bgFallback = it.remotePoster ? ' data-fallback="' + escHtml(it.remotePoster) + '"' : "";
@@ -368,9 +413,9 @@
       bindImgFallbacks(sliderEl);
     }
 
-    // Populate Left Sidebar: Movies highlight
+    // Left sidebar: Movies
     if (upcomingEl) {
-      var sideMovies = allItems.filter(function (i) { return i.type === "movie"; }).slice(0, 6);
+      var sideMovies = publicItems.filter(function (i) { return i.type === "movie"; }).slice(0, 6);
       upcomingEl.innerHTML = sideMovies.map(function (it) {
         return (
           '<a class="popular d-flex ai-center" href="' + escHtml(it.href) + '">' +
@@ -385,9 +430,9 @@
       bindImgFallbacks(upcomingEl);
     }
 
-    // Populate Right Sidebar: Series Updates
+    // Right sidebar: Series
     if (updatesEl) {
-      var sideSeries = allItems.filter(function (i) { return i.type === "series"; }).slice(0, 10);
+      var sideSeries = publicItems.filter(function (i) { return i.type === "series"; }).slice(0, 12);
       updatesEl.innerHTML = sideSeries.length
         ? sideSeries.map(function (it) {
             return (
@@ -400,9 +445,9 @@
         : '<div style="padding:10px;opacity:.7;font-size:13px;">Սերիալներ դեռ չկան</div>';
     }
 
-    // Populate Right Sidebar: TV Channels
+    // Right sidebar: TV Channels
     if (channelsEl) {
-      var sideChannels = allItems.filter(function (i) { return i.type === "channel"; }).slice(0, 8);
+      var sideChannels = publicItems.filter(function (i) { return i.type === "channel"; }).slice(0, 12);
       channelsEl.innerHTML = sideChannels.map(function (it) {
         return (
           '<a class="popular d-flex ai-center" href="' + escHtml(it.href) + '">' +
@@ -417,11 +462,10 @@
       bindImgFallbacks(channelsEl);
     }
 
-    // State & filtering
     var state = { type: "", genre: "", yearFrom: 0, q: "", page: 1 };
 
     function renderGrid() {
-      var filtered = allItems.filter(function (it) {
+      var filtered = publicItems.filter(function (it) {
         if (state.type && it.type !== state.type) return false;
         if (state.genre && it.genre.toLowerCase().indexOf(state.genre.toLowerCase()) === -1) return false;
         if (state.yearFrom > 0) {
@@ -469,7 +513,6 @@
       }
     }
 
-    // Bind Controls
     if (searchForm) {
       searchForm.addEventListener("submit", function (e) {
         e.preventDefault();
@@ -549,7 +592,6 @@
       }
     });
 
-    // Support URL params on index.html?type=series&q=...
     var params = new URLSearchParams(window.location.search);
     if (params.get("type")) {
       state.type = params.get("type");
@@ -563,24 +605,26 @@
     renderGrid();
   }
 
-  /* ================== MOVIE / SERIES / CHANNEL PAGE ================== */
+  /* ================== MOVIE / SERIES / CHANNEL / SECRET WATCH PAGE ================== */
   function initMoviePage(allItems) {
     var root = document.getElementById("movie-detail-root");
     if (!root) return;
 
     var params = new URLSearchParams(window.location.search);
     var reqType = params.get("type") || "";
-    var reqSlug = params.get("slug") || "";
+    var reqSlug = params.get("slug") || params.get("id") || params.get("token") || "";
 
     var item = allItems.find(function (it) {
-      return (!reqType || it.type === reqType) && it.slug === reqSlug;
+      return (!reqType || it.type === reqType) && (it.slug === reqSlug || (it.token && it.token === reqSlug));
     });
     if (!item && reqSlug) {
-      item = allItems.find(function (it) { return it.slug === reqSlug; });
+      item = allItems.find(function (it) {
+        return it.slug === reqSlug || (it.token && it.token === reqSlug);
+      });
     }
-    if (!item) item = allItems[0];
+    if (!item) item = allItems.find(function (it) { return it.type !== "watch"; }) || allItems[0];
     if (!item) {
-      root.innerHTML = '<div style="padding:40px;text-align:center;">Տվյալներ չեն գտնվել։ <a href="index.html">Վերադառնալ գլխավոր</a></div>';
+      root.innerHTML = '<div style="padding:40px;text-align:center;">Տվյալներ չեն գտնվել։ <a href="/">Վերադառնալ գլխավոր</a></div>';
       return;
     }
 
@@ -639,12 +683,12 @@
         playerFrame.removeAttribute("src");
         var extraMsg = item.telegramUrl
           ? '<a class="btn" href="' + escHtml(item.telegramUrl) + '" target="_blank" rel="noopener">Դիտել Telegram-ում</a>'
-          : (item.landingUrl ? '<a class="btn" href="' + escHtml(item.landingUrl.replace(/^\/+/, "")) + '">Բացել նվագարկչի էջը</a>' : 'Այս տեսանյութի նվագարկիչը դեռ կցված չէ։');
+          : (item.landingUrl ? '<a class="btn" href="' + escHtml("/" + item.landingUrl.replace(/^\/+/, "")) + '">Բացել նվագարկչի էջը</a>' : 'Այս տեսանյութի նվագարկիչը դեռ կցված չէ։');
         playerWrap.innerHTML = '<div style="padding:36px 20px;text-align:center;">' + extraMsg + '</div>';
       }
     }
 
-    if (item.type === "series" && item.episodesList && item.episodesList.length > 0) {
+    if (item.episodesList && item.episodesList.length > 0) {
       if (epWrap) {
         epWrap.style.display = "";
         epWrap.innerHTML = '<div style="display:flex;flex-wrap:wrap;gap:8px;padding:12px;">' +
@@ -670,7 +714,7 @@
 
     if (relatedEl) {
       var rel = allItems.filter(function (it) {
-        return it.slug !== item.slug && it.type === item.type;
+        return it.type !== "watch" && it.slug !== item.slug && it.type === item.type;
       }).slice(0, 6);
       relatedEl.innerHTML = rel.map(renderCard).join("");
       bindImgFallbacks(relatedEl);
@@ -680,7 +724,9 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    initTrailerModal();
+    cleanHomeUrl();
+    window.switchLight();
+    bindThemeToggle();
     var allItems = normalizeData();
     initIndexPage(allItems);
     initMoviePage(allItems);

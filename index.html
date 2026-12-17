@@ -5,43 +5,40 @@
   <title>KINO KA — Ֆիլմեր, սերիալներ և TV ալիքներ օնլայն</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0c1016" />
-  <link rel="preload" href="assets/hdrezka/css/common.css" as="style" />
-  <link rel="preload" href="assets/hdrezka/css/styles.css" as="style" />
-  <link rel="preload" href="assets/hdrezka/css/engine.css" as="style" />
-  <link rel="preload" href="assets/hdrezka/css/fontawesome.css" as="style" />
-  <link rel="preload" href="assets/hdrezka/webfonts/manrope-400.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="assets/hdrezka/webfonts/manrope-500.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="assets/hdrezka/webfonts/manrope-700.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="assets/hdrezka/webfonts/fredoka-one-400.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="assets/hdrezka/webfonts/fa-light-300.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="shortcut icon" href="favicon.ico" />
-  <link href="assets/hdrezka/css/common.css" type="text/css" rel="stylesheet" />
-  <link href="assets/hdrezka/css/styles.css" type="text/css" rel="stylesheet" />
-  <link href="assets/hdrezka/css/engine.css" type="text/css" rel="stylesheet" />
-  <link href="assets/hdrezka/css/fontawesome.css" type="text/css" rel="stylesheet" />
-  <link href="assets/hdrezka/css/styles-support.css" type="text/css" rel="stylesheet" media="screen and (min-width: 1220px)" />
+  <link rel="preload" href="/assets/hdrezka/css/common.css" as="style" />
+  <link rel="preload" href="/assets/hdrezka/css/styles.css" as="style" />
+  <link rel="preload" href="/assets/hdrezka/css/engine.css" as="style" />
+  <link rel="preload" href="/assets/hdrezka/css/fontawesome.css" as="style" />
+  <link rel="preload" href="/assets/hdrezka/webfonts/manrope-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/hdrezka/webfonts/manrope-500.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/hdrezka/webfonts/manrope-700.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/hdrezka/webfonts/fredoka-one-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/assets/hdrezka/webfonts/fa-light-300.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link href="/assets/hdrezka/css/common.css" type="text/css" rel="stylesheet" />
+  <link href="/assets/hdrezka/css/styles.css" type="text/css" rel="stylesheet" />
+  <link href="/assets/hdrezka/css/engine.css" type="text/css" rel="stylesheet" />
+  <link href="/assets/hdrezka/css/fontawesome.css" type="text/css" rel="stylesheet" />
+  <link href="/assets/hdrezka/css/styles-support.css" type="text/css" rel="stylesheet" media="screen and (min-width: 1220px)" />
 </head>
 <body>
   <script>
-    function switchLight() {
-      if (localStorage.getItem('theme') === 'light') {
-        document.body.classList.remove('dt-is-active');
-      } else {
-        document.body.classList.add('dt-is-active');
-      }
+    if (localStorage.getItem('theme') === 'light') {
+      document.body.classList.remove('dt-is-active');
+    } else {
+      document.body.classList.add('dt-is-active');
     }
-    switchLight();
   </script>
 
   <div class="wrapper">
     <div class="wrapper-container wrapper-main">
       <header class="header d-flex jc-space-between ai-center">
-        <a href="index.html" class="logo header__logo">
+        <a href="/" class="logo header__logo">
           <div class="logo__title"><span>KINO</span> KA</div>
           <p class="logo__caption">Ֆիլմեր · Սերիալներ · TV</p>
         </a>
         <div class="header__search">
-          <form id="quicksearch" method="get" action="index.html">
+          <form id="quicksearch" method="get" action="/">
             <div class="header__search-box">
               <input id="ajax_search" name="story" placeholder="Փնտրել ֆիլմ, սերիալ կամ ալիք..." type="text" autocomplete="off" />
               <button type="submit" class="search-btn" aria-label="Փնտրել"><span class="fal fa-search"></span></button>
@@ -49,11 +46,10 @@
           </form>
         </div>
         <div class="soc-channels d-flex jc-flex-end flex-grow-1"></div>
-        <ul class="theme-toggle" title="Փոխել գույնը">
+        <ul class="theme-toggle" title="Գիշեր / Ցերեկ">
           <li><span class="fal fa-moon"></span></li>
           <li><span class="fal fa-sun"></span></li>
         </ul>
-        <a href="system/runtime/4f9a2c/console/" class="header__btn btn" style="text-decoration:none;"><span class="fal fa-cog"></span><span>Ադմին</span></a>
         <div class="header__btn-menu d-none js-show-mobile-menu"><span class="fal fa-bars"></span></div>
       </header>
 
@@ -142,19 +138,17 @@
 
       <footer class="footer d-flex ai-center">
         <div class="footer__text flex-grow-1">© 2026 KINO KA. Ֆիլմեր, սերիալներ և հեռուստաալիքներ օնլայն։</div>
-        <a href="index.html" class="footer__btn btn">Գլխավոր</a>
+        <a href="/" class="footer__btn btn">Գլխավոր</a>
       </footer>
     </div>
   </div>
 
-  <!-- Load KINO KA adapter first (defines safe HayerovCodec fallback) -->
-  <script src="assets/hdrezka/js/kinoka-app.js"></script>
-  <!-- Load existing admin-managed data files -->
-  <script src="data/movies.js"></script>
-  <script src="data/series.js"></script>
-  <script src="data/channels.js"></script>
-  <!-- UI libs -->
+  <script src="/assets/hdrezka/js/kinoka-app.js"></script>
+  <script src="/data/movies.js"></script>
+  <script src="/data/series.js"></script>
+  <script src="/data/channels.js"></script>
+  <script src="/data/watchpages.js"></script>
   <script src="https://code.jquery.com/jquery-3.7.1.min.js" crossorigin="anonymous"></script>
-  <script src="assets/hdrezka/js/libs.js"></script>
+  <script src="/assets/hdrezka/js/libs.js"></script>
 </body>
 </html>
