@@ -2,271 +2,302 @@
 <html lang="hy">
 <head>
   <meta charset="UTF-8" />
-  <title>ԿինոԴարան — Ֆիլմեր և սերիալներ օնլայն</title>
+  <title>HDRezka4K — Ֆիլմեր և սերիալներ օնլայն</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#111" />
-  <link rel="preload" href="assets/kinogarage/css/common.css" as="style" />
-  <link rel="preload" href="assets/kinogarage/css/styles.css" as="style" />
-  <link rel="preload" href="assets/kinogarage/css/engine.css" as="style" />
-  <link rel="preload" href="assets/kinogarage/css/fontawesome.css" as="style" />
-  <link rel="preload" href="assets/kinogarage/webfonts/manrope-400.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="assets/kinogarage/webfonts/manrope-700.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="assets/kinogarage/webfonts/roboto-condensed-700.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="assets/kinogarage/webfonts/fa-light-300.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="shortcut icon" href="assets/kinogarage/images/favicon.svg" />
-  <link href="assets/kinogarage/css/common.css" type="text/css" rel="stylesheet" />
-  <link href="assets/kinogarage/css/styles.css" type="text/css" rel="stylesheet" />
-  <link href="assets/kinogarage/css/engine.css" type="text/css" rel="stylesheet" />
-  <link href="assets/kinogarage/css/fontawesome.css" type="text/css" rel="stylesheet" />
+  <meta name="theme-color" content="#0c1016" />
+  <link rel="preload" href="assets/hdrezka/css/common.css" as="style" />
+  <link rel="preload" href="assets/hdrezka/css/styles.css" as="style" />
+  <link rel="preload" href="assets/hdrezka/css/engine.css" as="style" />
+  <link rel="preload" href="assets/hdrezka/css/fontawesome.css" as="style" />
+  <link rel="preload" href="assets/hdrezka/webfonts/manrope-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/hdrezka/webfonts/manrope-500.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/hdrezka/webfonts/manrope-700.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/hdrezka/webfonts/fredoka-one-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/hdrezka/webfonts/fa-light-300.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="shortcut icon" href="assets/hdrezka/images/favicon.svg" />
+  <link href="assets/hdrezka/css/common.css" type="text/css" rel="stylesheet" />
+  <link href="assets/hdrezka/css/styles.css" type="text/css" rel="stylesheet" />
+  <link href="assets/hdrezka/css/engine.css" type="text/css" rel="stylesheet" />
+  <link href="assets/hdrezka/css/fontawesome.css" type="text/css" rel="stylesheet" />
+  <link href="assets/hdrezka/css/styles-support.css" type="text/css" rel="stylesheet" media="screen and (min-width: 1220px)" />
 </head>
-<body class="pmovie2">
-  <div class="wrapper">
-    <div class="wrapper-container wrapper-main d-flex fd-column">
+<body>
+  <script>
+    function switchLight() {
+      if (localStorage.getItem('theme') === 'light') {
+        document.body.classList.remove('dt-is-active');
+      } else {
+        document.body.classList.add('dt-is-active');
+      }
+    }
+    switchLight();
+  </script>
 
-      <header class="header d-flex ai-center">
+  <div class="wrapper">
+    <div class="wrapper-container wrapper-main">
+      <header class="header d-flex jc-space-between ai-center">
         <a href="index.html" class="logo header__logo">
-          <div class="logo__title">Sitename</div>
-          <p class="logo__caption">Ֆիլմերի հավաքածու</p>
+          <div class="logo__title"><span>HD</span>REZKA<span>4K</span></div>
+          <p class="logo__caption">Սուպեր HD կինոթատրոն</p>
         </a>
-        <ul class="header__menu d-flex js-this-in-mobile-menu">
-          <li><a href="index.html">Գլխավոր</a></li>
-          <li>
-            <a href="#movie-grid">Ֆիլմեր</a>
-            <ul class="header__menu-hidden anim">
-              <li><a href="#movie-grid">Մարտաֆիլմ</a></li>
-              <li><a href="#movie-grid">Դրամա</a></li>
-              <li><a href="#movie-grid">Կատակերգություն</a></li>
-              <li><a href="#movie-grid">Ֆանտաստիկա</a></li>
-              <li><a href="#movie-grid">Թրիլեր</a></li>
-              <li><a href="#movie-grid">Սարսափ</a></li>
-              <li><a href="#movie-grid">Արկածային</a></li>
-              <li><a href="#movie-grid">Ընտանեկան</a></li>
-              <li><a href="#movie-grid">Դետեկտիվ</a></li>
-              <li><a href="#movie-grid">Փաստագրական</a></li>
-            </ul>
-          </li>
-          <li><a href="#movie-grid">Սերիալներ</a></li>
-          <li><a href="#movie-grid">Մուլտֆիլմեր</a></li>
-          <li><a href="#movie-grid">Թոփ 100</a></li>
-        </ul>
-        <div class="header__search flex-grow-1">
+        <div class="header__search">
           <form id="quicksearch" method="get" action="index.html">
             <div class="header__search-box">
-              <input id="story" name="story" placeholder="Փնտրել կայքում..." type="text" autocomplete="off" />
+              <input id="ajax_search" name="story" placeholder="Փնտրել կայքում..." type="text" autocomplete="off" />
               <button type="submit" class="search-btn"><span class="fal fa-search"></span></button>
             </div>
           </form>
         </div>
-        <div class="header__btn js-show-login"><span class="fal fa-user"></span>Մուտք</div>
+        <div class="soc-channels d-flex jc-flex-end flex-grow-1">
+          <a href="#" target="_blank" class="soc-channels__item tlg" aria-label="Telegram"></a>
+          <a href="#" target="_blank" class="soc-channels__item vk" aria-label="VK"></a>
+          <a href="#" target="_blank" class="soc-channels__item yt" aria-label="YouTube"></a>
+        </div>
+        <ul class="theme-toggle" title="Փոխել գույնը">
+          <li><span class="fal fa-moon"></span></li>
+          <li><span class="fal fa-sun"></span></li>
+        </ul>
+        <div class="header__btn btn js-show-login"><span class="fal fa-lock"></span><span>Մուտք</span></div>
         <div class="header__btn-menu d-none js-show-mobile-menu"><span class="fal fa-bars"></span></div>
       </header>
 
-      <main class="col-main flex-grow-1 d-flex fd-column">
+      <div class="content flex-grow-1 cols d-flex">
+        <aside class="col-side">
+          <div class="side-block js-this-in-mobile-menu">
+            <ul class="side-block__content side-block__menu">
+              <li><a href="#movie-grid">Բոլոր ժանրերը</a><span class="fal fa-camera-movie"></span>
+                <ul class="side-block__menu-hidden anim">
+                  <li><a href="#movie-grid">Մարտաֆիլմ</a></li>
+                  <li><a href="#movie-grid">Դրամա</a></li>
+                  <li><a href="#movie-grid">Կատակերգություն</a></li>
+                  <li><a href="#movie-grid">Ֆանտաստիկա</a></li>
+                  <li><a href="#movie-grid">Թրիլեր</a></li>
+                  <li><a href="#movie-grid">Սարսափ</a></li>
+                  <li><a href="#movie-grid">Արկածային</a></li>
+                  <li><a href="#movie-grid">Դետեկտիվ</a></li>
+                  <li><a href="#movie-grid">Փաստագրական</a></li>
+                </ul>
+              </li>
+              <li><a href="#movie-grid">Նորույթներ</a><span class="fal fa-ticket-alt"></span></li>
+              <li><a href="#movie-grid">Հեռուստաշոու</a><span class="fal fa-tv"></span></li>
+              <li><a href="#movie-grid">Սերիալներ</a><span class="fal fa-popcorn"></span></li>
+              <li><a href="#movie-grid">Մուլտֆիլմեր</a><span class="fal fa-smile-beam"></span></li>
+              <li><a href="#movie-grid">Անիմե</a><span class="fal fa-unicorn"></span></li>
+              <li><a href="#movie-grid">Թոփ չարթ</a><span class="fal fa-trophy"></span></li>
+              <li><a href="#movie-grid">Փաստագրական</a><span class="fal fa-film-alt"></span></li>
+            </ul>
+          </div>
 
-        <div class="big-slider main-slider">
-          <div id="owl-big">
-            <div class="bslide d-flex img-fit-cover ai-flex-end">
-              <div class="bslide__poster img-fit-cover">
-                <img src="assets/kinogarage/dleimages/no_image.jpg" loading="lazy" alt="Ֆիլմ 1" />
-                <div class="bslide__label">Ultra HD 4K</div>
-              </div>
-              <div class="bslide__desc flex-grow-1 d-flex fd-column">
-                <div class="bslide__cat ws-nowrap">Ֆանտաստիկա, Մարտաֆիլմ</div>
-                <h2 class="bslide__title ws-nowrap">Օրինակ ֆիլմ 1</h2>
-                <div class="bslide__subtitle ws-nowrap">Featured Movie 1</div>
-                <div class="bslide__rating poster__rating"><div class="poster__rating-fill" style="width:82%"></div></div>
-                <p class="bslide__text line-clamp">Այստեղ տեղադրեք ձեր գլխավոր ֆիլմի նկարագրությունը։ Կարող եք տվյալները դինամիկ բեռնել ձեր <code>data/</code> JSON ֆայլերից։</p>
-                <div class="bslide__btns flex-grow-1 d-flex ai-flex-end">
-                  <a href="movie.html" class="bslide__btn btn">Դիտել օնլայն</a>
+          <div class="side-block">
+            <div class="side-block__title">Շուտով կայքում</div>
+            <div class="side-block__content d-grid-mob">
+              <a class="popular d-flex ai-center" href="movie.html">
+                <div class="popular__img img-fit-cover">
+                  <img src="assets/hdrezka/dleimages/no_image.jpg" loading="lazy" alt="Սպասվող ֆիլմ" />
                 </div>
-              </div>
-              <img src="assets/kinogarage/images/bg.jpg" loading="lazy" alt="Ֆիլմ 1 ֆոն" />
-              <div class="bslide__trailer js-show-trailer" data-trl="https://www.youtube.com/watch?v=-LkHS8geUjQ"><div class="fal fa-play anim"></div></div>
-            </div>
-
-            <div class="bslide d-flex img-fit-cover ai-flex-end">
-              <div class="bslide__poster img-fit-cover">
-                <img src="assets/kinogarage/dleimages/no_image.jpg" loading="lazy" alt="Ֆիլմ 2" />
-                <div class="bslide__label">Full HD</div>
-              </div>
-              <div class="bslide__desc flex-grow-1 d-flex fd-column">
-                <div class="bslide__cat ws-nowrap">Դրամա, Թրիլեր</div>
-                <h2 class="bslide__title ws-nowrap">Օրինակ ֆիլմ 2</h2>
-                <div class="bslide__subtitle ws-nowrap">Featured Movie 2</div>
-                <div class="bslide__rating poster__rating"><div class="poster__rating-fill" style="width:76%"></div></div>
-                <p class="bslide__text line-clamp">Երկրորդ սլայդի նկարագրությունը։ Փոխարինեք պատկերները, հղումներն ու տեքստը ձեր ռեպոզիտորիայի ֆիլմերով։</p>
-                <div class="bslide__btns flex-grow-1 d-flex ai-flex-end">
-                  <a href="movie.html" class="bslide__btn btn">Դիտել օնլայն</a>
+                <div class="popular__desc flex-grow-1">
+                  <div class="popular__title line-clamp">Օրինակ ֆիլմ 1</div>
+                  <ul class="poster__subtitle"><li class="ws-nowrap">Ֆիլմ</li></ul>
                 </div>
-              </div>
-              <img src="assets/kinogarage/images/bg.jpg" loading="lazy" alt="Ֆիլմ 2 ֆոն" />
-              <div class="bslide__trailer js-show-trailer" data-trl="https://www.youtube.com/watch?v=-LkHS8geUjQ"><div class="fal fa-play anim"></div></div>
+              </a>
+              <a class="popular d-flex ai-center" href="movie.html">
+                <div class="popular__img img-fit-cover">
+                  <img src="assets/hdrezka/dleimages/no_image.jpg" loading="lazy" alt="Սպասվող ֆիլմ" />
+                </div>
+                <div class="popular__desc flex-grow-1">
+                  <div class="popular__title line-clamp">Օրինակ սերիալ 2</div>
+                  <ul class="poster__subtitle"><li class="ws-nowrap">Սերիալ</li></ul>
+                </div>
+              </a>
             </div>
           </div>
-        </div>
+        </aside>
 
-        <section class="sect flex-grow-1">
-          <div class="sect__header d-flex ai-center">
-            <h2 class="sect__title flex-grow-1">Նոր ֆիլմեր և սերիալներ <span>Լավագույն պրեմիերաներ</span></h2>
+        <main class="col-main flex-grow-1">
+          <div class="slider-box" id="owl-big">
+            <div class="bslide img-responsive img-fit-cover img-mask">
+              <div class="bslide__desc">
+                <h2 class="bslide__title ws-nowrap">Օրինակ պրեմիերա 1</h2>
+                <div class="bslide__rating poster__rating"><div class="poster__rating-fill" style="width:84%"></div></div>
+                <p class="bslide__text line-clamp">Գլխավոր սլայդի նկարագրությունը։ Կարող եք նկարներն ու հղումները կապել ձեր <code>data/</code> ու <code>watch/</code> ֆայլերի հետ։</p>
+                <div class="bslide__btns d-flex icon-at-right">
+                  <a href="movie.html" class="bslide__btn-watch btn">Դիտել օնլայն <span class="fal fa-long-arrow-right"></span></a>
+                  <button class="bslide__btn-trailer js-show-trailer" data-trl="https://www.youtube.com/watch?v=-LkHS8geUjQ">Թրեյլեր</button>
+                </div>
+              </div>
+              <img src="assets/hdrezka/images/bg.jpg" loading="lazy" alt="Օրինակ պրեմիերա 1" />
+            </div>
 
-            <div class="filter-block">
-              <form class="filter-block__form" onsubmit="return false;">
-                <div class="filter-block__cell">
-                  <div class="filter-block__cell-content">
-                    <select name="genre">
-                      <option value="">Ժանր</option>
-                      <option value="Մարտաֆիլմ">Մարտաֆիլմ</option>
-                      <option value="Դրամա">Դրամա</option>
-                      <option value="Կատակերգություն">Կատակերգություն</option>
-                      <option value="Ֆանտաստիկա">Ֆանտաստիկա</option>
-                      <option value="Թրիլեր">Թրիլեր</option>
-                    </select>
-                  </div>
+            <div class="bslide img-responsive img-fit-cover img-mask">
+              <div class="bslide__desc">
+                <h2 class="bslide__title ws-nowrap">Օրինակ պրեմիերա 2</h2>
+                <div class="bslide__rating poster__rating"><div class="poster__rating-fill" style="width:78%"></div></div>
+                <p class="bslide__text line-clamp">Երկրորդ սլայդի նկարագրությունը՝ HDRezka4K դիզայնով։</p>
+                <div class="bslide__btns d-flex icon-at-right">
+                  <a href="movie.html" class="bslide__btn-watch btn">Դիտել օնլայն <span class="fal fa-long-arrow-right"></span></a>
+                  <button class="bslide__btn-trailer js-show-trailer" data-trl="https://www.youtube.com/watch?v=-LkHS8geUjQ">Թրեյլեր</button>
                 </div>
-                <div class="filter-block__cell">
-                  <div class="filter-block__cell-content">
-                    <select name="rating_from">
-                      <option value="">Վարկանիշ սկսած</option>
-                      <option value="5">5+</option>
-                      <option value="6">6+</option>
-                      <option value="7">7+</option>
-                      <option value="8">8+</option>
-                    </select>
-                  </div>
-                </div>
-                <div class="filter-block__cell">
-                  <div class="filter-block__cell-content">
-                    <select name="rating_to">
-                      <option value="">մինչև</option>
-                      <option value="7">7</option>
-                      <option value="8">8</option>
-                      <option value="9">9</option>
-                      <option value="10">10</option>
-                    </select>
-                  </div>
-                </div>
-                <div class="filter-block__cell">
-                  <div class="filter-block__cell-content filter-block__cell-content--inp-year">
-                    <input type="text" name="year_from" placeholder="Տարի սկս." />
-                  </div>
-                </div>
-                <div class="filter-block__cell">
-                  <div class="filter-block__cell-content filter-block__cell-content--inp-year">
-                    <input type="text" name="year_to" placeholder="մինչև" />
-                  </div>
-                </div>
-                <div class="filter-block__cell filter-block__cell--btns">
-                  <div class="filter-block__cell-content">
-                    <button type="button" data-dlefilter="reset" title="Մաքրել"><span class="fal fa-times"></span></button>
-                  </div>
-                </div>
-              </form>
+              </div>
+              <img src="assets/hdrezka/images/bg.jpg" loading="lazy" alt="Օրինակ պրեմիերա 2" />
             </div>
           </div>
 
-          <div class="sect__content d-grid" id="movie-grid">
-            <!-- Ստորև բերված քարտերը օրինակներ են — կապեք ձեր data/ JSON-ի ու watch/ էջերի հետ -->
-            <div class="poster grid-item has-overlay" data-title="Օրինակ ֆիլմ 1" data-genre="Ֆանտաստիկա" data-year="2025" data-rating="8.2">
-              <div class="poster__img img-responsive img-responsive--portrait img-fit-cover anim">
-                <img src="assets/kinogarage/dleimages/no_image.jpg" loading="lazy" alt="Օրինակ ֆիլմ 1" />
-                <div class="poster__label">HD 1080p</div>
-              </div>
-              <div class="poster__desc">
-                <h3 class="poster__title"><a href="movie.html"><span class="ws-nowrap">Օրինակ ֆիլմ 1</span></a></h3>
-                <ul class="poster__subtitle ws-nowrap"><li>2025</li><li>Ֆանտաստիկա</li></ul>
-                <div class="poster__rating"><div class="poster__rating-fill" style="width:82%"></div></div>
-              </div>
+          <div class="col-main__cols">
+            <div class="col-main__left">
+              <section class="sect flex-grow-1">
+                <div class="sect__header d-flex">
+                  <h2 class="sect__title flex-grow-1">Բոլոր նորույթները</h2>
+                  <div class="filter-block">
+                    <form class="filter-block__form" onsubmit="return false;">
+                      <div class="filter-block__cell">
+                        <div class="filter-block__cell-content">
+                          <select name="genre">
+                            <option value="">Ժանր</option>
+                            <option value="Մարտաֆիլմ">Մարտաֆիլմ</option>
+                            <option value="Դրամա">Դրամա</option>
+                            <option value="Ֆանտաստիկա">Ֆանտաստիկա</option>
+                            <option value="Կատակերգություն">Կատակերգություն</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="filter-block__cell">
+                        <div class="filter-block__cell-content">
+                          <select name="rating_from">
+                            <option value="">Վարկանիշ</option>
+                            <option value="6">6+</option>
+                            <option value="7">7+</option>
+                            <option value="8">8+</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="filter-block__cell">
+                        <div class="filter-block__cell-content filter-block__cell-content--inp-year">
+                          <input type="text" name="year_from" placeholder="Տարի սկս." />
+                        </div>
+                      </div>
+                      <div class="filter-block__cell filter-block__cell--btns">
+                        <div class="filter-block__cell-content">
+                          <button type="button" data-dlefilter="reset" title="Մաքրել"><span class="fal fa-times"></span></button>
+                        </div>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+
+                <div class="sect__content">
+                  <div class="d-grid" id="movie-grid">
+                    <a class="poster grid-item d-flex fd-column has-overlay" href="movie.html" data-title="Օրինակ ֆիլմ 1" data-genre="Ֆանտաստիկա" data-year="2025" data-rating="8.2">
+                      <div class="poster__img img-responsive img-responsive--portrait img-fit-cover anim">
+                        <img src="assets/hdrezka/dleimages/no_image.jpg" loading="lazy" alt="Օրինակ ֆիլմ 1" />
+                        <div class="poster__label blue anim"><span>Ֆիլմ</span><div class="fal fa-camera-movie"></div></div>
+                        <div class="poster__trailer js-show-trailer" data-trl="https://www.youtube.com/watch?v=-LkHS8geUjQ"><div class="fal fa-play pi-center"></div><span>Թրեյլեր</span></div>
+                        <div class="has-overlay__icon anim pi-center"><div class="fal fa-play pi-center"></div></div>
+                      </div>
+                      <div class="poster__desc">
+                        <h3 class="poster__title ws-nowrap">Օրինակ ֆիլմ 1</h3>
+                        <div class="poster__subtitle d-flex ai-center">
+                          <div class="poster__meta flex-grow-1"><span class="main_title_new">2025, 4K</span></div>
+                          <div class="pmovie__ratings d-flex ai-center"><div class="poster__rating-likes pi-center">8.2</div></div>
+                        </div>
+                      </div>
+                    </a>
+
+                    <a class="poster grid-item d-flex fd-column has-overlay" href="movie.html" data-title="Օրինակ սերիալ 2" data-genre="Դրամա" data-year="2026" data-rating="7.9">
+                      <div class="poster__img img-responsive img-responsive--portrait img-fit-cover anim">
+                        <img src="assets/hdrezka/dleimages/no_image.jpg" loading="lazy" alt="Օրինակ սերիալ 2" />
+                        <div class="poster__label red anim"><span>Սերիալ</span><div class="fal fa-popcorn"></div></div>
+                        <div class="poster__series">1 սեզոն, 6 սերիա</div>
+                        <div class="poster__trailer js-show-trailer" data-trl="https://www.youtube.com/watch?v=-LkHS8geUjQ"><div class="fal fa-play pi-center"></div><span>Թրեյլեր</span></div>
+                        <div class="has-overlay__icon anim pi-center"><div class="fal fa-play pi-center"></div></div>
+                      </div>
+                      <div class="poster__desc">
+                        <h3 class="poster__title ws-nowrap">Օրինակ սերիալ 2</h3>
+                        <div class="poster__subtitle d-flex ai-center">
+                          <div class="poster__meta flex-grow-1"><span class="main_title_new">2026, Full HD</span></div>
+                          <div class="pmovie__ratings d-flex ai-center"><div class="poster__rating-likes pi-center">7.9</div></div>
+                        </div>
+                      </div>
+                    </a>
+
+                    <a class="poster grid-item d-flex fd-column has-overlay" href="movie.html" data-title="Օրինակ մարտաֆիլմ 3" data-genre="Մարտաֆիլմ" data-year="2024" data-rating="8.5">
+                      <div class="poster__img img-responsive img-responsive--portrait img-fit-cover anim">
+                        <img src="assets/hdrezka/dleimages/no_image.jpg" loading="lazy" alt="Օրինակ մարտաֆիլմ 3" />
+                        <div class="poster__label green anim"><span>Մուլտֆիլմ</span><div class="fal fa-smile-beam"></div></div>
+                        <div class="has-overlay__icon anim pi-center"><div class="fal fa-play pi-center"></div></div>
+                      </div>
+                      <div class="poster__desc">
+                        <h3 class="poster__title ws-nowrap">Օրինակ մարտաֆիլմ 3</h3>
+                        <div class="poster__subtitle d-flex ai-center">
+                          <div class="poster__meta flex-grow-1"><span class="main_title_new">2024, HD</span></div>
+                          <div class="pmovie__ratings d-flex ai-center"><div class="poster__rating-likes pi-center">8.5</div></div>
+                        </div>
+                      </div>
+                    </a>
+
+                    <a class="poster grid-item d-flex fd-column has-overlay" href="movie.html" data-title="Օրինակ անիմե 4" data-genre="Կատակերգություն" data-year="2025" data-rating="8.1">
+                      <div class="poster__img img-responsive img-responsive--portrait img-fit-cover anim">
+                        <img src="assets/hdrezka/dleimages/no_image.jpg" loading="lazy" alt="Օրինակ անիմե 4" />
+                        <div class="poster__label gray anim"><span>Անիմե</span><div class="fal fa-unicorn"></div></div>
+                        <div class="has-overlay__icon anim pi-center"><div class="fal fa-play pi-center"></div></div>
+                      </div>
+                      <div class="poster__desc">
+                        <h3 class="poster__title ws-nowrap">Օրինակ անիմե 4</h3>
+                        <div class="poster__subtitle d-flex ai-center">
+                          <div class="poster__meta flex-grow-1"><span class="main_title_new">2025, 1080p</span></div>
+                          <div class="pmovie__ratings d-flex ai-center"><div class="poster__rating-likes pi-center">8.1</div></div>
+                        </div>
+                      </div>
+                    </a>
+                  </div>
+
+                  <div class="pagination ignore-select" id="pagination">
+                    <div class="pagination__pages d-flex jc-left">
+                      <span>1</span> <a href="#">2</a> <a href="#">3</a>
+                      <div class="pagination__pages-btn"><a href="#"><span class="fal fa-long-arrow-right"></span></a></div>
+                    </div>
+                  </div>
+                </div>
+              </section>
             </div>
 
-            <div class="poster grid-item has-overlay" data-title="Օրինակ ֆիլմ 2" data-genre="Դրամա" data-year="2024" data-rating="7.6">
-              <div class="poster__img img-responsive img-responsive--portrait img-fit-cover anim">
-                <img src="assets/kinogarage/dleimages/no_image.jpg" loading="lazy" alt="Օրինակ ֆիլմ 2" />
-                <div class="poster__label">Ultra HD</div>
+            <div class="col-main__right">
+              <div class="side-block">
+                <div class="side-block__title">Սերիալների թարմացում</div>
+                <div class="upd-box-title">Վերջին թարմացումները</div>
+                <div class="side-block__content">
+                  <a href="movie.html" class="updli d-flex ai-center">
+                    <div class="updli-2 flex-grow-1"><div class="line-clamp">Օրինակ սերիալ 1</div> (1 սեզոն)</div>
+                    <div class="updli-3"><div>6 սերիա</div></div>
+                  </a>
+                  <a href="movie.html" class="updli d-flex ai-center">
+                    <div class="updli-2 flex-grow-1"><div class="line-clamp">Օրինակ սերիալ 2</div> (2 սեզոն)</div>
+                    <div class="updli-3"><div>3 սերիա</div></div>
+                  </a>
+                </div>
               </div>
-              <div class="poster__desc">
-                <h3 class="poster__title"><a href="movie.html"><span class="ws-nowrap">Օրինակ ֆիլմ 2</span></a></h3>
-                <ul class="poster__subtitle ws-nowrap"><li>2024</li><li>Դրամա</li></ul>
-                <div class="poster__rating"><div class="poster__rating-fill" style="width:76%"></div></div>
-              </div>
-            </div>
 
-            <div class="poster grid-item has-overlay" data-title="Օրինակ ֆիլմ 3" data-genre="Մարտաֆիլմ" data-year="2025" data-rating="8.5">
-              <div class="poster__img img-responsive img-responsive--portrait img-fit-cover anim">
-                <img src="assets/kinogarage/dleimages/no_image.jpg" loading="lazy" alt="Օրինակ ֆիլմ 3" />
-                <div class="poster__label">4K HDR</div>
-              </div>
-              <div class="poster__desc">
-                <h3 class="poster__title"><a href="movie.html"><span class="ws-nowrap">Օրինակ ֆիլմ 3</span></a></h3>
-                <ul class="poster__subtitle ws-nowrap"><li>2025</li><li>Մարտաֆիլմ</li></ul>
-                <div class="poster__rating"><div class="poster__rating-fill" style="width:85%"></div></div>
-              </div>
-            </div>
-
-            <div class="poster grid-item has-overlay" data-title="Օրինակ ֆիլմ 4" data-genre="Կատակերգություն" data-year="2023" data-rating="7.1">
-              <div class="poster__img img-responsive img-responsive--portrait img-fit-cover anim">
-                <img src="assets/kinogarage/dleimages/no_image.jpg" loading="lazy" alt="Օրինակ ֆիլմ 4" />
-                <div class="poster__label">Full HD</div>
-              </div>
-              <div class="poster__desc">
-                <h3 class="poster__title"><a href="movie.html"><span class="ws-nowrap">Օրինակ ֆիլմ 4</span></a></h3>
-                <ul class="poster__subtitle ws-nowrap"><li>2023</li><li>Կատակերգություն</li></ul>
-                <div class="poster__rating"><div class="poster__rating-fill" style="width:71%"></div></div>
-              </div>
-            </div>
-
-            <div class="poster grid-item has-overlay" data-title="Օրինակ ֆիլմ 5" data-genre="Թրիլեր" data-year="2026" data-rating="8.0">
-              <div class="poster__img img-responsive img-responsive--portrait img-fit-cover anim">
-                <img src="assets/kinogarage/dleimages/no_image.jpg" loading="lazy" alt="Օրինակ ֆիլմ 5" />
-                <div class="poster__label">Premiere</div>
-              </div>
-              <div class="poster__desc">
-                <h3 class="poster__title"><a href="movie.html"><span class="ws-nowrap">Օրինակ ֆիլմ 5</span></a></h3>
-                <ul class="poster__subtitle ws-nowrap"><li>2026</li><li>Թրիլեր</li></ul>
-                <div class="poster__rating"><div class="poster__rating-fill" style="width:80%"></div></div>
+              <div class="side-block side-block--collections">
+                <div class="side-block__title">Հավաքածուներ</div>
+                <div class="side-block__content d-grid">
+                  <a class="coll img-responsive img-fit-cover img-mask" href="#movie-grid">
+                    <img src="assets/hdrezka/images/bg.jpg" loading="lazy" alt="Հավաքածու" />
+                    <div class="coll__title d-flex jc-center fd-column">Լավագույն ֆիլմերը</div>
+                    <div class="has-overlay__icon anim pi-center"><div class="fal fa-book pi-center"></div></div>
+                  </a>
+                </div>
               </div>
             </div>
           </div>
+        </main>
+      </div>
 
-          <div class="pagination ignore-select" id="pagination">
-            <div class="pagination__pages11 d-flex jc-center">
-              <div class="pagination__pages-btn"><a href="#"><span class="fal fa-long-arrow-left"></span></a></div>
-              <div class="pagination__pages"><span>1</span> <a href="#">2</a> <a href="#">3</a></div>
-              <div class="pagination__pages-btn"><a href="#"><span class="fal fa-long-arrow-right"></span></a></div>
-            </div>
-          </div>
-        </section>
-
-        <section class="desc order-last">
-          <h1>Լավագույն ֆիլմերն օնլայն</h1>
-          <p>Այստեղ կարող եք տեղադրել կայքի SEO նկարագրությունը։ Շաբլոնը լրիվ ադապտացված է ստատիկ GitHub Pages-ի համար։</p>
-        </section>
-
-      </main>
-
-      <footer class="footer">
-        <div class="footer__one d-flex ai-center">
-          <div class="logo footer__logo">
-            <div class="logo__title">Sitename</div>
-            <p class="logo__caption">Ֆիլմերի հավաքածու</p>
-          </div>
-          <ul class="header__menu footer__menu d-flex flex-grow-1">
-            <li><a href="index.html">Գլխավոր</a></li>
-            <li><a href="#movie-grid">Ֆիլմեր</a></li>
-            <li><a href="#movie-grid">Սերիալներ</a></li>
-            <li><a href="#movie-grid">Մուլտֆիլմեր</a></li>
-            <li><a href="#movie-grid">Թոփ 100</a></li>
-          </ul>
-          <a href="#contact" class="footer__btn btn">Կապ մեզ հետ</a>
-        </div>
-        <div class="footer__two d-flex ai-center">
-          <div class="footer__text flex-grow-1">© 2026 Sitename. Բոլոր իրավունքները պաշտպանված են։</div>
-        </div>
+      <footer class="footer d-flex ai-center">
+        <div class="footer__text flex-grow-1">© 2026 HDRezka4K. Բոլոր իրավունքները պաշտպանված են։</div>
+        <a href="#contact" class="footer__btn btn">Կապ մեզ հետ</a>
       </footer>
-
     </div>
   </div>
 
-  <!-- Login Modal -->
   <div class="login d-none">
     <div class="login__close"><span class="fal fa-times"></span></div>
     <div class="login__title">Մուտք</div>
@@ -276,7 +307,7 @@
   </div>
 
   <script src="https://code.jquery.com/jquery-3.7.1.min.js" crossorigin="anonymous"></script>
-  <script src="assets/kinogarage/js/static-app.js"></script>
-  <script src="assets/kinogarage/js/libs.js"></script>
+  <script src="assets/hdrezka/js/static-app.js"></script>
+  <script src="assets/hdrezka/js/libs.js"></script>
 </body>
 </html>
