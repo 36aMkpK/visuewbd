@@ -679,60 +679,170 @@
       infoListEl.innerHTML = rows.join("");
     }
 
+    var _activeHls = null;
+    var _activePlyr = null;
+
+    function destroyActivePlayer() {
+      if (_activeHls) {
+        try { _activeHls.destroy(); } catch (err) {}
+        _activeHls = null;
+      }
+      if (_activePlyr) {
+        try { _activePlyr.destroy(); } catch (err) {}
+        _activePlyr = null;
+      }
+    }
+
+    function ensureCss(id, href) {
+      if (document.getElementById(id)) return;
+      var link = document.createElement("link");
+      link.id = id;
+      link.rel = "stylesheet";
+      link.href = href;
+      document.head.appendChild(link);
+    }
+
+    function ensureScript(src, isReady, cb) {
+      if (isReady()) {
+        cb(true);
+        return;
+      }
+      var existing = document.querySelector('script[src="' + src + '"]');
+      if (existing) {
+        existing.addEventListener("load", function () { cb(isReady()); });
+        existing.addEventListener("error", function () { cb(false); });
+        return;
+      }
+      var s = document.createElement("script");
+      s.src = src;
+      s.async = true;
+      s.onload = function () { cb(isReady()); };
+      s.onerror = function () { cb(false); };
+      document.head.appendChild(s);
+    }
+
     function showPlayerMessage(msg) {
       if (!playerWrap) return;
+      destroyActivePlayer();
       playerWrap.innerHTML =
-        '<div style="padding:48px 20px;text-align:center;background:#0c1016;color:#d6dde8;border-radius:8px;min-height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;">' +
-        '<div class="fal fa-tv" style="font-size:34px;opacity:.6;"></div>' +
-        '<div style="font-size:15px;max-width:440px;line-height:1.5;">' + escHtml(msg) + '</div>' +
+        '<div style="padding:48px 20px;text-align:center;background:linear-gradient(145deg,#0c1016,#151b26);color:#d6dde8;border-radius:10px;min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;box-shadow:0 12px 32px rgba(0,0,0,0.4);">' +
+        '<div class="fal fa-tv" style="font-size:36px;color:#ff5722;opacity:.85;"></div>' +
+        '<div style="font-size:15px;max-width:460px;line-height:1.55;">' + escHtml(msg) + '</div>' +
         '</div>';
     }
 
     function playHlsStream(streamUrl) {
       if (!playerWrap) return;
+      destroyActivePlayer();
       if (!streamUrl) {
         showPlayerMessage("Այս ալիքի հեռարձակման հղումը ժամանակավորապես հասանելի չէ։");
         return;
       }
-      playerWrap.innerHTML = '<div class="video-inside video-responsive"><video id="kinoka-hls-video" controls autoplay playsinline></video></div>';
+
+      var isLive = item.type === "channel";
+      var posterAttr = item.poster ? ' poster="' + escHtml(item.poster) + '"' : '';
+      var badgeHtml = isLive ? '<span class="kinoka-live-badge">LIVE</span>' : '';
+      playerWrap.innerHTML =
+        '<div class="kinoka-plyr-wrap">' +
+        badgeHtml +
+        '<video id="kinoka-hls-video" controls autoplay playsinline' + posterAttr + '></video>' +
+        '</div>';
+
       var video = document.getElementById("kinoka-hls-video");
       if (!video) return;
-      video.addEventListener("error", function () {
-        showPlayerMessage("Հեռարձակումը չի բեռնվում (հնարավոր է աղբյուրը սահմանափակում է այս դոմեյնից մուտքը)։");
-      });
-      if (video.canPlayType("application/vnd.apple.mpegurl")) {
-        video.src = streamUrl;
-        video.play().catch(function () {});
-        return;
-      }
-      function attachHls() {
-        if (window.Hls && window.Hls.isSupported()) {
-          var hls = new window.Hls();
-          hls.loadSource(streamUrl);
-          hls.attachMedia(video);
-          hls.on(window.Hls.Events.MANIFEST_PARSED, function () {
-            video.play().catch(function () {});
-          });
-          hls.on(window.Hls.Events.ERROR, function (ev, data) {
-            if (data && data.fatal) {
-              showPlayerMessage("Հեռարձակումը չի բեռնվում (սերվերը մերժել է մուտքը կամ հղումը փակ է)։");
-            }
-          });
-        } else {
-          showPlayerMessage("Ձեր բրաուզերը չի աջակցում այս ուղիղ եթերի նվագարկմանը։");
-        }
-      }
-      if (window.Hls) {
-        attachHls();
-      } else {
-        var s = document.createElement("script");
-        s.src = "https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js";
-        s.onload = attachHls;
-        s.onerror = function () {
-          showPlayerMessage("Չհաջողվեց բեռնել նվագարկիչը։ Փորձեք թարմացնել էջը։");
+
+      ensureCss("kinoka-plyr-css", "https://cdn.plyr.io/3.8.5/plyr.css");
+
+      var controlsList = isLive
+        ? ["play-large", "play", "mute", "volume", "settings", "pip", "airplay", "fullscreen"]
+        : ["play-large", "rewind", "play", "fast-forward", "progress", "current-time", "duration", "mute", "volume", "settings", "pip", "airplay", "fullscreen"];
+
+      function initPlyr(hlsInstance, availableQualities) {
+        if (!window.Plyr || !document.getElementById("kinoka-hls-video")) return;
+        var opts = {
+          controls: controlsList,
+          settings: availableQualities && availableQualities.length > 1 ? ["quality", "speed"] : ["speed"],
+          autoplay: true,
+          resetOnEnd: false,
+          tooltips: { controls: true, seek: true },
+          i18n: {
+            play: "Նվագարկել",
+            pause: "Դադար",
+            mute: "Անջատել ձայնը",
+            unmute: "Միացնել ձայնը",
+            enterFullscreen: "Լիաէկրան",
+            exitFullscreen: "Դուրս գալ լիաէկրանից",
+            settings: "Կարգավորումներ",
+            quality: "Որակ",
+            speed: "Արագություն",
+            normal: "Սովորական",
+            pip: "PIP",
+            qualityLabel: { 0: "Auto" }
+          }
         };
-        document.head.appendChild(s);
+        if (hlsInstance && availableQualities && availableQualities.length > 1) {
+          opts.quality = {
+            default: 0,
+            options: availableQualities,
+            forced: true,
+            onChange: function (newQuality) {
+              if (!hlsInstance) return;
+              if (newQuality === 0) {
+                hlsInstance.currentLevel = -1;
+              } else {
+                hlsInstance.levels.forEach(function (lvl, idx) {
+                  if (lvl.height === newQuality) hlsInstance.currentLevel = idx;
+                });
+              }
+            }
+          };
+        }
+        try {
+          _activePlyr = new window.Plyr(video, opts);
+        } catch (err) {}
       }
+
+      video.addEventListener("error", function () {
+        if (!video.src || _activeHls) return;
+        showPlayerMessage("Հեռարձակումը չի բեռնվում (հնարավոր է սերվերը սահմանափակում է այս դոմեյնից մուտքը)։");
+      });
+
+      var canNativeHls = video.canPlayType("application/vnd.apple.mpegurl");
+
+      ensureScript("https://cdn.plyr.io/3.8.5/plyr.polyfilled.js", function () { return !!window.Plyr; }, function () {
+        ensureScript("https://cdn.jsdelivr.net/npm/hls.js@1.7.4/dist/hls.min.js", function () { return !!window.Hls; }, function (hasHls) {
+          if (hasHls && window.Hls.isSupported()) {
+            var hls = new window.Hls({ enableWorker: true, lowLatencyMode: isLive });
+            _activeHls = hls;
+            hls.loadSource(streamUrl);
+            hls.attachMedia(video);
+            hls.on(window.Hls.Events.MANIFEST_PARSED, function () {
+              var qualities = [0];
+              if (hls.levels && hls.levels.length) {
+                hls.levels.forEach(function (lvl) {
+                  if (lvl.height && qualities.indexOf(lvl.height) === -1) {
+                    qualities.push(lvl.height);
+                  }
+                });
+                qualities.sort(function (a, b) { return a === 0 ? -1 : (b === 0 ? 1 : b - a); });
+              }
+              initPlyr(hls, qualities);
+              video.play().catch(function () {});
+            });
+            hls.on(window.Hls.Events.ERROR, function (ev, data) {
+              if (data && data.fatal) {
+                showPlayerMessage("Հեռարձակումը չի բեռնվում (սերվերը մերժել է մուտքը կամ հղումը փակ է)։");
+              }
+            });
+          } else if (canNativeHls) {
+            video.src = streamUrl;
+            initPlyr(null, []);
+            video.play().catch(function () {});
+          } else {
+            showPlayerMessage("Ձեր բրաուզերը չի աջակցում այս ուղիղ եթերի նվագարկմանը։");
+          }
+        });
+      });
     }
 
     function setPlayerUrl(url) {
