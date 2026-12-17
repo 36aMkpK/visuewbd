@@ -262,7 +262,7 @@
         remotePoster: c.remotePoster || "",
         wide: pickImage(c.logo, c.remotePoster, FALLBACK_BG),
         quality: c.quality || "HD",
-        iframeUrl: playerHref,
+        iframeUrl: "",
         streamUrl: decodeStreamParts(c.streamParts),
         episodesList: [],
         episodesLabel: "Ուղիղ եթեր",
@@ -679,26 +679,47 @@
       infoListEl.innerHTML = rows.join("");
     }
 
-    function playHlsStream(m3u8Url) {
+    function showPlayerMessage(msg) {
       if (!playerWrap) return;
+      playerWrap.innerHTML =
+        '<div style="padding:48px 20px;text-align:center;background:#0c1016;color:#d6dde8;border-radius:8px;min-height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;">' +
+        '<div class="fal fa-tv" style="font-size:34px;opacity:.6;"></div>' +
+        '<div style="font-size:15px;max-width:440px;line-height:1.5;">' + escHtml(msg) + '</div>' +
+        '</div>';
+    }
+
+    function playHlsStream(streamUrl) {
+      if (!playerWrap) return;
+      if (!streamUrl) {
+        showPlayerMessage("Այս ալիքի հեռարձակման հղումը ժամանակավորապես հասանելի չէ։");
+        return;
+      }
       playerWrap.innerHTML = '<div class="video-inside video-responsive"><video id="kinoka-hls-video" controls autoplay playsinline></video></div>';
       var video = document.getElementById("kinoka-hls-video");
       if (!video) return;
+      video.addEventListener("error", function () {
+        showPlayerMessage("Հեռարձակումը չի բեռնվում (հնարավոր է աղբյուրը սահմանափակում է այս դոմեյնից մուտքը)։");
+      });
       if (video.canPlayType("application/vnd.apple.mpegurl")) {
-        video.src = m3u8Url;
+        video.src = streamUrl;
         video.play().catch(function () {});
         return;
       }
       function attachHls() {
         if (window.Hls && window.Hls.isSupported()) {
           var hls = new window.Hls();
-          hls.loadSource(m3u8Url);
+          hls.loadSource(streamUrl);
           hls.attachMedia(video);
           hls.on(window.Hls.Events.MANIFEST_PARSED, function () {
             video.play().catch(function () {});
           });
+          hls.on(window.Hls.Events.ERROR, function (ev, data) {
+            if (data && data.fatal) {
+              showPlayerMessage("Հեռարձակումը չի բեռնվում (սերվերը մերժել է մուտքը կամ հղումը փակ է)։");
+            }
+          });
         } else {
-          playerWrap.innerHTML = '<div style="padding:30px;text-align:center;"><a class="btn" href="' + escHtml(item.landingUrl || m3u8Url) + '">Բացել ուղիղ եթերը</a></div>';
+          showPlayerMessage("Ձեր բրաուզերը չի աջակցում այս ուղիղ եթերի նվագարկմանը։");
         }
       }
       if (window.Hls) {
@@ -707,15 +728,18 @@
         var s = document.createElement("script");
         s.src = "https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js";
         s.onload = attachHls;
-        s.onerror = attachHls;
+        s.onerror = function () {
+          showPlayerMessage("Չհաջողվեց բեռնել նվագարկիչը։ Փորձեք թարմացնել էջը։");
+        };
         document.head.appendChild(s);
       }
     }
 
     function setPlayerUrl(url) {
       if (!playerWrap) return;
-      if (item.type === "channel" && item.streamUrl && item.streamUrl.indexOf(".m3u8") !== -1) {
-        playHlsStream(item.streamUrl);
+      if (item.type === "channel") {
+        // NEVER embed old /pages/channels/*.html Hayerov TV page inside an iframe
+        playHlsStream(item.streamUrl || "");
         return;
       }
       if (url && url.indexOf(".m3u8") !== -1) {
@@ -727,12 +751,10 @@
         playerWrap.style.display = "";
       } else if (item.streamUrl) {
         playHlsStream(item.streamUrl);
+      } else if (item.telegramUrl) {
+        playerWrap.innerHTML = '<div style="padding:36px 20px;text-align:center;"><a class="btn" href="' + escHtml(item.telegramUrl) + '" target="_blank" rel="noopener">Դիտել Telegram-ում</a></div>';
       } else {
-        if (playerFrame) playerFrame.removeAttribute("src");
-        var extraMsg = item.telegramUrl
-          ? '<a class="btn" href="' + escHtml(item.telegramUrl) + '" target="_blank" rel="noopener">Դիտել Telegram-ում</a>'
-          : (item.landingUrl ? '<a class="btn" href="' + escHtml("/" + item.landingUrl.replace(/^\/+/, "")) + '">Բացել նվագարկչի էջը</a>' : 'Այս տեսանյութի նվագարկիչը դեռ կցված չէ։');
-        playerWrap.innerHTML = '<div style="padding:36px 20px;text-align:center;">' + extraMsg + '</div>';
+        showPlayerMessage("Այս տեսանյութի նվագարկիչը դեռ կցված չէ։");
       }
     }
 
