@@ -1,0 +1,114 @@
+/* KINO KA — Header & Slider Layout Fix (Desktop + Mobile) */
+.header {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  height: auto !important;
+  min-height: 70px !important;
+  padding: 12px 20px !important;
+  background-color: var(--bg-dark, #121720) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  z-index: 40 !important;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+
+body:not(.dt-is-active) .header {
+  background-color: #ffffff !important;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+/* Remove negative margin that pulled slider underneath the header */
+.slider-box {
+  margin-top: 0 !important;
+  position: relative;
+  z-index: 1;
+  background-color: #0c1016;
+}
+
+.bslide {
+  position: relative;
+  overflow: hidden;
+}
+
+.bslide > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.bslide::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg, rgba(12, 16, 22, 0.88) 0%, rgba(12, 16, 22, 0.55) 55%, rgba(12, 16, 22, 0.25) 100%);
+  pointer-events: none;
+}
+
+.bslide__desc {
+  position: relative;
+  z-index: 2;
+}
+
+.owl-dots {
+  position: relative;
+  z-index: 3;
+}
+
+/* Mobile polish */
+@media screen and (max-width: 760px) {
+  .header {
+    padding: 12px 14px !important;
+    min-height: auto !important;
+  }
+  .header__search {
+    order: 3;
+    width: 100% !important;
+    flex: 1 1 100% !important;
+    margin: 4px 0 0 0 !important;
+  }
+  .header__logo {
+    margin-right: auto;
+  }
+  .slider-box {
+    margin-top: 0 !important;
+  }
+  .bslide {
+    height: 300px !important;
+    min-height: 280px !important;
+  }
+  .bslide__desc {
+    padding: 20px 16px !important;
+    max-width: 100% !important;
+  }
+  .bslide__title {
+    font-size: 22px !important;
+    line-height: 1.25 !important;
+  }
+  .bslide__text {
+    font-size: 13px !important;
+    line-height: 1.45 !important;
+  }
+  .sect__header {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 10px;
+  }
+  .filter-block,
+  .filter-block__form {
+    width: 100%;
+  }
+  .filter-block__form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+
+/* Keep theme-toggle crisp */
+.theme-toggle {
+  cursor: pointer;
+}
