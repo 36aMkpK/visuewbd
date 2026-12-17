@@ -269,7 +269,7 @@
         landingUrl: playerHref,
         logoFit: c.logoFit || "contain",
         showOnHome: c.showOnHome !== false,
-        href: playerHref
+        href: "/movie.html?type=channel&slug=" + encodeURIComponent(slug)
       });
     });
 
@@ -679,13 +679,56 @@
       infoListEl.innerHTML = rows.join("");
     }
 
+    function playHlsStream(m3u8Url) {
+      if (!playerWrap) return;
+      playerWrap.innerHTML = '<div class="video-inside video-responsive"><video id="kinoka-hls-video" controls autoplay playsinline></video></div>';
+      var video = document.getElementById("kinoka-hls-video");
+      if (!video) return;
+      if (video.canPlayType("application/vnd.apple.mpegurl")) {
+        video.src = m3u8Url;
+        video.play().catch(function () {});
+        return;
+      }
+      function attachHls() {
+        if (window.Hls && window.Hls.isSupported()) {
+          var hls = new window.Hls();
+          hls.loadSource(m3u8Url);
+          hls.attachMedia(video);
+          hls.on(window.Hls.Events.MANIFEST_PARSED, function () {
+            video.play().catch(function () {});
+          });
+        } else {
+          playerWrap.innerHTML = '<div style="padding:30px;text-align:center;"><a class="btn" href="' + escHtml(item.landingUrl || m3u8Url) + '">Բացել ուղիղ եթերը</a></div>';
+        }
+      }
+      if (window.Hls) {
+        attachHls();
+      } else {
+        var s = document.createElement("script");
+        s.src = "https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js";
+        s.onload = attachHls;
+        s.onerror = attachHls;
+        document.head.appendChild(s);
+      }
+    }
+
     function setPlayerUrl(url) {
-      if (!playerWrap || !playerFrame) return;
-      if (url) {
+      if (!playerWrap) return;
+      if (item.type === "channel" && item.streamUrl && item.streamUrl.indexOf(".m3u8") !== -1) {
+        playHlsStream(item.streamUrl);
+        return;
+      }
+      if (url && url.indexOf(".m3u8") !== -1) {
+        playHlsStream(url);
+        return;
+      }
+      if (url && playerFrame) {
         playerFrame.setAttribute("src", url);
         playerWrap.style.display = "";
+      } else if (item.streamUrl) {
+        playHlsStream(item.streamUrl);
       } else {
-        playerFrame.removeAttribute("src");
+        if (playerFrame) playerFrame.removeAttribute("src");
         var extraMsg = item.telegramUrl
           ? '<a class="btn" href="' + escHtml(item.telegramUrl) + '" target="_blank" rel="noopener">Դիտել Telegram-ում</a>'
           : (item.landingUrl ? '<a class="btn" href="' + escHtml("/" + item.landingUrl.replace(/^\/+/, "")) + '">Բացել նվագարկչի էջը</a>' : 'Այս տեսանյութի նվագարկիչը դեռ կցված չէ։');
