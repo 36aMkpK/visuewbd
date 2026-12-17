@@ -1,48 +1,35 @@
-/* Original HDRezka4K design preserved 100% untouched. Only Plyr/HLS player styling below. */
-.kinoka-plyr-wrap {
+/* Original HDRezka4K design preserved 100% untouched. Only ArtPlayer container styling below. */
+.kinoka-art-wrap {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
   background: #000;
-  border-radius: 10px;
+  border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-  --plyr-color-main: #ff5722;
-  --plyr-video-background: #000;
-  --plyr-menu-background: rgba(18, 22, 30, 0.96);
-  --plyr-menu-color: #f1f5f9;
-  --plyr-menu-border-radius: 8px;
-  --plyr-control-radius: 6px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.52);
 }
-.kinoka-plyr-wrap .plyr,
-.kinoka-plyr-wrap video {
+.kinoka-art-container {
   width: 100%;
   height: 100%;
 }
-.kinoka-plyr-wrap .plyr--video .plyr__control--overlaid {
-  background: rgba(255, 87, 34, 0.92);
-  box-shadow: 0 6px 24px rgba(255, 87, 34, 0.45);
-}
-.kinoka-plyr-wrap .plyr--video .plyr__control--overlaid:hover {
-  background: #ff6e40;
-}
 .kinoka-live-badge {
   position: absolute;
-  top: 12px;
-  left: 12px;
-  z-index: 10;
+  top: 14px;
+  left: 14px;
+  z-index: 25;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 10px;
+  padding: 4px 11px;
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   color: #fff;
-  background: rgba(220, 38, 38, 0.92);
+  background: rgba(229, 9, 20, 0.92);
   border-radius: 999px;
   pointer-events: none;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 2px 12px rgba(229, 9, 20, 0.45);
 }
 .kinoka-live-badge::before {
   content: "";
@@ -50,11 +37,11 @@
   height: 6px;
   border-radius: 50%;
   background: #fff;
-  animation: kinoka-pulse 1.4s ease-in-out infinite;
+  animation: kinoka-live-pulse 1.3s ease-in-out infinite;
 }
-@keyframes kinoka-pulse {
+@keyframes kinoka-live-pulse {
   0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.4; transform: scale(0.8); }
+  50% { opacity: 0.35; transform: scale(0.75); }
 }
 #kinoka-hls-video {
   position: absolute;
