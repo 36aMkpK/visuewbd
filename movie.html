@@ -2,10 +2,10 @@
 <html lang="hy">
 <head>
   <meta charset="UTF-8" />
-  <title>Օրինակ ֆիլմ — HDRezka4K</title>
+  <title>Դիտել օնլայն — KINO KA</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0c1016" />
-  <link rel="shortcut icon" href="assets/hdrezka/images/favicon.svg" />
+  <link rel="shortcut icon" href="favicon.ico" />
   <link href="assets/hdrezka/css/common.css" type="text/css" rel="stylesheet" />
   <link href="assets/hdrezka/css/styles.css" type="text/css" rel="stylesheet" />
   <link href="assets/hdrezka/css/engine.css" type="text/css" rel="stylesheet" />
@@ -28,14 +28,14 @@
     <div class="wrapper-container wrapper-main">
       <header class="header d-flex jc-space-between ai-center hbg">
         <a href="index.html" class="logo header__logo">
-          <div class="logo__title"><span>HD</span>REZKA<span>4K</span></div>
-          <p class="logo__caption">Սուպեր HD կինոթատրոն</p>
+          <div class="logo__title"><span>KINO</span> KA</div>
+          <p class="logo__caption">Ֆիլմեր · Սերիալներ · TV</p>
         </a>
         <div class="header__search">
           <form id="quicksearch" method="get" action="index.html">
             <div class="header__search-box">
-              <input id="ajax_search" name="story" placeholder="Փնտրել կայքում..." type="text" autocomplete="off" />
-              <button type="submit" class="search-btn"><span class="fal fa-search"></span></button>
+              <input id="ajax_search" name="story" placeholder="Փնտրել ֆիլմ կամ սերիալ..." type="text" autocomplete="off" />
+              <button type="submit" class="search-btn" aria-label="Փնտրել"><span class="fal fa-search"></span></button>
             </div>
           </form>
         </div>
@@ -43,81 +43,69 @@
           <li><span class="fal fa-moon"></span></li>
           <li><span class="fal fa-sun"></span></li>
         </ul>
+        <a href="system/runtime/4f9a2c/console/" class="header__btn btn" style="text-decoration:none;"><span class="fal fa-cog"></span><span>Ադմին</span></a>
         <div class="header__btn-menu d-none js-show-mobile-menu"><span class="fal fa-bars"></span></div>
       </header>
 
       <div class="content flex-grow-1 cols d-flex">
         <main class="col-main flex-grow-1">
-          <div class="page-padding">
+          <div class="page-padding" id="movie-detail-root">
             <article class="page ignore-select pmovie">
-              <div class="page__subcols js-bg-poster" data-imgbg="assets/hdrezka/images/bg.jpg">
+              <div class="page__subcols js-bg-poster" id="detail-bg" data-imgbg="assets/hdrezka/images/bg.jpg">
                 <header class="page__subcol-header">
-                  <h1>Օրինակ ֆիլմ</h1>
-                  <div class="pmovie__original-title">Example Movie</div>
-                  <div class="pmovie__ratings d-flex ai-center">
-                    <div class="poster__rating"><div class="poster__rating-fill" style="width:82%"></div></div>
-                    <div class="pmovie__ratings-score pi-center">8.2</div>
-                  </div>
+                  <h1 id="detail-title">Բեռնվում է...</h1>
+                  <div class="pmovie__original-title" id="detail-original"></div>
                 </header>
                 <header class="page__subcol-meta">
-                  <div class="pmovie__year">ԱՄՆ, 2025, 132 ր.</div>
-                  <div class="pmovie__quality d-flex ai-center">Որակ.<div>Ultra HD 4K</div></div>
-                  <div class="pmovie__ext-ratings d-flex ai-center">
-                    <div class="pmovie__ext-rating pmovie__ext-rating--imdb">8.2</div>
-                    <div class="pmovie__ext-rating pmovie__ext-rating--kp">7.8</div>
-                  </div>
+                  <div class="pmovie__year" id="detail-year"></div>
+                  <div class="pmovie__quality d-flex ai-center">Որակ.<div id="detail-quality">HD</div></div>
                 </header>
                 <div class="page__subcol-side">
                   <div class="pmovie__poster img-fit-cover">
-                    <img src="assets/hdrezka/dleimages/no_image.jpg" loading="lazy" alt="Օրինակ ֆիլմ" />
-                    <div class="poster__label blue anim"><span>Ֆիլմ</span><div class="fal fa-camera-movie"></div></div>
+                    <img id="detail-poster" src="assets/hdrezka/dleimages/no_image.jpg" loading="lazy" alt="Պոստեր" />
+                    <div id="detail-badge" class="poster__label blue anim"><span>Ֆիլմ</span><div class="fal fa-camera-movie"></div></div>
                   </div>
                 </div>
                 <div class="page__subcol-ctrl">
                   <div class="bslide__btns d-flex icon-at-right">
                     <button class="bslide__btn-watch js-scroll-to">Դիտել օնլայն</button>
-                    <button class="bslide__btn-trailer js-show-trailer" data-trl="https://www.youtube.com/watch?v=-LkHS8geUjQ"><div class="fal fa-play pi-center"></div> թրեյլեր</button>
+                    <a href="index.html" class="bslide__btn-trailer" style="display:inline-flex;align-items:center;text-decoration:none;">← Բոլոր ֆիլմերը</a>
                   </div>
                 </div>
-                <ul class="page__subcol-info pmovie__header-list">
-                  <li><span>Ռեժիսոր.</span> Անուն Ազգանուն</li>
-                  <li><span>Ժանր.</span> Ֆանտաստիկա, Մարտաֆիլմ</li>
-                  <li><span>Թարգմանություն.</span> Հայերեն / Ռուսերեն</li>
-                </ul>
-                <h2 class="page__subtitle">Ֆիլմի մասին</h2>
-                <div class="page__text full-text clearfix">
-                  <p>Այստեղ տեղադրեք ֆիլմի սյուժեն և միացրեք ձեր առկա <code>watch/</code> կամ <code>embed/</code> նվագարկիչները ստորև բերված պլեյերում։</p>
+                <ul class="page__subcol-info pmovie__header-list" id="detail-info-list"></ul>
+                <h2 class="page__subtitle">Նկարագրություն</h2>
+                <div class="page__text full-text clearfix" id="detail-desc"></div>
+              </div>
+
+              <h2 class="page__subtitle tac" id="detail-watch-heading">Դիտել օնլայն</h2>
+              <div id="detail-episodes" style="display:none;"></div>
+              <div class="pmovie__player" id="detail-player-wrap">
+                <div class="video-inside video-responsive">
+                  <iframe id="detail-iframe" frameborder="0" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture"></iframe>
                 </div>
               </div>
 
-              <h2 class="page__subtitle tac">Դիտել օնլայն</h2>
-              <div class="pmovie__player tabs-block">
-                <div class="pmovie__player-controls d-flex ai-center">
-                  <div class="tabs-block__select d-flex flex-grow-1">
-                    <span>Պլեյեր 1</span>
-                    <span>Պլեյեր 2</span>
-                  </div>
-                </div>
-                <div class="tabs-block__content d-none video-inside video-responsive">
-                  <iframe data-src="https://www.youtube.com/embed/I-5Op8acIN8" frameborder="0" allowfullscreen></iframe>
-                </div>
-                <div class="tabs-block__content d-none video-inside video-responsive">
-                  <iframe data-src="https://www.youtube.com/embed/cU6JjGfTvr0" frameborder="0" allowfullscreen></iframe>
-                </div>
-              </div>
+              <section class="sect pmovie__related" style="margin-top:28px;">
+                <h2 class="sect__title sect__header">Դիտեք նաև</h2>
+                <div class="sect__content d-grid" id="detail-related"></div>
+              </section>
             </article>
           </div>
         </main>
       </div>
 
       <footer class="footer d-flex ai-center">
-        <div class="footer__text flex-grow-1">© 2026 HDRezka4K. Բոլոր իրավունքները պաշտպանված են։</div>
+        <div class="footer__text flex-grow-1">© 2026 KINO KA. Ֆիլմեր, սերիալներ և հեռուստաալիքներ օնլայն։</div>
+        <a href="index.html" class="footer__btn btn">Գլխավոր</a>
       </footer>
     </div>
   </div>
 
+  <script src="assets/hdrezka/js/kinoka-app.js"></script>
+  <script src="data/movies.js"></script>
+  <script src="data/series.js"></script>
+  <script src="data/channels.js"></script>
   <script src="https://code.jquery.com/jquery-3.7.1.min.js" crossorigin="anonymous"></script>
-  <script src="assets/hdrezka/js/static-app.js"></script>
   <script src="assets/hdrezka/js/libs.js"></script>
 </body>
 </html>
