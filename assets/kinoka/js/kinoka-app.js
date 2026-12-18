@@ -1259,6 +1259,102 @@
       bindImgFallbacks(relatedEl);
     }
 
+    // Share bar + Bookmark + Like/Dislike under player (no megaphone/report button)
+    if (playerWrap && playerWrap.parentNode && !document.getElementById("kinoka-share-widget")) {
+      var shareUrl = window.location.href;
+      var shareTitle = item.title || document.title || "KINO KA";
+      var encUrl = encodeURIComponent(shareUrl);
+      var encTitle = encodeURIComponent(shareTitle);
+      var itemKey = "kinoka_" + (item.type || "item") + "_" + (item.slug || item.id || shareTitle);
+
+      var bmList = [];
+      try { bmList = JSON.parse(localStorage.getItem("kinoka_bookmarks") || "[]"); } catch (e) { bmList = []; }
+      var isBookmarked = bmList.indexOf(itemKey) !== -1;
+
+      var voteState = "";
+      try { voteState = localStorage.getItem("kinoka_vote_" + itemKey) || ""; } catch (e) { voteState = ""; }
+      var likeCount = voteState === "like" ? 1 : 0;
+      var dislikeCount = voteState === "dislike" ? 1 : 0;
+
+      var widget = document.createElement("div");
+      widget.id = "kinoka-share-widget";
+      widget.className = "kn-share-widget";
+      widget.innerHTML =
+        '<div class="kn-share-bar">' +
+          '<span class="kn-share-label">Կիսվել․</span>' +
+          '<div class="kn-share-icons">' +
+            '<a class="kn-soc kn-soc-vk" href="https://vk.com/share.php?url=' + encUrl + '&title=' + encTitle + '" target="_blank" rel="noopener noreferrer" aria-label="VK"><span class="fab fa-vk"></span></a>' +
+            '<a class="kn-soc kn-soc-ok" href="https://connect.ok.ru/offer?url=' + encUrl + '&title=' + encTitle + '" target="_blank" rel="noopener noreferrer" aria-label="OK"><span class="fab fa-odnoklassniki"></span></a>' +
+            '<a class="kn-soc kn-soc-tg" href="https://t.me/share/url?url=' + encUrl + '&text=' + encTitle + '" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><span class="fab fa-telegram-plane"></span></a>' +
+            '<a class="kn-soc kn-soc-wa" href="https://api.whatsapp.com/send?text=' + encTitle + '%20' + encUrl + '" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><span class="fab fa-whatsapp"></span></a>' +
+          '</div>' +
+        '</div>' +
+        '<div class="kn-actions-bar">' +
+          '<button type="button" class="kn-bm-btn' + (isBookmarked ? " is-saved" : "") + '" id="kn-bm-btn">' +
+            '<span class="' + (isBookmarked ? "fas" : "far") + ' fa-bookmark"></span>' +
+            '<span class="kn-bm-text">' + (isBookmarked ? "Պահպանված է" : "Պահպանել") + '</span>' +
+          '</button>' +
+          '<div class="kn-vote-group">' +
+            '<button type="button" class="kn-vote-btn kn-vote-like' + (voteState === "like" ? " is-active" : "") + '" id="kn-like-btn" aria-label="Հավանել">' +
+              '<span class="far fa-thumbs-up"></span><span id="kn-like-cnt">' + likeCount + '</span>' +
+            '</button>' +
+            '<button type="button" class="kn-vote-btn kn-vote-dislike' + (voteState === "dislike" ? " is-active" : "") + '" id="kn-dislike-btn" aria-label="Չհավանել">' +
+              '<span class="far fa-thumbs-down"></span><span id="kn-dislike-cnt">' + dislikeCount + '</span>' +
+            '</button>' +
+          '</div>' +
+        '</div>';
+
+      var insertAfterEl = epWrap && epWrap.parentNode === playerWrap.parentNode ? epWrap : playerWrap;
+      if (insertAfterEl.nextSibling) {
+        insertAfterEl.parentNode.insertBefore(widget, insertAfterEl.nextSibling);
+      } else {
+        insertAfterEl.parentNode.appendChild(widget);
+      }
+
+      var bmBtn = widget.querySelector("#kn-bm-btn");
+      if (bmBtn) {
+        bmBtn.addEventListener("click", function () {
+          var arr = [];
+          try { arr = JSON.parse(localStorage.getItem("kinoka_bookmarks") || "[]"); } catch (e) { arr = []; }
+          var pos = arr.indexOf(itemKey);
+          var nowSaved = false;
+          if (pos === -1) {
+            arr.push(itemKey);
+            nowSaved = true;
+          } else {
+            arr.splice(pos, 1);
+            nowSaved = false;
+          }
+          try { localStorage.setItem("kinoka_bookmarks", JSON.stringify(arr)); } catch (e) {}
+          bmBtn.classList.toggle("is-saved", nowSaved);
+          var ic = bmBtn.querySelector("span:first-child");
+          var tx = bmBtn.querySelector(".kn-bm-text");
+          if (ic) ic.className = (nowSaved ? "fas" : "far") + " fa-bookmark";
+          if (tx) tx.textContent = nowSaved ? "Պահպանված է" : "Պահպանել";
+        });
+      }
+
+      var likeBtn = widget.querySelector("#kn-like-btn");
+      var dislikeBtn = widget.querySelector("#kn-dislike-btn");
+      var likeCnt = widget.querySelector("#kn-like-cnt");
+      var dislikeCnt = widget.querySelector("#kn-dislike-cnt");
+      function applyVote(nextVote) {
+        var cur = "";
+        try { cur = localStorage.getItem("kinoka_vote_" + itemKey) || ""; } catch (e) { cur = ""; }
+        var val = cur === nextVote ? "" : nextVote;
+        try {
+          if (val) localStorage.setItem("kinoka_vote_" + itemKey, val);
+          else localStorage.removeItem("kinoka_vote_" + itemKey);
+        } catch (e) {}
+        if (likeBtn) likeBtn.classList.toggle("is-active", val === "like");
+        if (dislikeBtn) dislikeBtn.classList.toggle("is-active", val === "dislike");
+        if (likeCnt) likeCnt.textContent = val === "like" ? "1" : "0";
+        if (dislikeCnt) dislikeCnt.textContent = val === "dislike" ? "1" : "0";
+      }
+      if (likeBtn) likeBtn.addEventListener("click", function () { applyVote("like"); });
+      if (dislikeBtn) dislikeBtn.addEventListener("click", function () { applyVote("dislike"); });
+    }
+
     bindImgFallbacks(root);
   }
 
