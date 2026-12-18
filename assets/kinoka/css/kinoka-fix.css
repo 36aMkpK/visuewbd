@@ -353,7 +353,7 @@ body.dt-is-active #pmovie .pmovie__poster {
   max-width: 680px;
 }
 
-/* Collapsible accordion navigation menu (separate submenus for Ֆիլմեր, Սերիալներ, Մուլտֆիլմեր, Ժանրեր) */
+/* Collapsible accordion navigation menu — exact old design, normal case, arrow on right */
 .kn-nav-menu {
   padding: 0 !important;
   margin: 0 !important;
@@ -370,8 +370,9 @@ body.dt-is-active #pmovie .pmovie__poster {
 .kn-nav-menu > li.kn-nav-group::after {
   display: none !important;
 }
-.kn-nav-head {
+.kn-nav-menu a.kn-nav-head {
   display: flex !important;
+  flex-direction: row !important;
   align-items: center !important;
   justify-content: space-between !important;
   width: 100% !important;
@@ -379,6 +380,8 @@ body.dt-is-active #pmovie .pmovie__poster {
   padding: 15px 18px !important;
   font-size: 16px !important;
   font-weight: 600 !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
   color: #f1f5f9 !important;
   background: #13202c !important;
   text-decoration: none !important;
@@ -386,12 +389,10 @@ body.dt-is-active #pmovie .pmovie__poster {
   border: 0 !important;
   margin: 0 !important;
   cursor: pointer !important;
-  text-align: left !important;
-  font-family: inherit !important;
   transition: color 0.15s ease, background 0.15s ease;
 }
-.kn-nav-head:hover,
-.kn-nav-head.is-open {
+.kn-nav-menu a.kn-nav-head:hover,
+.kn-nav-menu a.kn-nav-head.is-open {
   color: #ff5722 !important;
   background: #162635 !important;
 }
@@ -399,6 +400,8 @@ body.dt-is-active #pmovie .pmovie__poster {
   display: inline-flex !important;
   align-items: center !important;
   gap: 12px !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
 }
 .kn-nav-ico {
   width: 20px !important;
@@ -409,16 +412,20 @@ body.dt-is-active #pmovie .pmovie__poster {
   position: static !important;
   margin: 0 !important;
 }
-.kn-nav-head.is-open .kn-nav-ico,
-.kn-nav-head:hover .kn-nav-ico {
+.kn-nav-menu a.kn-nav-head.is-open .kn-nav-ico,
+.kn-nav-menu a.kn-nav-head:hover .kn-nav-ico {
   color: #ff5722 !important;
 }
 .kn-nav-arrow {
+  margin-left: auto !important;
+  padding-left: 12px !important;
   font-size: 12px !important;
   color: rgba(255, 255, 255, 0.6) !important;
+  flex: 0 0 auto !important;
+  position: static !important;
   transition: transform 0.2s ease, color 0.15s ease;
 }
-.kn-nav-head.is-open .kn-nav-arrow {
+.kn-nav-menu a.kn-nav-head.is-open .kn-nav-arrow {
   transform: rotate(180deg);
   color: #ff5722 !important;
 }
@@ -432,11 +439,13 @@ body.dt-is-active #pmovie .pmovie__poster {
 .kn-nav-subbox[hidden] {
   display: none !important;
 }
-.kn-nav-sublink {
+.kn-nav-menu a.kn-nav-sublink {
   display: block !important;
   padding: 8px 20px 8px 50px !important;
   font-size: 14px !important;
   font-weight: 500 !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
   color: rgba(241, 245, 249, 0.88) !important;
   text-decoration: none !important;
   line-height: 1.35 !important;
@@ -444,7 +453,7 @@ body.dt-is-active #pmovie .pmovie__poster {
   background: transparent !important;
   transition: color 0.15s ease, background 0.15s ease;
 }
-.kn-nav-sublink:hover {
+.kn-nav-menu a.kn-nav-sublink:hover {
   color: #ff5722 !important;
   background: rgba(255, 255, 255, 0.04) !important;
 }

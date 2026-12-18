@@ -1363,13 +1363,13 @@
 
     function accordionGroup(iconClass, title, subHtml) {
       return '<li class="kn-nav-group">' +
-        '<button type="button" class="kn-nav-head kn-nav-toggle" aria-expanded="false">' +
+        '<a href="#" role="button" class="kn-nav-head kn-nav-toggle" aria-expanded="false">' +
           '<span class="kn-nav-head-left">' +
             '<span class="fal ' + iconClass + ' kn-nav-ico"></span>' +
             '<span>' + escHtml(title) + '</span>' +
           '</span>' +
           '<span class="fal fa-chevron-down kn-nav-arrow"></span>' +
-        '</button>' +
+        '</a>' +
         '<div class="kn-nav-subbox" hidden>' + subHtml + '</div>' +
       '</li>';
     }
@@ -1416,28 +1416,32 @@
       ul.classList.add("kn-nav-menu");
       ul.innerHTML = html;
 
-      ul.querySelectorAll(".kn-nav-toggle").forEach(function (btn) {
-        btn.addEventListener("click", function (e) {
-          e.preventDefault();
-          e.stopPropagation();
-          var group = btn.closest(".kn-nav-group");
-          var box = group ? group.querySelector(".kn-nav-subbox") : null;
-          if (!box) return;
-          var willOpen = box.hasAttribute("hidden");
-          // Close other open groups for a clean accordion feel
-          ul.querySelectorAll(".kn-nav-subbox").forEach(function (b) { b.setAttribute("hidden", ""); });
-          ul.querySelectorAll(".kn-nav-toggle").forEach(function (t) {
-            t.setAttribute("aria-expanded", "false");
-            t.classList.remove("is-open");
-          });
-          if (willOpen) {
-            box.removeAttribute("hidden");
-            btn.setAttribute("aria-expanded", "true");
-            btn.classList.add("is-open");
-          }
-        });
-      });
     });
+
+    if (!window.__kinokaAccordionBound) {
+      window.__kinokaAccordionBound = true;
+      document.addEventListener("click", function (e) {
+        var btn = e.target.closest(".kn-nav-toggle");
+        if (!btn) return;
+        e.preventDefault();
+        e.stopPropagation();
+        var menu = btn.closest(".kn-nav-menu") || document;
+        var group = btn.closest(".kn-nav-group");
+        var box = group ? group.querySelector(".kn-nav-subbox") : null;
+        if (!box) return;
+        var willOpen = box.hasAttribute("hidden");
+        menu.querySelectorAll(".kn-nav-subbox").forEach(function (b) { b.setAttribute("hidden", ""); });
+        menu.querySelectorAll(".kn-nav-toggle").forEach(function (t) {
+          t.setAttribute("aria-expanded", "false");
+          t.classList.remove("is-open");
+        });
+        if (willOpen) {
+          box.removeAttribute("hidden");
+          btn.setAttribute("aria-expanded", "true");
+          btn.classList.add("is-open");
+        }
+      }, true);
+    }
   }
 
     document.addEventListener("DOMContentLoaded", function () {
