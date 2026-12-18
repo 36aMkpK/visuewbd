@@ -213,7 +213,7 @@
         showInSlider: m.showInSlider === true,
         inSlider: m.inSlider === true,
         featured: m.featured === true,
-        href: "/movies/" + encodeURIComponent(slug) + "/"
+        href: "/movies/" + encodeURIComponent(slug) + ".html"
       });
     });
 
@@ -265,7 +265,7 @@
         showInSlider: s.showInSlider === true,
         inSlider: s.inSlider === true,
         featured: s.featured === true,
-        href: "/series/" + encodeURIComponent(slug) + "/"
+        href: "/series/" + encodeURIComponent(slug) + ".html"
       });
     });
 
@@ -306,7 +306,7 @@
         landingUrl: playerHref,
         logoFit: c.logoFit || "contain",
         showOnHome: c.showOnHome !== false,
-        href: "/tv/" + encodeURIComponent(slug) + "/"
+        href: "/tv/" + encodeURIComponent(slug) + ".html"
       });
     });
 

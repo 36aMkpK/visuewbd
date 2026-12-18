@@ -5,9 +5,9 @@
  * and Schema.org JSON-LD for every movie, series, and TV channel.
  *
  * Output structure:
- *   /movies/<slug>/index.html
- *   /series/<slug>/index.html
- *   /tv/<slug>/index.html
+ *   /movies/<slug>.html
+ *   /series/<slug>.html
+ *   /tv/<slug>.html
  *   /sitemap.xml
  *
  * Secret watch pages (data/watchpages.js) are intentionally excluded.
@@ -172,10 +172,10 @@ function buildPageHtml(template, info) {
   return html;
 }
 
-function writeItemPage(relDir, html) {
-  const outDir = path.join(ROOT, relDir);
-  fs.mkdirSync(outDir, { recursive: true });
-  fs.writeFileSync(path.join(outDir, "index.html"), html, "utf8");
+function writeItemPage(relFile, html) {
+  const outFile = path.join(ROOT, relFile);
+  fs.mkdirSync(path.dirname(outFile), exist_ok=True);
+  fs.writeFileSync(outFile, html, "utf8");
 }
 
 function main() {
@@ -208,7 +208,7 @@ function main() {
       pickText(m.description) ||
       `Դիտել ${title}${year ? " (" + year + ")" : ""} ֆիլմը օնլայն HD որակով անվճար KINO KA-ում։`;
     const imageUrl = toAbsoluteUrl(m.remotePoster || m.poster || m.remoteWide || m.wideBanner);
-    const canonicalUrl = `${SITE_URL}/movies/${encodeURIComponent(slug)}/`;
+    const canonicalUrl = `${SITE_URL}/movies/${encodeURIComponent(slug)}.html`;
     const pageTitle = `${title}${year ? " (" + year + ")" : ""} — դիտել օնլայն HD | KINO KA`;
     const keywords = [title, m.originalTitle, genre, year, "ֆիլմ", "օնլայն", "HD", "KINO KA"]
       .filter(Boolean)
@@ -238,7 +238,7 @@ function main() {
       schema,
     });
 
-    writeItemPage(path.join("movies", slug), html);
+    writeItemPage(path.join("movies", slug + ".html"), html);
     sitemapEntries.push({ loc: canonicalUrl, priority: "0.8", changefreq: "weekly" });
     count++;
   });
@@ -256,7 +256,7 @@ function main() {
       pickText(s.description) ||
       `Դիտել ${title}${year ? " (" + year + ")" : ""} սերիալի բոլոր սերիաները օնլայն HD որակով KINO KA-ում։`;
     const imageUrl = toAbsoluteUrl(s.remotePoster || s.poster || s.remoteWide || s.wideBanner);
-    const canonicalUrl = `${SITE_URL}/series/${encodeURIComponent(slug)}/`;
+    const canonicalUrl = `${SITE_URL}/series/${encodeURIComponent(slug)}.html`;
     const pageTitle = `${title}${year ? " (" + year + ")" : ""} — բոլոր սերիաները օնլայն | KINO KA`;
     const keywords = [title, s.originalTitle, genre, year, "սերիալ", "բոլոր սերիաները", "օնլայն", "KINO KA"]
       .filter(Boolean)
@@ -285,7 +285,7 @@ function main() {
       schema,
     });
 
-    writeItemPage(path.join("series", slug), html);
+    writeItemPage(path.join("series", slug + ".html"), html);
     sitemapEntries.push({ loc: canonicalUrl, priority: "0.8", changefreq: "daily" });
     count++;
   });
@@ -301,7 +301,7 @@ function main() {
       pickText(c.description) ||
       `Դիտել ${title} հեռուստաալիքը ուղիղ եթերում օնլայն HD որակով անվճար KINO KA-ում։`;
     const imageUrl = toAbsoluteUrl(c.remotePoster || c.logo || c.poster);
-    const canonicalUrl = `${SITE_URL}/tv/${encodeURIComponent(slug)}/`;
+    const canonicalUrl = `${SITE_URL}/tv/${encodeURIComponent(slug)}.html`;
     const pageTitle = `${title} — ուղիղ եթեր օնլայն | KINO KA`;
     const keywords = [title, cat, "ուղիղ եթեր", "TV օնլայն", "հեռուստաալիք", "KINO KA"]
       .filter(Boolean)
@@ -331,7 +331,7 @@ function main() {
       schema,
     });
 
-    writeItemPage(path.join("tv", slug), html);
+    writeItemPage(path.join("tv", slug + ".html"), html);
     sitemapEntries.push({ loc: canonicalUrl, priority: "0.7", changefreq: "daily" });
     count++;
   });

@@ -658,7 +658,7 @@ watchpages: [],
         ? '<img class="table-thumb" src="' + escapeHtml(imageSrc(image)) + '" alt="" onerror="this.style.visibility=\'hidden\'">'
         : '<span class="table-thumb"></span>';
       return '<tr><td><div class="table-item">' + thumb +
-        '<div><b>' + escapeHtml(item.title) + '</b><small>' + escapeHtml(item.slug) + '</small><div style="margin-top:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;"><code style="opacity:.85;word-break:break-all;">' + escapeHtml(window.location.origin + "/tv/" + encodeURIComponent(item.slug || item.id) + "/") + '</code><button class="btn btn-secondary btn-sm" type="button" data-copy-link="' + escapeHtml(window.location.origin + "/tv/" + encodeURIComponent(item.slug || item.id) + "/") + '">Պատճենել հղումը</button></div></div></div></td>' +
+        '<div><b>' + escapeHtml(item.title) + '</b><small>' + escapeHtml(item.slug) + '</small><div style="margin-top:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;"><code style="opacity:.85;word-break:break-all;">' + escapeHtml(window.location.origin + "/tv/" + encodeURIComponent(item.slug || item.id) + ".html") + '</code><button class="btn btn-secondary btn-sm" type="button" data-copy-link="' + escapeHtml(window.location.origin + "/tv/" + encodeURIComponent(item.slug || item.id) + ".html") + '">Պատճենել հղումը</button></div></div></div></td>' +
         '<td><span class="category-pill">' + escapeHtml(item.categoryName || item.category || "—") + '</span></td>' +
         '<td>' + escapeHtml(item.quality || "—") + '</td><td>' + status + '</td>' +
         '<td class="action-cell"><button class="icon-action" data-edit-channel="' + index + '" title="Խմբագրել">✎</button>' +
@@ -684,7 +684,7 @@ watchpages: [],
         ? '<img class="table-thumb" src="' + escapeHtml(imageSrc(image)) + '" alt="" onerror="this.style.visibility=\'hidden\'">'
         : '<span class="table-thumb"></span>';
       return '<tr><td><div class="table-item">' + thumb +
-        '<div><b>' + escapeHtml(item.title) + '</b><small>' + escapeHtml(item.slug) + '</small><div style="margin-top:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;"><code style="opacity:.85;word-break:break-all;">' + escapeHtml(window.location.origin + "/series/" + encodeURIComponent(item.slug || item.id) + "/") + '</code><button class="btn btn-secondary btn-sm" type="button" data-copy-link="' + escapeHtml(window.location.origin + "/series/" + encodeURIComponent(item.slug || item.id) + "/") + '">Պատճենել հղումը</button></div></div></div></td>' +
+        '<div><b>' + escapeHtml(item.title) + '</b><small>' + escapeHtml(item.slug) + '</small><div style="margin-top:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;"><code style="opacity:.85;word-break:break-all;">' + escapeHtml(window.location.origin + "/series/" + encodeURIComponent(item.slug || item.id) + ".html") + '</code><button class="btn btn-secondary btn-sm" type="button" data-copy-link="' + escapeHtml(window.location.origin + "/series/" + encodeURIComponent(item.slug || item.id) + ".html") + '">Պատճենել հղումը</button></div></div></div></td>' +
         '<td>' + escapeHtml(item.year || "—") + '</td><td>' + escapeHtml(item.episodes || "—") + '</td><td>' + status + '</td>' +
         '<td class="action-cell"><button class="icon-action" data-edit-series="' + index + '" title="Խմբագրել">✎</button>' +
         '<button class="icon-action delete" data-delete-series="' + index + '" title="Ջնջել">×</button></td></tr>';
@@ -1393,7 +1393,7 @@ watchpages: [],
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;font-size:12px;opacity:.85;">
               <span class="tag">${escapeHtml(typeLabel)}</span>
               <span>${escapeHtml(String(item.year || "—"))}</span>
-              <span class="${statusClass}">${escapeHtml(statusLabel)}</span></div><div style="margin-top:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;"><code style="opacity:.85;word-break:break-all;">${escapeHtml(window.location.origin + "/movies/" + encodeURIComponent(item.slug || item.id) + "/")}</code><button class="btn btn-secondary btn-sm" type="button" data-copy-link="${escapeHtml(window.location.origin + "/movies/" + encodeURIComponent(item.slug || item.id) + "/")}">Պատճենել հղումը</button></div>
+              <span class="${statusClass}">${escapeHtml(statusLabel)}</span></div><div style="margin-top:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;"><code style="opacity:.85;word-break:break-all;">${escapeHtml(window.location.origin + "/movies/" + encodeURIComponent(item.slug || item.id) + ".html")}</code><button class="btn btn-secondary btn-sm" type="button" data-copy-link="${escapeHtml(window.location.origin + "/movies/" + encodeURIComponent(item.slug || item.id) + ".html")}">Պատճենել հղումը</button></div>
           </div>
         </div>
         <div class="table-actions" style="display:flex;gap:8px;">
