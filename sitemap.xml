@@ -127,25 +127,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://kinoka.space/tv/kinoman.html</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://kinoka.space/tv/deltatv.html</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://kinoka.space/tv/us-armenia.html</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://kinoka.space/tv/h2.html</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
@@ -158,12 +140,6 @@
   </url>
   <url>
     <loc>https://kinoka.space/tv/vijutv1000action.html</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://kinoka.space/tv/bazmoc.html</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
@@ -212,12 +188,6 @@
   </url>
   <url>
     <loc>https://kinoka.space/tv/kineko.html</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://kinoka.space/tv/kinopokaz.html</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
