@@ -11,7 +11,40 @@
   <link href="/assets/kinoka/css/engine.css" type="text/css" rel="stylesheet" />
   <link href="/assets/kinoka/css/fontawesome.css" type="text/css" rel="stylesheet" />
   <link href="/assets/kinoka/css/styles-support.css" type="text/css" rel="stylesheet" media="screen and (min-width: 1220px)" />
-  <link href="/assets/kinoka/css/kinoka-fix.css?v=20261218e" type="text/css" rel="stylesheet" />
+  <style>
+    /* Minimal helper styles ONLY for dynamic player tabs, episodes bar & SVG share icons */
+    .kinoka-player-tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 10px; background: var(--bg-dark, #11212e); }
+    .kinoka-player-tab { padding: 8px 14px; border: 0; border-radius: 4px; background: var(--bg-2, #1b2935); color: #fff; font-weight: 600; font-size: 13px; cursor: pointer; }
+    .kinoka-player-tab.is-active { background: var(--accent, #da5c08); color: #fff; }
+    .kinoka-ep-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 15px; background: var(--bg-2, #1b2935); }
+    .kinoka-ep-select { flex: 1; min-width: 180px; height: 40px; padding: 0 12px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.16); background: #0f1620; color: #fff; font-size: 14px; }
+    .kinoka-ep-nav { display: flex; gap: 8px; }
+    .kinoka-ep-btn { height: 40px; padding: 0 14px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.16); background: #1b2433; color: #fff; font-weight: 600; cursor: pointer; }
+    .kinoka-tg-btn { display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 18px; border-radius: 6px; background: #229ed9; color: #fff !important; font-weight: 600; text-decoration: none; }
+    .kinoka-side-item { display: flex; align-items: center; gap: 10px; padding: 6px 0; text-decoration: none; color: inherit; }
+    .kinoka-side-item__img { width: 48px; height: 68px; flex: 0 0 48px; overflow: hidden; border-radius: 3px; background: #0b161f; }
+    .kinoka-side-item__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .kinoka-side-item__title { font-size: 13px; font-weight: 600; line-height: 1.3; color: #fff; }
+    .kinoka-side-item__meta { font-size: 11px; color: #a3a3a3; margin-top: 2px; }
+    .kinoka-share-btn { width: 34px; height: 34px; border-radius: 50%; border: 0; display: inline-flex; align-items: center; justify-content: center; color: #fff !important; text-decoration: none; cursor: pointer; font-weight: 800; font-size: 11px; }
+    .kinoka-share-tg { background: #229ed9; }
+    .kinoka-share-wa { background: #25d366; }
+    .kinoka-share-vk { background: #0077ff; }
+    .kinoka-share-ok { background: #ee8208; }
+    .kinoka-share-copy { background: rgba(0,0,0,0.35); }
+    .pmovie__share { gap: 8px; flex-wrap: wrap; }
+    .pmovie__rating-likes { gap: 8px; }
+    .pmovie__rating-likes > a { padding: 0 14px; color: #fff; background: #05b5c5; text-decoration: none; font-weight: 600; font-size: 13px; }
+    .pmovie__rating-likes > a + a { background: #df565a; }
+    .pmovie__fav a.is-saved { background: #da5c08 !important; color: #fff !important; }
+    .pmovie__player-bottom-2 { gap: 12px; flex-wrap: wrap; }
+    @media (min-width: 1220px) {
+      .footer { padding-right: 90px !important; }
+    }
+    @media (max-width: 1219px) {
+      .col-side { display: none; }
+    }
+  </style>
 </head>
 <body id="pmovie">
   <script>
@@ -27,6 +60,7 @@
       <header class="header d-flex jc-space-between ai-center">
         <a href="/" class="logo header__logo">
           <div class="logo__title"><span>KINO</span>KA</div>
+          <p class="logo__caption">Ֆիլմեր և սերիալներ օնլայն</p>
         </a>
         <div class="header__search">
           <form id="quicksearch" method="get" action="/">
@@ -44,9 +78,8 @@
       </header>
 
       <div class="content flex-grow-1 cols d-flex">
-        <aside class="col-side kinoka-desktop-side">
-          <div class="side-block">
-            <div class="side-block__title">Բաժիններ</div>
+        <aside class="col-side">
+          <div class="side-block js-this-in-mobile-menu">
             <ul class="side-block__content side-block__menu">
               <li><a href="/">Բոլորը</a><span class="fal fa-th-large"></span></li>
               <li><a href="/movies/">Ֆիլմեր</a><span class="fal fa-camera-movie"></span></li>
@@ -56,7 +89,7 @@
           </div>
           <div class="side-block">
             <div class="side-block__title">Նոր ավելացված</div>
-            <div class="side-block__content kinoka-side-list" id="sidebar-new-list"></div>
+            <div class="side-block__content" id="sidebar-new-list"></div>
           </div>
         </aside>
 
@@ -70,7 +103,7 @@
                 </header>
                 <header class="page__subcol-meta">
                   <div class="pmovie__year" id="detail-year"></div>
-                  <div class="pmovie__quality d-flex ai-center">Որակ.<div id="detail-quality">HD</div></div>
+                  <div class="pmovie__quality d-flex ai-center">Որակ․<div id="detail-quality">HD</div></div>
                 </header>
                 <div class="page__subcol-side">
                   <div class="pmovie__poster img-fit-cover">
@@ -96,34 +129,28 @@
               </div>
               <div id="detail-episodes" style="display:none;"></div>
 
-              <!-- Native HDRezka4K / hayfilms.com olive share bar -->
               <div class="pmovie__player-bottom d-flex ai-center" id="kinoka-share-bar">
                 <div class="pmovie__share d-flex ai-center flex-grow-1">
-                  <div class="kinoka-share-label">Կիսվել․</div>
-                  <a class="kinoka-share-btn kinoka-share-tg" id="share-tg" target="_blank" rel="noopener noreferrer" title="Telegram" aria-label="Telegram">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.04 15.47 8.66 20.8c.54 0 .78-.23 1.06-.51l2.55-2.44 5.28 3.87c.97.53 1.66.25 1.92-.9l3.48-16.32c.32-1.48-.53-2.06-1.47-1.71L1.06 10.67c-1.4.55-1.38 1.33-.24 1.68l5.22 1.63L18.17 6.3c.57-.38 1.09-.17.66.21z"/></svg>
-                  </a>
-                  <a class="kinoka-share-btn kinoka-share-wa" id="share-wa" target="_blank" rel="noopener noreferrer" title="WhatsApp" aria-label="WhatsApp">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.46 15.05L2 22l5.1-1.52A9.9 9.9 0 1 0 12.04 2zm5.79 14.07c-.24.68-1.42 1.3-1.96 1.38-.5.08-1.13.11-1.83-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.2-4.95-4.4-.15-.2-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.14-.3.3-.13.59.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
-                  </a>
-                  <a class="kinoka-share-btn kinoka-share-vk" id="share-vk" target="_blank" rel="noopener noreferrer" title="VK" aria-label="VK"><span class="kinoka-share-txt">VK</span></a>
-                  <a class="kinoka-share-btn kinoka-share-ok" id="share-ok" target="_blank" rel="noopener noreferrer" title="OK" aria-label="OK"><span class="kinoka-share-txt">OK</span></a>
-                  <button type="button" class="kinoka-share-btn kinoka-share-copy" id="share-copy" title="Պատճենել հղումը" aria-label="Պատճենել հղումը"><span class="fal fa-link"></span></button>
-                  <span class="kinoka-share-copied" id="share-copied" style="display:none;">Հղումը պատճենված է</span>
+                  <span style="color:#fff;font-weight:600;margin-right:4px;">Կիսվել․</span>
+                  <a class="kinoka-share-btn kinoka-share-tg" id="share-tg" target="_blank" rel="noopener noreferrer" title="Telegram"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9.04 15.47 8.66 20.8c.54 0 .78-.23 1.06-.51l2.55-2.44 5.28 3.87c.97.53 1.66.25 1.92-.9l3.48-16.32c.32-1.48-.53-2.06-1.47-1.71L1.06 10.67c-1.4.55-1.38 1.33-.24 1.68l5.22 1.63L18.17 6.3c.57-.38 1.09-.17.66.21z"/></svg></a>
+                  <a class="kinoka-share-btn kinoka-share-wa" id="share-wa" target="_blank" rel="noopener noreferrer" title="WhatsApp"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2a9.9 9.9 0 0 0-8.46 15.05L2 22l5.1-1.52A9.9 9.9 0 1 0 12.04 2zm5.79 14.07c-.24.68-1.42 1.3-1.96 1.38-.5.08-1.13.11-1.83-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.2-4.95-4.4-.15-.2-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.14-.3.3-.13.59.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg></a>
+                  <a class="kinoka-share-btn kinoka-share-vk" id="share-vk" target="_blank" rel="noopener noreferrer" title="VK">VK</a>
+                  <a class="kinoka-share-btn kinoka-share-ok" id="share-ok" target="_blank" rel="noopener noreferrer" title="OK">OK</a>
+                  <button type="button" class="kinoka-share-btn kinoka-share-copy" id="share-copy" title="Պատճենել հղումը"><span class="fal fa-link"></span></button>
+                  <span id="share-copied" style="display:none;color:#fff;font-size:12px;">Պատճենված է</span>
                 </div>
                 <div class="pmovie__complaint" title="Խնդիր կա՞ փլեյերի հետ">
                   <a href="#detail-watch-heading" aria-label="Խնդիր կա"><span class="fal fa-bullhorn"></span></a>
                 </div>
               </div>
 
-              <!-- Native HDRezka4K / hayfilms.com dark bookmarks & rating strip -->
               <div class="pmovie__player-bottom-2 d-flex ai-center" id="kinoka-actions-bar">
                 <div class="pmovie__fav icon-at-left">
                   <a href="#" id="kinoka-bookmark-btn"><span class="fal fa-bookmark"></span><span id="kinoka-bookmark-text">Էջանիշներ</span></a>
                 </div>
                 <div class="pmovie__rating-likes d-flex">
-                  <a href="#" id="kinoka-like-btn" title="Հավանել"><span class="fal fa-thumbs-up"></span><span id="kinoka-like-count">0</span></a>
-                  <a href="#" id="kinoka-dislike-btn" title="Չհավանել"><span class="fal fa-thumbs-down"></span><span id="kinoka-dislike-count">0</span></a>
+                  <a href="#" id="kinoka-like-btn"><span class="fal fa-thumbs-up"></span><span id="kinoka-like-count">0</span></a>
+                  <a href="#" id="kinoka-dislike-btn"><span class="fal fa-thumbs-down"></span><span id="kinoka-dislike-count">0</span></a>
                 </div>
               </div>
 
@@ -140,30 +167,14 @@
         </main>
       </div>
 
-      <div class="d-none">
-        <div class="side-block js-this-in-mobile-menu">
-          <ul class="side-block__content side-block__menu">
-            <li><a href="/">Բոլորը</a><span class="fal fa-th-large"></span></li>
-            <li><a href="/movies/">Ֆիլմեր</a><span class="fal fa-camera-movie"></span></li>
-            <li><a href="/series/">Սերիալներ</a><span class="fal fa-popcorn"></span></li>
-            <li><a href="/tv/">TV Ալիքներ</a><span class="fal fa-tv"></span></li>
-          </ul>
-        </div>
-      </div>
-
       <footer class="footer d-flex ai-center">
         <div class="footer__text flex-grow-1">© 2026 KINOKA. Ֆիլմեր, սերիալներ և հեռուստաալիքներ օնլայն։</div>
-        <div class="kinoka-footer-links d-flex ai-center">
-          <a href="/">Գլխավոր</a>
-          <a href="/movies/">Ֆիլմեր</a>
-          <a href="/series/">Սերիալներ</a>
-          <a href="/tv/">TV Ալիքներ</a>
-        </div>
+        <a href="/tv/" class="footer__btn btn">TV Ալիքներ</a>
       </footer>
     </div>
   </div>
 
-  <script src="/assets/kinoka/js/kinoka-app.js?v=20261218e"></script>
+  <script src="/assets/kinoka/js/kinoka-app.js?v=20261218f"></script>
   <script src="/data/movies.js"></script>
   <script src="/data/series.js"></script>
   <script src="/data/channels.js"></script>
