@@ -1239,9 +1239,16 @@
     }
 
     if (relatedEl) {
-      var rel = allItems.filter(function (it) {
+      var sameType = allItems.filter(function (it) {
         return it.type !== "watch" && it.slug !== item.slug && it.type === item.type;
-      }).slice(0, 6);
+      });
+      var rel = sameType.slice(0, 6);
+      if (rel.length < 6 && item.type !== "channel") {
+        var extra = allItems.filter(function (it) {
+          return it.type !== "watch" && it.type !== "channel" && it.slug !== item.slug && it.type !== item.type;
+        });
+        rel = rel.concat(extra).slice(0, 6);
+      }
       relatedEl.innerHTML = rel.map(renderCard).join("");
       bindImgFallbacks(relatedEl);
     }

@@ -323,34 +323,83 @@
   text-decoration-style: solid;
 }
 
-/* Detail page (#pmovie): Transparent header sitting over full-bleed blurred movie backdrop (matches HayFilms & original HDRezka4K) */
+/* Detail page (#pmovie): transparent header over full-bleed blurred movie backdrop (desktop + mobile) */
 #pmovie .header {
   background: transparent !important;
-  position: relative;
   z-index: 10;
 }
-#pmovie .page__subcols {
-  margin-top: -120px;
-  padding-top: 132px;
+@media (min-width: 1220px) {
+  #pmovie .header {
+    position: absolute !important;
+    left: 0;
+    top: 0;
+    right: 0;
+    height: 80px;
+  }
+  #pmovie .page__subcols {
+    margin-top: 0 !important;
+    padding-top: 112px !important;
+  }
+  #pmovie #detail-bg .blurred-bg {
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 100% !important;
+    max-height: 440px;
+  }
 }
-#pmovie #detail-bg .blurred-bg {
-  top: 0;
-  left: 0;
-  right: 0;
-  width: 100%;
-  height: 360px !important;
+@media (max-width: 1219px) {
+  #pmovie .header {
+    position: relative !important;
+    height: 120px;
+  }
+  #pmovie .page__subcols {
+    margin-top: -120px !important;
+    padding-top: 132px !important;
+  }
+  #pmovie #detail-bg .blurred-bg {
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 360px !important;
+  }
 }
 #pmovie #detail-bg .blurred-bg img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: grayscale(0.25) brightness(0.75) blur(1px);
+  filter: grayscale(0.25) brightness(0.72) blur(1px);
 }
 #pmovie #detail-bg .blurred-bg::after {
-  background: linear-gradient(180deg, rgba(12, 16, 22, 0.48) 0%, rgba(12, 16, 22, 0.72) 60%, rgba(12, 16, 22, 0.92) 100%) !important;
+  background: linear-gradient(180deg, rgba(12, 16, 22, 0.48) 0%, rgba(12, 16, 22, 0.76) 65%, rgba(12, 16, 22, 0.94) 100%) !important;
 }
 
-/* Detail page poster: clean unobstructed poster & subtle dark border in dark mode (no glaring white box) */
+/* Keep header text & search readable over backdrop on detail page (light & dark mode) */
+#pmovie .header .logo__title {
+  color: #fff !important;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+}
+#pmovie .header .header__search-box {
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(8px);
+}
+#pmovie .header .header__search-box input {
+  color: #fff;
+}
+#pmovie .header .header__search-box input::placeholder {
+  color: rgba(255, 255, 255, 0.85);
+}
+#pmovie .header .header__search-box .search-btn {
+  color: #fff;
+}
+#pmovie .header .theme-toggle {
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(8px);
+}
+
+/* Detail poster: remove badge overlay & glaring white frame in dark mode */
 #pmovie #detail-badge {
   display: none !important;
 }
@@ -366,27 +415,37 @@ body:not(.dt-is-active) #pmovie .pmovie__poster {
   border-radius: 3px;
 }
 
-/* Keep header text & search bar readable over movie backdrop on detail page (even in light mode!) */
-#pmovie .header .logo__title {
-  color: #fff;
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+/* Compact Telegram button on desktop (no giant 1100px stretched bar) */
+@media (min-width: 768px) {
+  .kinoka-ep-bar {
+    flex-wrap: nowrap;
+  }
+  .kinoka-tg-btn {
+    width: auto !important;
+    min-width: 220px;
+    max-width: 300px;
+    flex: 0 0 auto;
+  }
+  .kinoka-tg-standalone {
+    justify-content: center;
+  }
 }
-#pmovie .header .header__search-box {
-  background: rgba(255, 255, 255, 0.22);
-  backdrop-filter: blur(8px);
+
+/* Related section ("Դիտեք նաև"): clean even grid with no empty right-hand hole */
+#detail-related {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
 }
-#pmovie .header .header__search-box input {
-  color: #fff;
+@media (min-width: 640px) {
+  #detail-related {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
-#pmovie .header .header__search-box input::placeholder {
-  color: rgba(255, 255, 255, 0.85);
-}
-#pmovie .header .header__search-box .search-btn {
-  color: #fff;
-}
-#pmovie .header .theme-toggle {
-  background: rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(8px);
+@media (min-width: 1024px) {
+  #detail-related {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
 }
 
 /* Mobile menu genre submenu (clean HayFilms-style grouped look) */
@@ -394,12 +453,13 @@ body:not(.dt-is-active) #pmovie .pmovie__poster {
   display: block !important;
   padding: 12px 18px !important;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.14);
 }
 .kinoka-mob-genres-title {
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
   color: #fff;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -412,9 +472,9 @@ body:not(.dt-is-active) #pmovie .pmovie__poster {
 }
 .kinoka-mob-genres-list a {
   display: block !important;
-  padding: 7px 6px !important;
+  padding: 6px 6px !important;
   font-size: 14px !important;
-  color: rgba(255, 255, 255, 0.82) !important;
+  color: rgba(255, 255, 255, 0.84) !important;
   text-decoration: none !important;
   border-bottom: none !important;
 }
