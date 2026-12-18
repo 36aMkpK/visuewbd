@@ -558,9 +558,43 @@ watchpages: [],
     const map = {};
     files.forEach((file, index) => { map[paths[index]] = file; });
 
+    function b64ToBytesVault(str) {
+      const bin = atob(String(str || "").replace(/\s+/g, ""));
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+    function decodeXorB64Vault(payload) {
+      if (!payload || typeof payload !== "object" || !payload.d || !payload.k) return "";
+      try {
+        const dataBytes = b64ToBytesVault(payload.d);
+        const keyBytes = b64ToBytesVault(payload.k);
+        if (!keyBytes.length) return "";
+        const out = new Uint8Array(dataBytes.length);
+        for (let i = 0; i < dataBytes.length; i++) out[i] = dataBytes[i] ^ keyBytes[i % keyBytes.length];
+        return new TextDecoder("utf-8").decode(out);
+      } catch (_) { return ""; }
+    }
+    let tvVault = {};
+    try {
+      const vaultFile = await readFile("data/tv-vault.js", true);
+      if (vaultFile && vaultFile.text && /KINOKA_TV_VAULT\s*=\s*\{/.test(vaultFile.text)) {
+        const vs = vaultFile.text.indexOf("{");
+        const ve = vaultFile.text.lastIndexOf("}");
+        if (vs !== -1 && ve > vs) tvVault = JSON.parse(vaultFile.text.slice(vs, ve + 1)) || {};
+      }
+    } catch (_) { tvVault = {}; }
+
     state.channels = parseEncodedArray(map["data/channels.js"].text, "HAYEROV_CHANNELS").map((item) => {
       const copy = Object.assign({}, item);
-      copy._streamUrl = copy.streamParts ? joinShuffledLink(copy.streamParts) : decodeLegacyStream(copy.streamB64);
+      const chKey = copy.slug || (copy.id != null ? String(copy.id) : "");
+      copy._streamUrl =
+        (chKey && tvVault[chKey] ? decodeXorB64Vault(tvVault[chKey]) : "") ||
+        (copy.streamXor ? decodeXorB64Vault(copy.streamXor) : "") ||
+        (copy.streamParts ? joinShuffledLink(copy.streamParts) : "") ||
+        decodeLegacyStream(copy.streamB64) ||
+        copy.streamUrl ||
+        "";
       if (copy.iframeB64) copy._iframeUrl = decodeB64(copy.iframeB64);
       else if (copy.iframeUrl) copy._iframeUrl = copy.iframeUrl;
       return copy;
