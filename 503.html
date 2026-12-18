@@ -1,28 +1,249 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="hy">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex, follow">
-  <title>503 — Ծառայությունը ժամանակավորապես անհասանելի է | Hayerov TV</title>
-  <link rel="icon" type="image/x-icon" href="/favicon.ico">
-  <link rel="stylesheet" href="/assets/css/tokens.css?v=20261210">
-  <link rel="stylesheet" href="/assets/css/main.css?v=20261209-winterclean">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>503 — Ժամանակավորապես անհասանելի է | KINO KA</title>
+  <link rel="icon" type="image/png" href="/assets/kinoka/images/favicon.png">
+  <style>
+    :root {
+      --bg: #15202b;
+      --card: #1b2936;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #e6edf3;
+      --muted: #93a4b5;
+      --accent: #ff5722;
+      --accent-hover: #f4511e;
+      --teal: #0099a8;
+      --input-bg: #111a23;
+    }
+    body.light-mode {
+      --bg: #f1f4f8;
+      --card: #ffffff;
+      --border: rgba(15, 23, 42, 0.1);
+      --text: #16202a;
+      --muted: #526375;
+      --input-bg: #f3f6fa;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(17, 26, 35, 0.55);
+    }
+    body.light-mode .top-bar {
+      background: rgba(255, 255, 255, 0.9);
+    }
+    .logo {
+      text-decoration: none;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--text);
+      line-height: 1;
+    }
+    .logo span {
+      color: var(--accent);
+    }
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+    .wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 16px;
+    }
+    .card {
+      width: 100%;
+      max-width: 560px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 40px 28px 34px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+    }
+    .code {
+      font-size: clamp(68px, 16vw, 108px);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: 2px;
+      color: var(--accent);
+      margin: 0 0 10px;
+    }
+    h1 {
+      font-size: 22px;
+      font-weight: 700;
+      margin: 0 0 10px;
+      color: var(--text);
+    }
+    p {
+      margin: 0 0 24px;
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .search-form {
+      display: flex;
+      gap: 8px;
+      max-width: 420px;
+      margin: 0 auto 22px;
+    }
+    .search-form input {
+      flex: 1;
+      min-width: 0;
+      height: 42px;
+      padding: 0 14px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+    .search-form input:focus {
+      border-color: var(--accent);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 42px;
+      padding: 0 18px;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-ghost:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .foot {
+      padding: 16px 24px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+    @media (max-width: 520px) {
+      .top-bar { flex-direction: column; gap: 12px; }
+      .card { padding: 30px 18px 26px; }
+      .search-form { flex-direction: column; }
+      .actions .btn { flex: 1 1 calc(50% - 10px); }
+    }
+  </style>
 </head>
 <body>
-  <main class="container" style="min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:32px 16px;">
-    <div style="max-width:520px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:40px 28px;box-shadow:var(--shadow);">
-      <div style="font-size:clamp(64px,16vw,110px);font-weight:800;line-height:1;color:var(--accent);margin-bottom:16px;">503</div>
-      <h1 style="font-size:24px;font-weight:800;margin-bottom:10px;">Ծառայությունը ժամանակավորապես անհասանելի է</h1>
-      <p style="color:var(--text-muted);font-size:14px;margin-bottom:26px;">Կայքում կատարվում են տեխնիկական աշխատանքներ կամ սերվերը ծանրաբեռնված է։</p>
-      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
-        <a href="/" class="btn-primary">Գլխավոր էջ</a>
-        <button type="button" onclick="history.back()" class="btn-secondary">Վերադառնալ</button>
+  <header class="top-bar">
+    <a class="logo" href="/"><span>KINO</span>KA</a>
+    <nav class="nav-links" aria-label="Հիմնական բաժիններ">
+      <a href="/movies/">Ֆիլմեր</a>
+      <a href="/series/">Սերիալներ</a>
+      <a href="/tv/">TV օնլայն</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="card" aria-live="polite">
+      <div class="code" id="err-code">503</div>
+      <h1 id="err-title">Ժամանակավորապես անհասանելի է</h1>
+      <p id="err-desc">Կայքը կամ ծառայությունը ժամանակավորապես ծանրաբեռնված է կամ սպասարկման մեջ է։ Փորձիր քիչ անց։</p>
+
+      <form class="search-form" action="/" method="get" id="err-search">
+        <input type="search" name="q" placeholder="Փնտրել ֆիլմ, սերիալ կամ ալիք..." autocomplete="off">
+        <button class="btn btn-primary" type="submit">Որոնել</button>
+      </form>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="/">Գլխավոր էջ</a>
+        <a class="btn btn-ghost" href="/movies/">Ֆիլմեր</a>
+        <a class="btn btn-ghost" href="/series/">Սերիալներ</a>
+        <a class="btn btn-ghost" href="/tv/">TV օնլայն</a>
       </div>
-    </div>
+    </section>
   </main>
-  <script src="/assets/js/core.js?v=20261210"></script>
-  <script>window.HayerovCore.initTheme();</script>
-  <script src="/assets/js/ads.js?v=20261209" defer></script>
+
+  <footer class="foot">© <span id="yr">2026</span> KINO KA — Բոլոր իրավունքները պաշտպանված են։</footer>
+
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("theme") === "light") document.body.classList.add("light-mode");
+      } catch (e) {}
+      var yr = document.getElementById("yr");
+      if (yr) yr.textContent = String(new Date().getFullYear());
+      var map = {
+        "303": ["Էջը տեղափոխվել է", "Այս հասցեն այլևս ուղղակիորեն չի օգտագործվում։ Շարունակելու համար անցիր գլխավոր էջ կամ նոր հղումով։"],
+        "400": ["Սխալ հարցում", "Ուղարկված հարցումը սխալ կամ անավարտ է։ Ստուգիր հասցեն և փորձիր նորից։"],
+        "401": ["Պահանջվում է մուտք", "Այս էջը դիտելու համար անհրաժեշտ է մուտք գործել։"],
+        "403": ["Մուտքը արգելված է", "Այս էջի կամ ֆայլի դիտումը սահմանափակված է։ Վերադարձիր գլխավոր էջ կամ օգտվիր որոնումից։"],
+        "404": ["Էջը չի գտնվել", "Այս հասցեով ֆիլմ, սերիալ կամ ալիք չի գտնվել։ Հնարավոր է հղումը փոխվել է կամ հեռացվել։"],
+        "500": ["Սերվերի ներքին սխալ", "Հարցումը մշակելիս տեխնիկական սխալ է առաջացել։ Խնդրում ենք մի փոքր անց նորից փորձել։"],
+        "502": ["Կապի սխալ (Bad Gateway)", "Սերվերից ճիշտ պատասխան չի ստացվել։ Խնդրում ենք քիչ անց թարմացնել էջը։"],
+        "503": ["Ժամանակավորապես անհասանելի է", "Կայքը կամ ծառայությունը ժամանակավորապես ծանրաբեռնված է կամ սպասարկման մեջ է։ Փորձիր քիչ անց։"],
+        "505": ["HTTP տարբերակը չի աջակցվում", "Քո բրաուզերի կամ հարցման HTTP տարբերակը չի աջակցվում սերվերի կողմից։ Թարմացրու էջը կամ բրաուզերը։"]
+      };
+      var c = new URLSearchParams(window.location.search).get("code");
+      if (c && map[c]) {
+        document.getElementById("err-code").textContent = c;
+        document.getElementById("err-title").textContent = map[c][0];
+        document.getElementById("err-desc").textContent = map[c][1];
+        document.title = c + " — " + map[c][0] + " | KINO KA";
+      }
+    })();
+  </script>
 </body>
 </html>
