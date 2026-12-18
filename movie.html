@@ -6,12 +6,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0c1016" />
   <link rel="shortcut icon" href="/favicon.ico" />
-  <link href="/assets/hdrezka/css/common.css" type="text/css" rel="stylesheet" />
-  <link href="/assets/hdrezka/css/styles.css" type="text/css" rel="stylesheet" />
-  <link href="/assets/hdrezka/css/engine.css" type="text/css" rel="stylesheet" />
-  <link href="/assets/hdrezka/css/fontawesome.css" type="text/css" rel="stylesheet" />
-  <link href="/assets/hdrezka/css/styles-support.css" type="text/css" rel="stylesheet" media="screen and (min-width: 1220px)" />
-  <link href="/assets/hdrezka/css/kinoka-fix.css" type="text/css" rel="stylesheet" />
+  <link href="/assets/kinoka/css/common.css" type="text/css" rel="stylesheet" />
+  <link href="/assets/kinoka/css/styles.css" type="text/css" rel="stylesheet" />
+  <link href="/assets/kinoka/css/engine.css" type="text/css" rel="stylesheet" />
+  <link href="/assets/kinoka/css/fontawesome.css" type="text/css" rel="stylesheet" />
+  <link href="/assets/kinoka/css/styles-support.css" type="text/css" rel="stylesheet" media="screen and (min-width: 1220px)" />
+  <link href="/assets/kinoka/css/kinoka-fix.css" type="text/css" rel="stylesheet" />
 </head>
 <body id="pmovie">
   <script>
@@ -48,7 +48,7 @@
         <main class="col-main flex-grow-1">
           <div class="page-padding" id="movie-detail-root">
             <article class="page ignore-select pmovie">
-              <div class="page__subcols js-bg-poster" id="detail-bg" data-imgbg="/assets/hdrezka/images/bg.jpg">
+              <div class="page__subcols js-bg-poster" id="detail-bg" data-imgbg="/assets/kinoka/images/bg.jpg">
                 <header class="page__subcol-header">
                   <h1 id="detail-title">Բեռնվում է...</h1>
                   <div class="pmovie__original-title" id="detail-original"></div>
@@ -59,7 +59,7 @@
                 </header>
                 <div class="page__subcol-side">
                   <div class="pmovie__poster img-fit-cover">
-                    <img id="detail-poster" src="/assets/hdrezka/dleimages/no_image.jpg" loading="lazy" alt="Պոստեր" />
+                    <img id="detail-poster" src="/assets/kinoka/dleimages/no_image.jpg" loading="lazy" alt="Պոստեր" />
                     <div id="detail-badge" class="poster__label blue anim"><span>Ֆիլմ</span><div class="fal fa-camera-movie"></div></div>
                   </div>
                 </div>
@@ -91,6 +91,17 @@
         </main>
       </div>
 
+      <div class="d-none">
+        <div class="side-block js-this-in-mobile-menu">
+          <ul class="side-block__content side-block__menu">
+            <li><a href="/">Բոլորը</a><span class="fal fa-th-large"></span></li>
+            <li><a href="/?type=movie">Ֆիլմեր</a><span class="fal fa-camera-movie"></span></li>
+            <li><a href="/?type=series">Սերիալներ</a><span class="fal fa-popcorn"></span></li>
+            <li><a href="/?type=channel">TV Ալիքներ</a><span class="fal fa-tv"></span></li>
+          </ul>
+        </div>
+      </div>
+
       <footer class="footer d-flex ai-center">
         <div class="footer__text flex-grow-1">© 2026 KINO KA. Ֆիլմեր, սերիալներ և հեռուստաալիքներ օնլայն։</div>
         <a href="/" class="footer__btn btn">Գլխավոր</a>
@@ -98,12 +109,12 @@
     </div>
   </div>
 
-  <script src="/assets/hdrezka/js/kinoka-app.js"></script>
+  <script src="/assets/kinoka/js/kinoka-app.js"></script>
   <script src="/data/movies.js"></script>
   <script src="/data/series.js"></script>
   <script src="/data/channels.js"></script>
   <script src="/data/watchpages.js"></script>
   <script src="https://code.jquery.com/jquery-3.7.1.min.js" crossorigin="anonymous"></script>
-  <script src="/assets/hdrezka/js/libs.js"></script>
+  <script src="/assets/kinoka/js/libs.js"></script>
 </body>
 </html>

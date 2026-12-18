@@ -1,10 +1,10 @@
 /* KINO KA — Full HDRezka4K Static Bridge (No Admin Link, No Login, Clean / URLs) */
 (function () {
   "use strict";
-  window.dle_skin = "hdrezka";
+  window.dle_skin = "kinoka";
 
-  var FALLBACK_POSTER = "/assets/hdrezka/dleimages/no_image.jpg";
-  var FALLBACK_BG = "/assets/hdrezka/images/bg.jpg";
+  var FALLBACK_POSTER = "/assets/kinoka/dleimages/no_image.jpg";
+  var FALLBACK_BG = "/assets/kinoka/images/bg.jpg";
   var PAGE_SIZE = 24;
 
   /* Safe UTF-8 Base64 decoder */
@@ -654,6 +654,16 @@
       posterImg.src = item.poster;
       posterImg.alt = item.title;
       if (item.remotePoster) posterImg.setAttribute("data-fallback", item.remotePoster);
+      posterImg.onerror = function () {
+        if (item.remotePoster && posterImg.getAttribute("src") !== item.remotePoster) {
+          posterImg.src = item.remotePoster;
+        } else {
+          posterImg.src = FALLBACK_POSTER;
+        }
+      };
+      if (item.type === "channel" && posterImg.parentElement) {
+        posterImg.parentElement.classList.add("kinoka-channel-poster");
+      }
     }
     if (bgContainer) bgContainer.setAttribute("data-imgbg", item.wide || item.poster);
     if (titleEl) titleEl.textContent = item.title;
@@ -864,8 +874,11 @@
         playHlsStream(url);
         return;
       }
-      if (url && playerFrame) {
-        playerFrame.setAttribute("src", url);
+      if (url) {
+        destroyActivePlayer();
+        playerWrap.innerHTML = '<div class="video-inside video-responsive"><iframe id="detail-iframe" frameborder="0" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture"></iframe></div>';
+        var freshFrame = document.getElementById("detail-iframe");
+        if (freshFrame) freshFrame.setAttribute("src", url);
         playerWrap.style.display = "";
       } else if (item.streamUrl) {
         playHlsStream(item.streamUrl);
@@ -876,27 +889,82 @@
       }
     }
 
+    function getEpisodeLabel(ep, idx) {
+      if (!ep) return "Սերիա " + (idx + 1);
+      var seasonPart = ep.season ? ("Ս" + ep.season + " · ") : "";
+      if (ep.episode) return seasonPart + "Սերիա " + ep.episode;
+      return ep.title || ("Սերիա " + (idx + 1));
+    }
+
+    function getEpisodeUrl(ep) {
+      if (!ep) return "";
+      return extractIframeUrl(ep.iframeUrl || ep.embedUrl || ep.url || ep.streamUrl || ep.iframeB64);
+    }
+
+    var tgBtnHtml = item.telegramUrl
+      ? '<a class="kinoka-tg-btn" href="' + escHtml(item.telegramUrl) + '" target="_blank" rel="noopener"><span class="fab fa-telegram-plane"></span><span>Դիտել Telegram-ում</span></a>'
+      : '';
+
     if (item.episodesList && item.episodesList.length > 0) {
+      var latestIdx = item.episodesList.length - 1;
       if (epWrap) {
         epWrap.style.display = "";
-        epWrap.innerHTML = '<div style="display:flex;flex-wrap:wrap;gap:8px;padding:12px;">' +
-          item.episodesList.map(function (ep, idx) {
-            var lbl = (ep.season ? "Ս" + ep.season + " · " : "") + (ep.episode ? "Սերիա " + ep.episode : (ep.title || ("Սերիա " + (idx + 1))));
-            return '<button type="button" class="btn ep-btn" data-ep-idx="' + idx + '" style="padding:8px 14px;font-size:13px;">' + escHtml(lbl) + '</button>';
-          }).join("") +
+        var optionsHtml = item.episodesList.map(function (ep, idx) {
+          var lbl = getEpisodeLabel(ep, idx);
+          var sel = idx === latestIdx ? ' selected="selected"' : '';
+          return '<option value="' + idx + '"' + sel + '>' + escHtml(lbl) + '</option>';
+        }).join("");
+
+        epWrap.innerHTML =
+          '<div class="kinoka-ep-bar">' +
+          '<select id="kinoka-ep-select" class="kinoka-ep-select" aria-label="Ընտրել սերիան">' + optionsHtml + '</select>' +
+          '<div class="kinoka-ep-nav">' +
+          '<button type="button" id="kinoka-ep-prev" class="kinoka-ep-btn">← Նախորդ</button>' +
+          '<button type="button" id="kinoka-ep-next" class="kinoka-ep-btn">Հաջորդ →</button>' +
+          '</div>' +
+          tgBtnHtml +
           '</div>';
-        epWrap.addEventListener("click", function (e) {
-          var btn = e.target.closest("[data-ep-idx]");
-          if (!btn) return;
-          var idx = parseInt(btn.getAttribute("data-ep-idx"), 10);
-          var ep = item.episodesList[idx];
-          if (ep) setPlayerUrl(extractIframeUrl(ep.iframeB64));
-          epWrap.querySelectorAll(".ep-btn").forEach(function (b) { b.style.opacity = "0.75"; });
-          btn.style.opacity = "1";
-        });
+
+        var epSelect = document.getElementById("kinoka-ep-select");
+        var epPrev = document.getElementById("kinoka-ep-prev");
+        var epNext = document.getElementById("kinoka-ep-next");
+
+        function loadEpisode(idx) {
+          var safeIdx = Math.max(0, Math.min(item.episodesList.length - 1, idx));
+          if (epSelect) epSelect.value = String(safeIdx);
+          if (epPrev) epPrev.disabled = (safeIdx === 0);
+          if (epNext) epNext.disabled = (safeIdx === item.episodesList.length - 1);
+          var ep = item.episodesList[safeIdx];
+          setPlayerUrl(getEpisodeUrl(ep));
+        }
+
+        if (epSelect) {
+          epSelect.addEventListener("change", function () {
+            loadEpisode(parseInt(epSelect.value, 10) || 0);
+          });
+        }
+        if (epPrev) {
+          epPrev.addEventListener("click", function () {
+            var cur = epSelect ? (parseInt(epSelect.value, 10) || 0) : 0;
+            loadEpisode(cur - 1);
+          });
+        }
+        if (epNext) {
+          epNext.addEventListener("click", function () {
+            var cur = epSelect ? (parseInt(epSelect.value, 10) || 0) : 0;
+            loadEpisode(cur + 1);
+          });
+        }
+        // Always open the latest added episode by default
+        loadEpisode(latestIdx);
+      } else {
+        setPlayerUrl(getEpisodeUrl(item.episodesList[latestIdx]));
       }
-      setPlayerUrl(extractIframeUrl(item.episodesList[0].iframeB64));
     } else {
+      if (epWrap && tgBtnHtml) {
+        epWrap.style.display = "";
+        epWrap.innerHTML = '<div class="kinoka-tg-standalone">' + tgBtnHtml + '</div>';
+      }
       setPlayerUrl(item.iframeUrl);
     }
 

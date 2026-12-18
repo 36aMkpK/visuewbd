@@ -1,0 +1,159 @@
+/* Original HDRezka4K design preserved. Only ArtPlayer, mobile menu/button fixes, TV logos, and series controls below. */
+.kinoka-art-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.52);
+}
+.kinoka-art-container {
+  width: 100%;
+  height: 100%;
+}
+.kinoka-live-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 25;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #fff;
+  background: rgba(229, 9, 20, 0.92);
+  border-radius: 999px;
+  pointer-events: none;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 2px 12px rgba(229, 9, 20, 0.45);
+}
+.kinoka-live-badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff;
+  animation: kinoka-live-pulse 1.3s ease-in-out infinite;
+}
+@keyframes kinoka-live-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.75); }
+}
+#kinoka-hls-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #000;
+}
+
+/* Fix detail buttons clipping on mobile */
+.page__subcols .bslide__btns {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Make detail title readable over bright/text channel backgrounds */
+#detail-bg .blurred-bg::after {
+  background: linear-gradient(180deg, rgba(12, 16, 22, 0.62) 0%, rgba(12, 16, 22, 0.88) 100%) !important;
+}
+
+/* Prevent cropping TV channel logos on detail page */
+.pmovie__poster.kinoka-channel-poster {
+  background: #0f141c;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pmovie__poster.kinoka-channel-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain !important;
+}
+
+/* Clean mobile slider dot spacing */
+#owl-big .owl-dots {
+  bottom: 10px;
+}
+#owl-big .owl-dot {
+  height: 4px;
+  border-radius: 999px;
+}
+
+/* Series episode selector dropdown + Telegram button */
+.kinoka-ep-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  background: rgba(20, 26, 36, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+}
+.kinoka-ep-select {
+  flex: 1 1 200px;
+  min-width: 180px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #0d1219;
+  color: #f1f5f9;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.kinoka-ep-nav {
+  display: inline-flex;
+  gap: 8px;
+}
+.kinoka-ep-btn {
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  background: #1b2433;
+  color: #f1f5f9;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.kinoka-ep-btn:hover:not(:disabled) {
+  background: #ff5722;
+  border-color: #ff5722;
+  color: #fff;
+}
+.kinoka-ep-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.kinoka-tg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 8px;
+  background: #229ed9;
+  color: #fff !important;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none !important;
+  transition: background 0.15s ease;
+}
+.kinoka-tg-btn:hover {
+  background: #1c8bc0;
+}
+.kinoka-tg-standalone {
+  margin: 12px 0;
+  display: flex;
+  justify-content: flex-start;
+}
