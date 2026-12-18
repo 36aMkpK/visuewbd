@@ -1262,6 +1262,64 @@
     bindImgFallbacks(root);
   }
 
+  function translateGenreArmenian(raw) {
+    var clean = String(raw || "").trim();
+    if (!clean) return "";
+    var low = clean.toLowerCase();
+    var map = {
+      "action": "Մարտաֆիլմ",
+      "боевик": "Մարտաֆիլմ",
+      "drama": "Դրամա",
+      "драма": "Դրամա",
+      "comedy": "Կատակերգություն",
+      "комедия": "Կատակերգություն",
+      "thriller": "Թրիլեր",
+      "триллер": "Թրիլեր",
+      "adventure": "Արկածային",
+      "приключения": "Արկածային",
+      "crime": "Քրեական",
+      "криминал": "Քրեական",
+      "family": "Ընտանեկան",
+      "семейный": "Ընտանեկան",
+      "fantasy": "Ֆանտաստիկա",
+      "фантастика": "Ֆանտաստիկա",
+      "фэнтези": "Ֆանտաստիկա",
+      "sci-fi": "Գիտաֆանտաստիկա",
+      "science fiction": "Գիտաֆանտաստիկա",
+      "horror": "Սարսափ",
+      "ужасы": "Սարսափ",
+      "romance": "Մելոդրամա",
+      "мелодрама": "Մելոդրամա",
+      "animation": "Մուլտֆիլմ",
+      "cartoon": "Մուլտֆիլմ",
+      "мультфильм": "Մուլտֆիլմ",
+      "мультфильмы": "Մուլտֆիլմ",
+      "documentary": "Վավերագրական",
+      "документальный": "Վավերագրական",
+      "history": "Պատմական",
+      "история": "Պատմական",
+      "war": "Ռազմական",
+      "военный": "Ռազմական",
+      "mystery": "Դետեկտիվ",
+      "детектив": "Դետեկտիվ",
+      "sport": "Սպորտային",
+      "sports": "Սպորտային",
+      "спорт": "Սպորտային",
+      "biography": "Կենսագրական",
+      "биография": "Կենսագրական",
+      "music": "Երաժշտական",
+      "музыка": "Երաժշտական",
+      "western": "Վեստերն",
+      "вестерн": "Վեստերն",
+      "kids": "Մանկական",
+      "детский": "Մանկական",
+      "general": "Ընդհանուր",
+      "общий": "Ընդհանուր",
+      "live": "Ուղիղ եթեր"
+    };
+    return map[low] || clean;
+  }
+
   function populateMobileMenuGenres(allItems) {
     var menuBlocks = document.querySelectorAll(".js-this-in-mobile-menu .side-block__menu");
     if (!menuBlocks.length) return;
@@ -1271,17 +1329,30 @@
       items.forEach(function (it) {
         if (!it || it.type === "watch" || !Array.isArray(it.genresList)) return;
         it.genresList.forEach(function (g) {
-          var clean = String(g || "").trim();
+          var clean = translateGenreArmenian(g);
           var norm = clean.toLowerCase();
-          if (!clean || norm === "հեռուստաալիք" || norm === "live") return;
+          if (!clean || norm === "հեռուստաալիք" || norm === "ուղիղ եթեր" || norm === "ընդհանուր") return;
           if (!map[norm]) map[norm] = clean;
         });
       });
       return Object.keys(map).map(function (k) { return map[k]; }).sort();
     }
 
-    var movieGenres = getUniqueGenres(allItems.filter(function (it) { return it.type === "movie"; }));
-    var seriesGenres = getUniqueGenres(allItems.filter(function (it) { return it.type === "series"; }));
+    function isCartoonItem(it) {
+      if (!it || it.type === "watch" || it.type === "channel") return false;
+      var gStr = String(it.genre || "").toLowerCase();
+      return gStr.indexOf("մուլտ") !== -1 || gStr.indexOf("animation") !== -1 || gStr.indexOf("cartoon") !== -1 || gStr.indexOf("мульт") !== -1;
+    }
+
+    var movieItems = allItems.filter(function (it) { return it.type === "movie" && !isCartoonItem(it); });
+    var seriesItems = allItems.filter(function (it) { return it.type === "series" && !isCartoonItem(it); });
+    var cartoonItems = allItems.filter(isCartoonItem);
+
+    var movieGenres = getUniqueGenres(movieItems);
+    var seriesGenres = getUniqueGenres(seriesItems);
+    var cartoonGenres = getUniqueGenres(cartoonItems).filter(function (g) {
+      return g.toLowerCase().indexOf("մուլտ") === -1;
+    });
     var allGenres = getUniqueGenres(allItems);
 
     function subLinksHtml(basePath, list, maxCount) {
@@ -1290,53 +1361,82 @@
       }).join("");
     }
 
+    function accordionGroup(iconClass, title, subHtml) {
+      return '<li class="kn-nav-group">' +
+        '<button type="button" class="kn-nav-head kn-nav-toggle" aria-expanded="false">' +
+          '<span class="kn-nav-head-left">' +
+            '<span class="fal ' + iconClass + ' kn-nav-ico"></span>' +
+            '<span>' + escHtml(title) + '</span>' +
+          '</span>' +
+          '<span class="fal fa-chevron-down kn-nav-arrow"></span>' +
+        '</button>' +
+        '<div class="kn-nav-subbox" hidden>' + subHtml + '</div>' +
+      '</li>';
+    }
+
     var html = '';
 
-    // Section 1: Ֆիլմեր
-    html += '<li class="kn-nav-group">';
-    html += '<a class="kn-nav-head" href="/movies/"><span class="fal fa-camera-movie kn-nav-ico"></span><span>Ֆիլմեր</span></a>';
-    if (movieGenres.length) {
-      html += '<div class="kn-nav-subbox">' +
-        '<a class="kn-nav-sublink" href="/movies/">Բոլոր ֆիլմերը</a>' +
-        subLinksHtml("/movies/", movieGenres, 5) +
-        '</div>';
-    }
-    html += '</li>';
+    // 1. Ֆիլմեր (separate collapsible submenu)
+    html += accordionGroup(
+      "fa-camera-movie",
+      "Ֆիլմեր",
+      '<a class="kn-nav-sublink" href="/movies/">Բոլոր ֆիլմերը</a>' + subLinksHtml("/movies/", movieGenres, 10)
+    );
 
-    // Section 2: Սերիալներ
-    html += '<li class="kn-nav-group">';
-    html += '<a class="kn-nav-head" href="/series/"><span class="fal fa-popcorn kn-nav-ico"></span><span>Սերիալներ</span></a>';
-    if (seriesGenres.length) {
-      html += '<div class="kn-nav-subbox">' +
-        '<a class="kn-nav-sublink" href="/series/">Բոլոր սերիալները</a>' +
-        subLinksHtml("/series/", seriesGenres, 5) +
-        '</div>';
-    }
-    html += '</li>';
+    // 2. Սերիալներ (separate collapsible submenu)
+    html += accordionGroup(
+      "fa-popcorn",
+      "Սերիալներ",
+      '<a class="kn-nav-sublink" href="/series/">Բոլոր սերիալները</a>' + subLinksHtml("/series/", seriesGenres, 10)
+    );
 
-    // Section 3: Մուլտֆիլմեր (if present in genres)
-    html += '<li class="kn-nav-group">';
-    html += '<a class="kn-nav-head" href="/?genre=' + encodeURIComponent("Մուլտֆիլմ") + '"><span class="fal fa-film kn-nav-ico"></span><span>Մուլտֆիլմեր</span></a>';
-    html += '</li>';
+    // 3. Մուլտֆիլմեր (separate collapsible submenu)
+    var cartoonSub = '<a class="kn-nav-sublink" href="/?genre=' + encodeURIComponent("Մուլտֆիլմ") + '">Բոլոր մուլտֆիլմերը</a>' +
+      (cartoonGenres.length ? subLinksHtml("/", cartoonGenres, 8) : '');
+    html += accordionGroup("fa-film", "Մուլտֆիլմեր", cartoonSub);
 
-    // Section 4: Ժանրեր
+    // 4. Ժանրեր (separate top-level collapsible submenu, never nested inside Մուլտֆիլմեր!)
     if (allGenres.length) {
-      html += '<li class="kn-nav-group">';
-      html += '<div class="kn-nav-head"><span class="fal fa-tags kn-nav-ico"></span><span>Ժանրեր</span></div>';
-      html += '<div class="kn-nav-subbox">' + subLinksHtml("/", allGenres, 12) + '</div>';
-      html += '</li>';
+      html += accordionGroup("fa-tags", "Ժանրեր", subLinksHtml("/", allGenres, 16));
     }
 
-    // Section 5: TV Ալիքներ
-    html += '<li class="kn-nav-group">';
-    html += '<a class="kn-nav-head" href="/tv/"><span class="fal fa-tv kn-nav-ico"></span><span>TV Ալիքներ</span></a>';
-    html += '</li>';
+    // 5. TV Ալիքներ (direct link)
+    html += '<li class="kn-nav-group">' +
+      '<a class="kn-nav-head" href="/tv/">' +
+        '<span class="kn-nav-head-left">' +
+          '<span class="fal fa-tv kn-nav-ico"></span>' +
+          '<span>TV Ալիքներ</span>' +
+        '</span>' +
+      '</a>' +
+    '</li>';
 
     menuBlocks.forEach(function (ul) {
       if (ul.getAttribute("data-genres-added") === "1") return;
       ul.setAttribute("data-genres-added", "1");
       ul.classList.add("kn-nav-menu");
       ul.innerHTML = html;
+
+      ul.querySelectorAll(".kn-nav-toggle").forEach(function (btn) {
+        btn.addEventListener("click", function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          var group = btn.closest(".kn-nav-group");
+          var box = group ? group.querySelector(".kn-nav-subbox") : null;
+          if (!box) return;
+          var willOpen = box.hasAttribute("hidden");
+          // Close other open groups for a clean accordion feel
+          ul.querySelectorAll(".kn-nav-subbox").forEach(function (b) { b.setAttribute("hidden", ""); });
+          ul.querySelectorAll(".kn-nav-toggle").forEach(function (t) {
+            t.setAttribute("aria-expanded", "false");
+            t.classList.remove("is-open");
+          });
+          if (willOpen) {
+            box.removeAttribute("hidden");
+            btn.setAttribute("aria-expanded", "true");
+            btn.classList.add("is-open");
+          }
+        });
+      });
     });
   }
 

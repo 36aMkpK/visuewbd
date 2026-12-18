@@ -353,7 +353,7 @@ body.dt-is-active #pmovie .pmovie__poster {
   max-width: 680px;
 }
 
-/* Grouped navigation menu (matches image_4d481c.png: dark header rows + lighter inset sub-boxes) */
+/* Collapsible accordion navigation menu (separate submenus for Ֆիլմեր, Սերիալներ, Մուլտֆիլմեր, Ժանրեր) */
 .kn-nav-menu {
   padding: 0 !important;
   margin: 0 !important;
@@ -361,6 +361,7 @@ body.dt-is-active #pmovie .pmovie__poster {
 }
 .kn-nav-menu > li.kn-nav-group {
   display: block !important;
+  width: 100% !important;
   padding: 0 !important;
   margin: 0 !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
@@ -372,10 +373,10 @@ body.dt-is-active #pmovie .pmovie__poster {
 .kn-nav-head {
   display: flex !important;
   align-items: center !important;
-  gap: 12px !important;
+  justify-content: space-between !important;
   width: 100% !important;
   box-sizing: border-box !important;
-  padding: 15px 20px !important;
+  padding: 15px 18px !important;
   font-size: 16px !important;
   font-weight: 600 !important;
   color: #f1f5f9 !important;
@@ -383,11 +384,21 @@ body.dt-is-active #pmovie .pmovie__poster {
   text-decoration: none !important;
   line-height: 1.25 !important;
   border: 0 !important;
+  margin: 0 !important;
+  cursor: pointer !important;
+  text-align: left !important;
+  font-family: inherit !important;
   transition: color 0.15s ease, background 0.15s ease;
 }
-a.kn-nav-head:hover {
+.kn-nav-head:hover,
+.kn-nav-head.is-open {
   color: #ff5722 !important;
   background: #162635 !important;
+}
+.kn-nav-head-left {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 12px !important;
 }
 .kn-nav-ico {
   width: 20px !important;
@@ -398,16 +409,32 @@ a.kn-nav-head:hover {
   position: static !important;
   margin: 0 !important;
 }
+.kn-nav-head.is-open .kn-nav-ico,
+.kn-nav-head:hover .kn-nav-ico {
+  color: #ff5722 !important;
+}
+.kn-nav-arrow {
+  font-size: 12px !important;
+  color: rgba(255, 255, 255, 0.6) !important;
+  transition: transform 0.2s ease, color 0.15s ease;
+}
+.kn-nav-head.is-open .kn-nav-arrow {
+  transform: rotate(180deg);
+  color: #ff5722 !important;
+}
 .kn-nav-subbox {
   display: flex !important;
   flex-direction: column !important;
-  padding: 8px 0 10px 0 !important;
+  padding: 6px 0 8px 0 !important;
   background: #1a2937 !important;
   border-top: 1px solid rgba(255, 255, 255, 0.04) !important;
 }
+.kn-nav-subbox[hidden] {
+  display: none !important;
+}
 .kn-nav-sublink {
   display: block !important;
-  padding: 8px 20px 8px 26px !important;
+  padding: 8px 20px 8px 50px !important;
   font-size: 14px !important;
   font-weight: 500 !important;
   color: rgba(241, 245, 249, 0.88) !important;
