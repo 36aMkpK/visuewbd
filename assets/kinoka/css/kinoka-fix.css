@@ -481,13 +481,14 @@ body:not(.dt-is-active) #pmovie .pmovie__poster {
 .kinoka-mob-genres-list a:hover {
   color: #ff5722 !important;
 }
-/* ===== hayfilms.com-aligned detail layout enhancements ===== */
+
+/* === HDRezka4K Native 1:1 Layout === */
 #pmovie .kinoka-desktop-side {
   display: none;
 }
 @media (min-width: 1220px) {
   #pmovie .cols {
-    align-items: flex-start;
+    align-items: stretch;
   }
   #pmovie .kinoka-desktop-side {
     display: block;
@@ -509,11 +510,24 @@ body:not(.dt-is-active) #pmovie .pmovie__poster {
   }
   #pmovie #detail-bg.page__subcols {
     min-height: auto !important;
-    padding: 100px 40px 26px !important;
-    row-gap: 16px !important;
+    padding: 96px 40px 24px !important;
+    row-gap: 12px !important;
+  }
+  #pmovie .pmovie__header-list {
+    margin-right: 0 !important;
   }
   #pmovie #detail-bg .blurred-bg {
     max-height: 100% !important;
+  }
+  #pmovie #detail-bg .page__subcol-header {
+    margin-bottom: 4px !important;
+  }
+  #pmovie #detail-bg .page__subcol-meta {
+    margin-top: 0 !important;
+    margin-bottom: 8px !important;
+  }
+  #pmovie #detail-bg .page__subcol-ctrl {
+    margin-top: 6px !important;
   }
   #pmovie #detail-bg .page__subtitle {
     margin-top: 8px !important;
@@ -522,15 +536,15 @@ body:not(.dt-is-active) #pmovie .pmovie__poster {
   #pmovie #detail-bg .page__text {
     margin-bottom: 0 !important;
   }
-  #pmovie .pmovie__header-list {
-    margin-right: -40px !important;
+  #pmovie .kinoka-footer-links {
+    padding-right: 76px;
   }
 }
 
 .kinoka-side-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
   padding-top: 6px;
 }
 .kinoka-side-item {
@@ -539,8 +553,8 @@ body:not(.dt-is-active) #pmovie .pmovie__poster {
   gap: 10px;
   text-decoration: none;
   color: inherit;
-  padding: 6px;
-  border-radius: 6px;
+  padding: 5px;
+  border-radius: 4px;
   transition: background 0.2s ease;
 }
 .kinoka-side-item:hover {
@@ -550,7 +564,7 @@ body:not(.dt-is-active) #pmovie .pmovie__poster {
   width: 48px;
   height: 68px;
   flex: 0 0 48px;
-  border-radius: 4px;
+  border-radius: 3px;
   overflow: hidden;
   background: #0b161f;
 }
@@ -598,23 +612,21 @@ body:not(.dt-is-active) .kinoka-side-item__title {
   color: #fff !important;
 }
 
-/* Share bar matching hayfilms.com olive strip */
-.kinoka-share-bar {
-  background: #7a7a48;
-  color: #fff;
-  padding: 12px 18px;
-  margin-top: 14px;
-  border-radius: 4px;
-  flex-wrap: wrap;
+/* Native olive share bar */
+#pmovie .pmovie__player-bottom {
+  min-height: 50px;
+  padding: 6px 0 6px 15px;
+  margin-top: 10px;
   gap: 10px;
 }
-.kinoka-share-bar__left {
-  flex-wrap: wrap;
+#pmovie .pmovie__share {
   gap: 8px;
+  flex-wrap: wrap;
 }
-.kinoka-share-bar__label {
+.kinoka-share-label {
   font-size: 14px;
   font-weight: 600;
+  color: #fff;
   margin-right: 4px;
 }
 .kinoka-share-btn {
@@ -633,7 +645,12 @@ body:not(.dt-is-active) .kinoka-side-item__title {
 }
 .kinoka-share-btn:hover {
   transform: translateY(-1px);
-  opacity: 0.9;
+  opacity: 0.92;
+}
+.kinoka-share-txt {
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: -0.4px;
 }
 .kinoka-share-tg { background: #229ed9; }
 .kinoka-share-wa { background: #25d366; }
@@ -642,75 +659,38 @@ body:not(.dt-is-active) .kinoka-side-item__title {
 .kinoka-share-copy { background: rgba(0, 0, 0, 0.35); }
 .kinoka-share-copied {
   font-size: 12px;
-  background: rgba(0, 0, 0, 0.45);
+  background: rgba(0, 0, 0, 0.5);
   color: #fff;
   padding: 4px 10px;
   border-radius: 12px;
 }
 
-/* Bookmark / Actions bar */
-.kinoka-actions-bar {
-  background: #1b2935;
-  padding: 12px 18px;
-  margin-top: 10px;
-  border-radius: 4px;
+/* Native dark bookmarks + likes bar */
+#pmovie .pmovie__player-bottom-2 {
   gap: 12px;
-}
-body:not(.dt-is-active) .kinoka-actions-bar {
-  background: #eef1f5;
-}
-.kinoka-bookmark-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
-  border-radius: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(255, 255, 255, 0.08);
-  color: #e6e6e6;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.2s ease, border-color 0.2s ease;
-}
-.kinoka-bookmark-btn:hover,
-.kinoka-bookmark-btn.is-saved {
-  background: #da5c08;
-  border-color: #da5c08;
-  color: #fff;
-}
-body:not(.dt-is-active) .kinoka-bookmark-btn {
-  color: #1f2937;
-  border-color: rgba(0, 0, 0, 0.15);
-  background: #fff;
-}
-
-/* Breadcrumbs bar */
-#detail-speedbar.speedbar {
-  background: #1b2935;
-  color: #a3a3a3;
-  padding: 16px 24px;
-  margin-top: 24px;
-  border-radius: 4px;
-  font-size: 13px;
-  display: flex;
   flex-wrap: wrap;
-  align-items: center;
+}
+#pmovie .pmovie__fav a.is-saved {
+  background: #da5c08 !important;
+  color: #fff !important;
+}
+#pmovie .pmovie__rating-likes {
   gap: 8px;
 }
-#detail-speedbar.speedbar a {
-  color: #e6e6e6;
+#pmovie .pmovie__rating-likes > a {
+  padding: 0 14px;
+  color: #fff;
+  background: #05b5c5;
   text-decoration: none;
+  font-weight: 600;
+  font-size: 13px;
 }
-#detail-speedbar.speedbar a:hover {
-  color: #da5c08;
+#pmovie .pmovie__rating-likes > a + a {
+  background: #df565a;
 }
-body:not(.dt-is-active) #detail-speedbar.speedbar {
-  background: #eef1f5;
-  color: #555;
-}
-body:not(.dt-is-active) #detail-speedbar.speedbar a {
-  color: #111;
+#pmovie .pmovie__rating-likes > a.is-voted {
+  outline: 2px solid #fff;
+  outline-offset: 1px;
 }
 
 /* Footer links */
@@ -726,28 +706,4 @@ body:not(.dt-is-active) #detail-speedbar.speedbar a {
 }
 .kinoka-footer-links a:hover {
   color: #fff;
-}
-
-/* ===== Polish pass: hero alignment, spacing, and footer scrolltop clearance ===== */
-@media (min-width: 1220px) {
-  #pmovie .pmovie__header-list {
-    margin-right: 0 !important;
-  }
-  #pmovie #detail-bg.page__subcols {
-    padding: 96px 40px 24px !important;
-    row-gap: 12px !important;
-  }
-  #pmovie #detail-bg .page__subcol-header {
-    margin-bottom: 6px !important;
-  }
-  #pmovie #detail-bg .page__subcol-meta {
-    margin-top: 0 !important;
-    margin-bottom: 10px !important;
-  }
-  #pmovie #detail-bg .page__subcol-ctrl {
-    margin-top: 8px !important;
-  }
-  #pmovie .kinoka-footer-links {
-    padding-right: 76px;
-  }
 }

@@ -1336,6 +1336,33 @@
         try { localStorage.setItem(bmKey, JSON.stringify(list)); } catch (e) {}
       });
     }
+    var likeBtn = document.getElementById("kinoka-like-btn");
+    var dislikeBtn = document.getElementById("kinoka-dislike-btn");
+    var likeCnt = document.getElementById("kinoka-like-count");
+    var dislikeCnt = document.getElementById("kinoka-dislike-count");
+    if (likeBtn && dislikeBtn) {
+      var voteKey = "kinoka_vote_" + item.type + "_" + item.slug;
+      function getVote() { try { return localStorage.getItem(voteKey) || ""; } catch (e) { return ""; } }
+      function renderVote(v) {
+        likeBtn.classList.toggle("is-voted", v === "like");
+        dislikeBtn.classList.toggle("is-voted", v === "dislike");
+        if (likeCnt) likeCnt.textContent = v === "like" ? "1" : "0";
+        if (dislikeCnt) dislikeCnt.textContent = v === "dislike" ? "1" : "0";
+      }
+      renderVote(getVote());
+      likeBtn.addEventListener("click", function (e) {
+        e.preventDefault();
+        var next = getVote() === "like" ? "" : "like";
+        try { localStorage.setItem(voteKey, next); } catch (err) {}
+        renderVote(next);
+      });
+      dislikeBtn.addEventListener("click", function (e) {
+        e.preventDefault();
+        var next = getVote() === "dislike" ? "" : "dislike";
+        try { localStorage.setItem(voteKey, next); } catch (err) {}
+        renderVote(next);
+      });
+    }
 
     bindImgFallbacks(root);
   }
