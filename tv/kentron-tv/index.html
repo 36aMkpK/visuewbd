@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8" />
+  <title>Kentron — ուղիղ եթեր օնլայն | KINO KA</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0c1016" />
+  <meta name="description" content="Դիտել Kentron հեռուստաալիքը ուղիղ եթերում օնլայն HD որակով անվճար KINO KA-ում։" />
+  <meta name="keywords" content="Kentron, Ընդհանուր, ուղիղ եթեր, TV օնլայն, հեռուստաալիք, KINO KA" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="KINO KA" />
+  <link rel="canonical" href="https://kinoka.space/tv/kentron-tv/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="KINO KA" />
+  <meta property="og:locale" content="hy_AM" />
+  <meta property="og:title" content="Kentron — ուղիղ եթեր օնլայն | KINO KA" />
+  <meta property="og:description" content="Դիտել Kentron հեռուստաալիքը ուղիղ եթերում օնլայն HD որակով անվճար KINO KA-ում։" />
+  <meta property="og:url" content="https://kinoka.space/tv/kentron-tv/" />
+  <meta property="og:image" content="https://myimgs.org/storage/images/106559/channels4_profile-4psll.png" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Kentron — ուղիղ եթեր օնլայն | KINO KA" />
+  <meta name="twitter:description" content="Դիտել Kentron հեռուստաալիքը ուղիղ եթերում օնլայն HD որակով անվճար KINO KA-ում։" />
+  <meta name="twitter:image" content="https://myimgs.org/storage/images/106559/channels4_profile-4psll.png" />
+
+  <script type="application/ld+json" id="kinoka-schema">
+{
+  "@context": "https://schema.org",
+  "@type": "BroadcastChannel",
+  "name": "Kentron",
+  "description": "Դիտել Kentron հեռուստաալիքը ուղիղ եթերում օնլայն HD որակով անվճար KINO KA-ում։",
+  "url": "https://kinoka.space/tv/kentron-tv/",
+  "inBroadcastLineup": {
+    "@type": "CableOrSatelliteService",
+    "name": "KINO KA TV"
+  }
+}
+  </script>
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link href="/assets/kinoka/css/common.css" type="text/css" rel="stylesheet" />
+  <link href="/assets/kinoka/css/styles.css" type="text/css" rel="stylesheet" />
+  <link href="/assets/kinoka/css/engine.css" type="text/css" rel="stylesheet" />
+  <link href="/assets/kinoka/css/fontawesome.css" type="text/css" rel="stylesheet" />
+  <link href="/assets/kinoka/css/styles-support.css" type="text/css" rel="stylesheet" media="screen and (min-width: 1220px)" />
+  <link href="/assets/kinoka/css/kinoka-fix.css" type="text/css" rel="stylesheet" />
+</head>
+<body id="pmovie">
+  <script>
+    if (localStorage.getItem('theme') === 'light') {
+      document.body.classList.remove('dt-is-active');
+    } else {
+      document.body.classList.add('dt-is-active');
+    }
+  </script>
+
+  <div class="wrapper">
+    <div class="wrapper-container wrapper-main">
+      <header class="header d-flex jc-space-between ai-center">
+        <a href="/" class="logo header__logo">
+          <div class="logo__title"><span>KINO</span>KA</div>
+        </a>
+        <div class="header__search">
+          <form id="quicksearch" method="get" action="/">
+            <div class="header__search-box">
+              <input id="ajax_search" name="story" placeholder="Փնտրել ֆիլմ կամ սերիալ..." type="text" autocomplete="off" />
+              <button type="submit" class="search-btn" aria-label="Փնտրել"><span class="fal fa-search"></span></button>
+            </div>
+          </form>
+        </div>
+        <ul class="theme-toggle" title="Գիշեր / Ցերեկ">
+          <li><span class="fal fa-moon"></span></li>
+          <li><span class="fal fa-sun"></span></li>
+        </ul>
+        <div class="header__btn-menu d-none js-show-mobile-menu"><span class="fal fa-bars"></span></div>
+      </header>
+
+      <div class="content flex-grow-1 cols d-flex">
+        <aside class="col-side">
+          <div class="side-block js-this-in-mobile-menu">
+            <ul class="side-block__content side-block__menu">
+              <li><a href="/movies/">Ֆիլմեր</a><span class="fal fa-camera-movie"></span></li>
+              <li><a href="/series/">Սերիալներ</a><span class="fal fa-popcorn"></span></li>
+              <li><a href="/tv/">TV օնլայն</a><span class="fal fa-tv"></span></li>
+            </ul>
+          </div>
+
+          <div class="side-block">
+            <div class="side-block__title">Ընտրված ֆիլմեր</div>
+            <div class="side-block__content d-grid-mob" id="sidebar-upcoming"></div>
+          </div>
+        </aside>
+
+        <main class="col-main flex-grow-1">
+          <div class="page-padding" id="movie-detail-root">
+            <article class="page ignore-select pmovie">
+              <div class="page__subcols js-bg-poster" id="detail-bg" data-imgbg="/assets/kinoka/images/bg.jpg">
+                <header class="page__subcol-header">
+                  <h1 id="detail-title">Բեռնվում է...</h1>
+                  <div class="pmovie__original-title" id="detail-original"></div>
+                </header>
+                <header class="page__subcol-meta">
+                  <div class="pmovie__year" id="detail-year"></div>
+                  <div class="pmovie__quality d-flex ai-center">Որակ.<div id="detail-quality">HD</div></div>
+                </header>
+                <div class="page__subcol-side">
+                  <div class="pmovie__poster img-fit-cover">
+                    <img id="detail-poster" src="/assets/kinoka/dleimages/no_image.jpg" loading="lazy" alt="Պոստեր" />
+                    <div id="detail-badge" class="poster__label blue anim" style="display:none;"></div>
+                  </div>
+                </div>
+                <div class="page__subcol-ctrl">
+                  <div class="bslide__btns d-flex icon-at-right">
+                    <button class="bslide__btn-watch js-scroll-to">Դիտել օնլայն</button>
+                  </div>
+                </div>
+                <ul class="page__subcol-info pmovie__header-list" id="detail-info-list"></ul>
+                <h2 class="page__subtitle">Նկարագրություն</h2>
+                <div class="page__text full-text clearfix" id="detail-desc"></div>
+              </div>
+
+              <h2 class="page__subtitle tac" id="detail-watch-heading">Դիտել օնլայն</h2>
+              <div class="pmovie__player" id="detail-player-wrap">
+                <div class="video-inside video-responsive">
+                  <iframe id="detail-iframe" frameborder="0" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture"></iframe>
+                </div>
+              </div>
+              <div id="detail-episodes" style="display:none;"></div>
+
+              <section class="sect pmovie__related" style="margin-top:28px;">
+                <h2 class="sect__title sect__header">Դիտեք նաև</h2>
+                <div class="sect__content d-grid" id="detail-related"></div>
+              </section>
+            </article>
+          </div>
+        </main>
+      </div>
+
+
+
+      <footer class="footer d-flex ai-center">
+        <div class="footer__text flex-grow-1">© 2026 KINO KA. Ֆիլմեր, սերիալներ և հեռուստաալիքներ օնլայն։</div>
+      </footer>
+    </div>
+  </div>
+
+  <script>window.KINOKA_PRELOAD = {"type":"channel","slug":"kentron-tv"};</script>
+  <script src="/assets/kinoka/js/kinoka-app.js"></script>
+  <script src="/data/movies.js"></script>
+  <script src="/data/series.js"></script>
+  <script src="/data/channels.js"></script>
+  <script src="/data/watchpages.js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" crossorigin="anonymous"></script>
+  <script src="/assets/kinoka/js/libs.js"></script>
+</body>
+</html>
