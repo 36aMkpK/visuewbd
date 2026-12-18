@@ -769,8 +769,9 @@
     if (!root) return;
 
     var params = new URLSearchParams(window.location.search);
-    var reqType = params.get("type") || "";
-    var reqSlug = params.get("slug") || params.get("id") || params.get("token") || "";
+    var preload = window.KINOKA_PRELOAD || {};
+    var reqType = params.get("type") || preload.type || "";
+    var reqSlug = params.get("slug") || params.get("id") || params.get("token") || preload.slug || "";
 
     var item = allItems.find(function (it) {
       return (!reqType || it.type === reqType) && (it.slug === reqSlug || (it.token && it.token === reqSlug));
