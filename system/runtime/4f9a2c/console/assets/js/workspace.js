@@ -298,7 +298,7 @@ watchpages: [],
       const streamUrl = output._streamUrl || "";
       delete output._streamUrl;
       delete output.streamB64;
-      output.streamParts = splitAndShuffleLink(streamUrl); output.showOnHome = item.showOnHome !== false;
+      output.streamParts = splitAndShuffleLink(streamUrl); output.showOnHome = item.showOnHome !== false; output.enabled = item.enabled !== false;
       if (output._iframeUrl !== undefined) {
         const iframeUrl = String(output._iframeUrl || "").trim();
         delete output._iframeUrl;
@@ -653,15 +653,25 @@ watchpages: [],
     $("channelsTable").innerHTML = items.map((item) => {
       const index = state.channels.indexOf(item);
       const image = item.remotePoster || item.logo;
-      const status = item._streamUrl ? '<span class="tag tag-green">Հղումը կա</span>' : '<span class="tag">Հղում չկա</span>';
+      const isEnabled = item.enabled !== false;
+      const enabledTag = isEnabled
+        ? '<span class="tag tag-green">Միացված է</span>'
+        : '<span class="tag" style="background:rgba(224,98,98,.18);color:#ff8a8a;border-color:rgba(224,98,98,.35);">Անջատված է</span>';
+      const streamTag = item._streamUrl ? '<span class="tag tag-green">Հղումը կա</span>' : '<span class="tag">Հղում չկա</span>';
+      const status = '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">' + enabledTag + streamTag + '</div>';
+      const toggleLabel = isEnabled ? 'Անջատել' : 'Միացնել';
+      const toggleStyle = isEnabled
+        ? 'border-color:rgba(224,98,98,.4);color:#ff8a8a;'
+        : 'border-color:rgba(0,153,168,.45);color:#39d0dd;';
       const thumb = image
         ? '<img class="table-thumb" src="' + escapeHtml(imageSrc(image)) + '" alt="" onerror="this.style.visibility=\'hidden\'">'
         : '<span class="table-thumb"></span>';
-      return '<tr><td><div class="table-item">' + thumb +
+      return '<tr style="' + (isEnabled ? '' : 'opacity:.65;') + '"><td><div class="table-item">' + thumb +
         '<div><b>' + escapeHtml(item.title) + '</b><small>' + escapeHtml(item.slug) + '</small><div style="margin-top:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;"><code style="opacity:.85;word-break:break-all;">' + escapeHtml(window.location.origin + "/tv/" + encodeURIComponent(item.slug || item.id) + ".html") + '</code><button class="btn btn-secondary btn-sm" type="button" data-copy-link="' + escapeHtml(window.location.origin + "/tv/" + encodeURIComponent(item.slug || item.id) + ".html") + '">Պատճենել հղումը</button></div></div></div></td>' +
         '<td><span class="category-pill">' + escapeHtml(item.categoryName || item.category || "—") + '</span></td>' +
         '<td>' + escapeHtml(item.quality || "—") + '</td><td>' + status + '</td>' +
-        '<td class="action-cell"><button class="icon-action" data-edit-channel="' + index + '" title="Խմբագրել">✎</button>' +
+        '<td class="action-cell" style="white-space:nowrap;"><button class="btn btn-secondary btn-sm" type="button" data-toggle-channel="' + index + '" style="margin-right:6px;' + toggleStyle + '">' + toggleLabel + '</button>' +
+        '<button class="icon-action" data-edit-channel="' + index + '" title="Խմբագրել">✎</button>' +
         '<button class="icon-action delete" data-delete-channel="' + index + '" title="Ջնջել">×</button></td></tr>';
     }).join("");
   }
@@ -1156,7 +1166,7 @@ watchpages: [],
       makeTextArea("Iframe հղում (ըստ ցանկության)", "f-iframeUrl", old && (old._iframeUrl || (old.iframeB64 ? decodeB64(old.iframeB64) : old.iframeUrl) || ""), "https://... կամ <iframe src=\"...\">", "Կարող եք տեղադրել Iframe URL կամ <iframe src=\"...\"> կոդ։") +
       makeField("Նվագարկչի էջի հղում (playerUrl)", "f-playerUrl", old && old.playerUrl, "/pages/channels/news-tv.html", "Ավտոմատ թարմացվում է, երբ slug-ը փոխվում է կամ նոր ալիք է ստեղծվում։") +
       makeAssetField("Լոգո (URL կամ ներբեռնում)", "f-logo", old && old.logo, "channels", "logo") +
-      makeField("Արտաքին լոգոյի հղում (ըստ ցանկության)", "f-remote", old && old.remotePoster, "https://...") + makeCheckbox("Ցուցադրել գլխավոր էջում", "f-showOnHome", !old || old.showOnHome !== false) +
+      makeField("Արտաքին լոգոյի հղում (ըստ ցանկության)", "f-remote", old && old.remotePoster, "https://...") + makeCheckbox("Միացված է (ցուցադրել կայքում)", "f-channelEnabled", !old || old.enabled !== false) + makeCheckbox("Ցուցադրել գլխավոր էջում", "f-showOnHome", !old || old.showOnHome !== false) +
       '</div><div class="modal-note">Ալիքը կօգտագործի կայքում արդեն առկա ընդհանուր նվագարկչի էջը։</div>';
     openModal(old ? "Խմբագրել հեռուստաալիքը" : "Ավելացնել հեռուստաալիք", body, saveChannel, "channel", index);
   }
@@ -1295,7 +1305,9 @@ watchpages: [],
         return (manualPlayerUrl.startsWith("/") || /^https?:\/\//i.test(manualPlayerUrl)) ? manualPlayerUrl : ("/" + manualPlayerUrl);
       })(),
       _streamUrl: stream,
-      _iframeUrl: iframeUrl, showOnHome: $("f-showOnHome") ? $("f-showOnHome").checked : true
+      _iframeUrl: iframeUrl,
+      enabled: $("f-channelEnabled") ? $("f-channelEnabled").checked : true,
+      showOnHome: $("f-showOnHome") ? $("f-showOnHome").checked : true
     });
 
     const previousChannels = state.channels.slice();
@@ -2072,6 +2084,31 @@ async function updateSitemapXmlWithUrl(pageUrl) {
     }
 
     $("channelsTable").addEventListener("click", (event) => {
+      const copyBtn = event.target.closest("[data-copy-link]");
+      if (copyBtn) {
+        const url = copyBtn.dataset.copyLink || "";
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(() => showToast("Հղումը պատճենվեց")).catch(() => {});
+        } else {
+          showToast(url);
+        }
+        return;
+      }
+      const toggle = event.target.closest("[data-toggle-channel]");
+      if (toggle) {
+        const idx = Number(toggle.dataset.toggleChannel);
+        const ch = state.channels[idx];
+        if (!Number.isNaN(idx) && ch) {
+          runSave(toggle, async () => {
+            const nextState = !(ch.enabled !== false);
+            ch.enabled = nextState;
+            await saveText("data/channels.js", encodeChannels(), (nextState ? "Enable" : "Disable") + " TV channel " + (ch.slug || ch.id));
+            renderChannels();
+            showToast(nextState ? "Հեռուստաալիքը միացվեց։" : "Հեռուստաալիքը անջատվեց։");
+          });
+        }
+        return;
+      }
       const edit = event.target.closest("[data-edit-channel]");
       const del = event.target.closest("[data-delete-channel]");
       if (edit) openChannelEditor(Number(edit.dataset.editChannel));

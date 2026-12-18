@@ -386,6 +386,7 @@
         episodesLabel: "Ուղիղ եթեր",
         landingUrl: playerHref,
         logoFit: c.logoFit || "contain",
+        enabled: c.enabled !== false,
         showOnHome: c.showOnHome !== false,
         href: "/tv/" + encodeURIComponent(slug) + ".html"
       });
@@ -484,7 +485,7 @@
     if (!grid) return;
 
     // Exclude secret watch pages from public home grid
-    var publicItems = allItems.filter(function (i) { return i.type !== "watch"; });
+    var publicItems = allItems.filter(function (i) { return i.type !== "watch" && !(i.type === "channel" && i.enabled === false); });
 
     var sliderEl = document.getElementById("owl-big");
     var upcomingEl = document.getElementById("sidebar-upcoming");
@@ -1189,6 +1190,10 @@
       if (!playerWrap) return;
       if (item.type === "channel") {
         // NEVER embed old /pages/channels/*.html Hayerov TV page inside an iframe
+        if (item.enabled === false) {
+          showPlayerMessage("Այս հեռուստաալիքը ժամանակավորապես անջատված է։");
+          return;
+        }
         var direct = resolveChannelStream(item._channelRaw, item.slug);
         if (direct) {
           playHlsStream(direct);
@@ -1350,7 +1355,7 @@
 
     if (relatedEl) {
       var sameType = allItems.filter(function (it) {
-        return it.type !== "watch" && it.slug !== item.slug && it.type === item.type;
+        return it.type !== "watch" && !(it.type === "channel" && it.enabled === false) && it.slug !== item.slug && it.type === item.type;
       });
       var rel = sameType.slice(0, 6);
       if (rel.length < 6 && item.type !== "channel") {

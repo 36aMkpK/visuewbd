@@ -332,7 +332,9 @@ function main() {
     });
 
     writeItemPage(path.join("tv", slug + ".html"), html);
-    sitemapEntries.push({ loc: canonicalUrl, priority: "0.7", changefreq: "daily" });
+    if (c.enabled !== false) {
+      sitemapEntries.push({ loc: canonicalUrl, priority: "0.7", changefreq: "daily" });
+    }
     count++;
   });
 
