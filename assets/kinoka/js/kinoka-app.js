@@ -213,7 +213,7 @@
         showInSlider: m.showInSlider === true,
         inSlider: m.inSlider === true,
         featured: m.featured === true,
-        href: "/movie.html?type=movie&slug=" + encodeURIComponent(slug)
+        href: "/movies/" + encodeURIComponent(slug) + "/"
       });
     });
 
@@ -265,7 +265,7 @@
         showInSlider: s.showInSlider === true,
         inSlider: s.inSlider === true,
         featured: s.featured === true,
-        href: "/movie.html?type=series&slug=" + encodeURIComponent(slug)
+        href: "/series/" + encodeURIComponent(slug) + "/"
       });
     });
 
@@ -306,7 +306,7 @@
         landingUrl: playerHref,
         logoFit: c.logoFit || "contain",
         showOnHome: c.showOnHome !== false,
-        href: "/movie.html?type=channel&slug=" + encodeURIComponent(slug)
+        href: "/tv/" + encodeURIComponent(slug) + "/"
       });
     });
 
@@ -1514,10 +1514,43 @@
     });
   }
 
-    document.addEventListener("DOMContentLoaded", function () {
+    function loadGlobalAds() {
+    if (window.__kinokaAdsLoaded) return;
+    window.__kinokaAdsLoaded = true;
+    try {
+      fetch("/config/ads.json?v=" + Math.floor(Date.now() / 60000))
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (cfg) {
+          if (!cfg || cfg.enabled === false) return;
+          var raw = String(cfg.script || "").trim();
+          if (!raw) return;
+          var holder = document.createElement("div");
+          holder.innerHTML = raw;
+          var scripts = holder.querySelectorAll("script");
+          if (scripts.length) {
+            scripts.forEach(function (oldS) {
+              var s = document.createElement("script");
+              Array.from(oldS.attributes).forEach(function (attr) {
+                s.setAttribute(attr.name, attr.value);
+              });
+              if (oldS.src) {
+                s.async = true;
+              } else if (oldS.textContent) {
+                s.textContent = oldS.textContent;
+              }
+              document.head.appendChild(s);
+            });
+          }
+        })
+        .catch(function () {});
+    } catch (e) {}
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
     cleanHomeUrl();
     window.switchLight();
     bindThemeToggle();
+    loadGlobalAds();
     var allItems = normalizeData();
     populateMobileMenuGenres(allItems);
     initIndexPage(allItems);
