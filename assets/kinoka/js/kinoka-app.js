@@ -891,7 +891,7 @@
 
     function getEpisodeLabel(ep, idx) {
       if (!ep) return "Սերիա " + (idx + 1);
-      var seasonPart = ep.season ? ("Ս" + ep.season + " · ") : "";
+      var seasonPart = ep.season ? ("Սեզոն " + ep.season + " · ") : "";
       if (ep.episode) return seasonPart + "Սերիա " + ep.episode;
       return ep.title || ("Սերիա " + (idx + 1));
     }
