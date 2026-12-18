@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ֆիլմեր օնլայն HD որակով — KINO KA</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0c1016" />
+  <meta name="description" content="Լավագույն հայկական և համաշխարհային ֆիլմերը օնլայն HD և Full HD որակով։ Անվճար դիտում KINO KA-ում։" />
+  <meta name="keywords" content="ֆիլմեր օնլայն, նոր ֆիլմեր, հայկական ֆիլմեր, HD ֆիլմեր, filmer online, kinoka movies, KINO KA" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="KINO KA" />
+  <link rel="canonical" href="https://kinoka.space/movies/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="KINO KA" />
+  <meta property="og:locale" content="hy_AM" />
+  <meta property="og:title" content="Ֆիլմեր օնլայն HD որակով — KINO KA" />
+  <meta property="og:description" content="Լավագույն հայկական և համաշխարհային ֆիլմերը օնլայն HD և Full HD որակով։ Անվճար դիտում KINO KA-ում։" />
+  <meta property="og:url" content="https://kinoka.space/movies/" />
+  <meta property="og:image" content="https://kinoka.space/assets/kinoka/images/bg.jpg" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ֆիլմեր օնլայն HD որակով — KINO KA" />
+  <meta name="twitter:description" content="Լավագույն հայկական և համաշխարհային ֆիլմերը օնլայն HD և Full HD որակով։ Անվճար դիտում KINO KA-ում։" />
+  <meta name="twitter:image" content="https://kinoka.space/assets/kinoka/images/bg.jpg" />
+
+  <script type="application/ld+json" id="kinoka-schema">
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "name": "Ֆիլմեր օնլայն HD որակով — KINO KA",
+      "description": "Լավագույն հայկական և համաշխարհային ֆիլմերը օնլայն HD և Full HD որակով։ Անվճար դիտում KINO KA-ում։",
+      "url": "https://kinoka.space/movies/",
+      "inLanguage": "hy",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "KINO KA",
+        "url": "https://kinoka.space/"
+      }
+    }
+  </script>
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link href="/assets/kinoka/css/common.css" type="text/css" rel="stylesheet" />
+  <link href="/assets/kinoka/css/styles.css" type="text/css" rel="stylesheet" />
+  <link href="/assets/kinoka/css/engine.css" type="text/css" rel="stylesheet" />
+  <link href="/assets/kinoka/css/fontawesome.css" type="text/css" rel="stylesheet" />
+  <link href="/assets/kinoka/css/styles-support.css" type="text/css" rel="stylesheet" media="screen and (min-width: 1220px)" />
+  <link href="/assets/kinoka/css/kinoka-fix.css" type="text/css" rel="stylesheet" />
+</head>
+<body data-page-type="movie">
+  <script>
+    if (localStorage.getItem('theme') === 'light') {
+      document.body.classList.remove('dt-is-active');
+    } else {
+      document.body.classList.add('dt-is-active');
+    }
+  </script>
+
+  <div class="wrapper">
+    <div class="wrapper-container wrapper-main">
+      <header class="header d-flex jc-space-between ai-center">
+        <a href="/" class="logo header__logo">
+          <div class="logo__title"><span>KINO</span> KA</div>
+          <p class="logo__caption">Ֆիլմեր · Սերիալներ · TV</p>
+        </a>
+        <div class="header__search">
+          <form id="quicksearch" method="get" action="/">
+            <div class="header__search-box">
+              <input id="ajax_search" name="story" placeholder="Փնտրել ֆիլմ, սերիալ կամ ալիք..." type="text" autocomplete="off" />
+              <button type="submit" class="search-btn" aria-label="Փնտրել"><span class="fal fa-search"></span></button>
+            </div>
+          </form>
+        </div>
+        <div class="soc-channels d-flex jc-flex-end flex-grow-1"></div>
+        <ul class="theme-toggle" title="Գիշեր / Ցերեկ">
+          <li><span class="fal fa-moon"></span></li>
+          <li><span class="fal fa-sun"></span></li>
+        </ul>
+        <div class="header__btn-menu d-none js-show-mobile-menu"><span class="fal fa-bars"></span></div>
+      </header>
+
+      <div class="content flex-grow-1 cols d-flex">
+        <aside class="col-side">
+          <div class="side-block js-this-in-mobile-menu">
+            <ul class="side-block__content side-block__menu">
+              <li><a href="/">Բոլորը</a><span class="fal fa-th-large"></span></li>
+              <li><a href="/movies/">Ֆիլմեր</a><span class="fal fa-camera-movie"></span>
+                <ul class="side-block__menu-hidden anim" id="sidebar-genres"></ul>
+              </li>
+              <li><a href="/series/">Սերիալներ</a><span class="fal fa-popcorn"></span></li>
+              <li><a href="/tv/">TV Ալիքներ</a><span class="fal fa-tv"></span></li>
+            </ul>
+          </div>
+
+          <div class="side-block">
+            <div class="side-block__title">Ընտրված ֆիլմեր</div>
+            <div class="side-block__content d-grid-mob" id="sidebar-upcoming"></div>
+          </div>
+        </aside>
+
+        <main class="col-main flex-grow-1">
+          <div class="kinoka-cat-hero"><h1>Ֆիլմեր</h1><p>Լավագույն հայկական և համաշխարհային ֆիլմերը օնլայն HD և Full HD որակով։ Անվճար դիտում KINO KA-ում։</p></div>
+
+          <div class="col-main__cols">
+            <div class="col-main__left">
+              <section class="sect flex-grow-1">
+                <div class="sect__header d-flex ai-center">
+                  <h2 class="sect__title flex-grow-1" id="section-title">Ֆիլմեր</h2>
+                  <div class="filter-block">
+                    <form class="filter-block__form" onsubmit="return false;">
+                      <div class="filter-block__cell" style="display:none;">
+                        <div class="filter-block__cell-content">
+                          <select id="filter-type" name="type">
+                            <option value="">Տեսակ (բոլորը)</option>
+                            <option value="movie" selected>Ֆիլմեր</option>
+                            <option value="series">Սերիալներ</option>
+                            <option value="channel">TV Ալիքներ</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="filter-block__cell">
+                        <div class="filter-block__cell-content">
+                          <select id="filter-genre" name="genre">
+                            <option value="">Ժանր (բոլորը)</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="filter-block__cell">
+                        <div class="filter-block__cell-content filter-block__cell-content--inp-year">
+                          <input type="text" id="filter-year" name="year_from" placeholder="Տարի սկս." />
+                        </div>
+                      </div>
+                      <div class="filter-block__cell filter-block__cell--btns">
+                        <div class="filter-block__cell-content">
+                          <button type="button" data-dlefilter="reset" title="Մաքրել"><span class="fal fa-times"></span></button>
+                        </div>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+
+                <div class="sect__content">
+                  <div class="d-grid" id="movie-grid"></div>
+                  <div class="pagination ignore-select" id="pagination"></div>
+                </div>
+              </section>
+            </div>
+
+            <div class="col-main__right">
+              <div class="side-block">
+                <div class="side-block__title">Սերիալներ</div>
+                <div class="upd-box-title">Վերջին թարմացումները</div>
+                <div class="side-block__content" id="sidebar-updates"></div>
+              </div>
+
+              <div class="side-block">
+                <div class="side-block__title">Ուղիղ եթեր (TV)</div>
+                <div class="side-block__content d-grid-mob" id="sidebar-channels"></div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+
+      <footer class="footer d-flex ai-center">
+        <div class="footer__text flex-grow-1">© 2026 KINO KA. Ֆիլմեր, սերիալներ և հեռուստաալիքներ օնլայն։</div>
+        <a href="/" class="footer__btn btn">Գլխավոր</a>
+      </footer>
+    </div>
+  </div>
+
+  <script src="/assets/kinoka/js/kinoka-app.js"></script>
+  <script src="/data/movies.js"></script>
+  <script src="/data/series.js"></script>
+  <script src="/data/channels.js"></script>
+  <script src="/data/watchpages.js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" crossorigin="anonymous"></script>
+  <script src="/assets/kinoka/js/libs.js"></script>
+</body>
+</html>

@@ -1,7 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /config/
-Disallow: /data/templates/
-Disallow: /watch/
-
-Sitemap: https://hayerovtv.online/sitemap.xml
+Disallow: /system/
+Sitemap: https://kinoka.space/sitemap.xml

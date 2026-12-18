@@ -470,7 +470,8 @@
       bindImgFallbacks(channelsEl);
     }
 
-    var state = { type: "", genre: "", yearFrom: 0, q: "", page: 1 };
+    var lockedType = document.body.getAttribute("data-page-type") || "";
+    var state = { type: lockedType, genre: "", yearFrom: 0, q: "", page: 1 };
 
     function renderHomeCarouselSection(title, typeKey, items, carouselClass) {
       if (!items.length) return "";
@@ -479,7 +480,7 @@
         '<div class="kinoka-home-sec">' +
         '<div class="kinoka-sec-head">' +
         '<h2 class="kinoka-sec-title">' + escHtml(title) + '</h2>' +
-        '<button type="button" class="kinoka-view-all" data-view-all="' + escHtml(typeKey) + '">Դիտել բոլորը →</button>' +
+        '<a class="kinoka-view-all" href="' + (typeKey === "movie" ? "/movies/" : (typeKey === "series" ? "/series/" : "/tv/")) + '">Դիտել բոլորը →</a>' +
         '</div>' +
         '<div class="' + carouselClass + '">' +
         sliced.map(renderCard).join("") +
@@ -653,7 +654,7 @@
     });
 
     var params = new URLSearchParams(window.location.search);
-    if (params.get("type")) {
+    if (!lockedType && params.get("type")) {
       state.type = params.get("type");
       if (typeSelect) typeSelect.value = state.type;
     }
@@ -689,6 +690,54 @@
     }
 
     document.title = item.title + " — KINO KA";
+    (function updateDynamicSeo() {
+      var siteOrigin = "https://kinoka.space";
+      var fullTitle = item.title + " — Դիտել օնլայն | KINO KA";
+      var descText = (item.description || (item.title + " — դիտեք օնլայն HD որակով KINO KA-ում։")).slice(0, 160);
+      var kwText = [item.title, item.originalTitle, item.genre, item.year, "օնլայն", "HD", "KINO KA"].filter(Boolean).join(", ");
+      var pageUrl = siteOrigin + "/movie.html?type=" + encodeURIComponent(item.type) + "&slug=" + encodeURIComponent(item.slug);
+      var imgUrl = item.poster && item.poster.indexOf("http") === 0 ? item.poster : (siteOrigin + (item.poster || "/assets/kinoka/images/bg.jpg"));
+
+      function setMeta(attr, key, val) {
+        var el = document.querySelector('meta[' + attr + '="' + key + '"]');
+        if (!el) {
+          el = document.createElement("meta");
+          el.setAttribute(attr, key);
+          document.head.appendChild(el);
+        }
+        el.setAttribute("content", val);
+      }
+      setMeta("name", "description", descText);
+      setMeta("name", "keywords", kwText);
+      setMeta("property", "og:title", fullTitle);
+      setMeta("property", "og:description", descText);
+      setMeta("property", "og:url", pageUrl);
+      setMeta("property", "og:image", imgUrl);
+      setMeta("property", "og:type", item.type === "series" ? "video.tv_show" : "video.movie");
+      setMeta("name", "twitter:title", fullTitle);
+      setMeta("name", "twitter:description", descText);
+      setMeta("name", "twitter:image", imgUrl);
+
+      var canon = document.querySelector('link[rel="canonical"]');
+      if (canon) canon.setAttribute("href", pageUrl);
+
+      var schemaEl = document.getElementById("kinoka-schema");
+      if (schemaEl) {
+        var schemaObj = {
+          "@context": "https://schema.org",
+          "@type": item.type === "series" ? "TVSeries" : (item.type === "channel" ? "TelevisionChannel" : "Movie"),
+          "name": item.title,
+          "description": descText,
+          "url": pageUrl,
+          "image": imgUrl,
+          "inLanguage": "hy"
+        };
+        if (item.year) schemaObj.datePublished = String(item.year);
+        if (item.genre) schemaObj.genre = item.genre;
+        if (item.director) schemaObj.director = { "@type": "Person", "name": item.director };
+        schemaEl.textContent = JSON.stringify(schemaObj);
+      }
+    })();
 
     var posterImg = document.getElementById("detail-poster");
     var bgContainer = document.getElementById("detail-bg");
@@ -781,7 +830,7 @@
       if (!playerWrap) return;
       destroyActivePlayer();
       playerWrap.innerHTML =
-        '<div style="padding:48px 20px;text-align:center;background:linear-gradient(145deg,#0c1016,#161d2b);color:#e2e8f0;border-radius:12px;min-height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;box-shadow:0 16px 40px rgba(0,0,0,0.45);">' +
+        '<div style="padding:48px 20px;text-align:center;background:linear-gradient(145deg,#0c1016,#161d2b);color:#e2e8f0;border-radius:0;min-height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;box-shadow:0 16px 40px rgba(0,0,0,0.45);">' +
         '<div class="fal fa-tv" style="font-size:38px;color:#ff5722;"></div>' +
         '<div style="font-size:15px;max-width:460px;line-height:1.55;">' + escHtml(msg) + '</div>' +
         '</div>';

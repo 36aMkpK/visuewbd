@@ -4,7 +4,7 @@
   width: 100%;
   aspect-ratio: 16 / 9;
   background: #000;
-  border-radius: 12px;
+  border-radius: 0 !important;
   overflow: hidden;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.52);
 }
@@ -185,28 +185,23 @@
 .kinoka-view-all {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   padding: 6px 12px;
-  border-radius: 999px;
+  border-radius: 3px;
   font-size: 13px;
-  font-weight: 600;
-  color: #fff;
-  background: rgba(255, 87, 34, 0.16);
-  border: 1px solid rgba(255, 87, 34, 0.42);
-  text-decoration: none;
+  font-weight: 500;
+  color: var(--tt);
+  background: var(--bg-2);
+  border: 1px solid rgba(128, 138, 156, 0.25);
+  text-decoration: none !important;
   cursor: pointer;
   white-space: nowrap;
-  transition: background 0.15s ease;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
 }
 .kinoka-view-all:hover {
+  color: #fff !important;
   background: #ff5722;
-  color: #fff;
-}
-body:not(.dt-is-active) .kinoka-view-all {
-  color: #c2410c;
-}
-body:not(.dt-is-active) .kinoka-view-all:hover {
-  color: #fff;
+  border-color: #ff5722;
 }
 .kinoka-carousel-2row {
   display: grid;
@@ -250,4 +245,32 @@ body:not(.dt-is-active) .kinoka-view-all:hover {
   .kinoka-carousel-1row {
     grid-auto-columns: calc(25% - 11px);
   }
+}
+
+/* Force straight square edges on ALL video players */
+#detail-player-wrap,
+#detail-player-wrap .video-inside,
+#detail-player-wrap iframe,
+#detail-player-wrap video,
+#detail-player-wrap .art-video-player,
+.kinoka-art-wrap,
+.kinoka-art-container,
+#kinoka-hls-video {
+  border-radius: 0 !important;
+}
+
+/* Clean category header for /movies/, /series/, /tv/ */
+.kinoka-cat-hero {
+  padding: 26px var(--indent) 12px;
+}
+.kinoka-cat-hero h1 {
+  font-size: 26px;
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+.kinoka-cat-hero p {
+  margin: 0;
+  font-size: 14px;
+  opacity: 0.78;
+  max-width: 680px;
 }

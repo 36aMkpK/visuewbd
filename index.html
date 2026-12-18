@@ -2,18 +2,43 @@
 <html lang="hy">
 <head>
   <meta charset="UTF-8" />
-  <title>KINO KA — Ֆիլմեր, սերիալներ և TV ալիքներ օնլայն</title>
+  <title>KINO KA — Ֆիլմեր, սերիալներ և TV ալիքներ օնլայն HD որակով</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0c1016" />
-  <link rel="preload" href="/assets/kinoka/css/common.css" as="style" />
-  <link rel="preload" href="/assets/kinoka/css/styles.css" as="style" />
-  <link rel="preload" href="/assets/kinoka/css/engine.css" as="style" />
-  <link rel="preload" href="/assets/kinoka/css/fontawesome.css" as="style" />
-  <link rel="preload" href="/assets/kinoka/webfonts/manrope-400.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/assets/kinoka/webfonts/manrope-500.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/assets/kinoka/webfonts/manrope-700.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/assets/kinoka/webfonts/fredoka-one-400.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/assets/kinoka/webfonts/fa-light-300.woff2" as="font" type="font/woff2" crossorigin />
+  <meta name="description" content="Դիտեք հայկական և արտասահմանյան ֆիլմեր, սերիալներ և ուղիղ եթերում հեռուստաալիքներ անվճար, առանց գրանցման, HD որակով KINO KA-ում։" />
+  <meta name="keywords" content="ֆիլմեր օնլայն, սերիալներ օնլայն, հայկական սերիալներ, TV ալիքներ ուղիղ եթեր, filmer online, serialner, KINO KA, kinoka.space" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="KINO KA" />
+  <link rel="canonical" href="https://kinoka.space/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="KINO KA" />
+  <meta property="og:locale" content="hy_AM" />
+  <meta property="og:title" content="KINO KA — Ֆիլմեր, սերիալներ և TV ալիքներ օնլայն HD որակով" />
+  <meta property="og:description" content="Դիտեք հայկական և արտասահմանյան ֆիլմեր, սերիալներ և ուղիղ եթերում հեռուստաալիքներ անվճար, առանց գրանցման, HD որակով KINO KA-ում։" />
+  <meta property="og:url" content="https://kinoka.space/" />
+  <meta property="og:image" content="https://kinoka.space/assets/kinoka/images/bg.jpg" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="KINO KA — Ֆիլմեր, սերիալներ և TV ալիքներ օնլայն HD որակով" />
+  <meta name="twitter:description" content="Դիտեք հայկական և արտասահմանյան ֆիլմեր, սերիալներ և ուղիղ եթերում հեռուստաալիքներ անվճար, առանց գրանցման, HD որակով KINO KA-ում։" />
+  <meta name="twitter:image" content="https://kinoka.space/assets/kinoka/images/bg.jpg" />
+
+  <script type="application/ld+json" id="kinoka-schema">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "KINO KA",
+      "description": "Դիտեք հայկական և արտասահմանյան ֆիլմեր, սերիալներ և ուղիղ եթերում հեռուստաալիքներ անվճար, առանց գրանցման, HD որակով KINO KA-ում։",
+      "url": "https://kinoka.space/",
+      "inLanguage": "hy",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://kinoka.space/?story={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+  </script>
   <link rel="shortcut icon" href="/favicon.ico" />
   <link href="/assets/kinoka/css/common.css" type="text/css" rel="stylesheet" />
   <link href="/assets/kinoka/css/styles.css" type="text/css" rel="stylesheet" />
@@ -58,12 +83,12 @@
         <aside class="col-side">
           <div class="side-block js-this-in-mobile-menu">
             <ul class="side-block__content side-block__menu">
-              <li><a href="#movie-grid" data-pick-type="">Բոլորը</a><span class="fal fa-th-large"></span></li>
-              <li><a href="#movie-grid" data-pick-type="movie">Ֆիլմեր</a><span class="fal fa-camera-movie"></span>
+              <li><a href="/">Բոլորը</a><span class="fal fa-th-large"></span></li>
+              <li><a href="/movies/">Ֆիլմեր</a><span class="fal fa-camera-movie"></span>
                 <ul class="side-block__menu-hidden anim" id="sidebar-genres"></ul>
               </li>
-              <li><a href="#movie-grid" data-pick-type="series">Սերիալներ</a><span class="fal fa-popcorn"></span></li>
-              <li><a href="#movie-grid" data-pick-type="channel">TV Ալիքներ</a><span class="fal fa-tv"></span></li>
+              <li><a href="/series/">Սերիալներ</a><span class="fal fa-popcorn"></span></li>
+              <li><a href="/tv/">TV Ալիքներ</a><span class="fal fa-tv"></span></li>
             </ul>
           </div>
 

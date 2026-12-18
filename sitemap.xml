@@ -1,113 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://hayerovtv.online/</loc>
+    <loc>https://kinoka.space/</loc>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://hayerovtv.online/pages/landing/verjin-gambit.html</loc>
-    <changefreq>weekly</changefreq>
+    <loc>https://kinoka.space/movies/</loc>
+    <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://hayerovtv.online/pages/landing/kaysrutyan-tevery.html</loc>
-    <changefreq>weekly</changefreq>
+    <loc>https://kinoka.space/series/</loc>
+    <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://hayerovtv.online/pages/landing/hashvehardar.html</loc>
-    <changefreq>weekly</changefreq>
+    <loc>https://kinoka.space/tv/</loc>
+    <changefreq>daily</changefreq>
     <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://hayerovtv.online/pages/landing/vendeta.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://hayerovtv.online/pages/landing/luse.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://hayerovtv.online/pages/channels/h1.html</loc>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://hayerovtv.online/pages/channels/fast-sports.html</loc>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://hayerovtv.online/pages/channels/artn-tv.html</loc>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://hayerovtv.online/pages/channels/kinoman.html</loc>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://hayerovtv.online/pages/channels/5-tv.html</loc>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://hayerovtv.online/pages/channels/us-armenia.html</loc>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://hayerovtv.online/pages/channels/armenia-tv.html</loc>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://hayerovtv.online/pages/channels/pan-armenian.html</loc>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://hayerovtv.online/pages/channels/setanta-sport-2.html</loc>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://hayerovtv.online/pages/channels/hayerov-tv.html</loc>
-    <changefreq>daily</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://hayerovtv.online/pages/movies/glxavor-hersoy.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://hayerovtv.online/pages/movies/vrijarunery-verjnaxax.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://hayerovtv.online/pages/movies/vayri-noloraki-mauglin.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://hayerovtv.online/pages/movies/sptak-tan-grohy.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://hayerovtv.online/pages/movies/sev-ayrin.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://hayerovtv.online/pages/movies/ansandznery.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
   </url>
 </urlset>
