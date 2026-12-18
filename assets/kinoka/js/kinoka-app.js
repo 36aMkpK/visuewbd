@@ -399,7 +399,7 @@
     var watchArr = Array.isArray(rawWatch) ? rawWatch : [];
     watchArr.forEach(function (w, idx) {
       if (!w) return;
-      var wSlug = w.slug || w.token || w.id || String(idx);
+      var wSlug = w.slug || w.pageToken || w.token || w.id || String(idx);
       var wTitle = pickText(w.title) || wSlug;
       items.push({
         type: "watch",
@@ -407,7 +407,7 @@
         badgeClass: "blue",
         badgeIcon: "fa-play",
         slug: String(wSlug),
-        token: w.token ? String(w.token) : "",
+        token: (w.pageToken || w.token || w.id) ? String(w.pageToken || w.token || w.id) : "",
         title: wTitle,
         originalTitle: w.originalTitle || "",
         year: w.year ? String(w.year) : "",
@@ -426,6 +426,10 @@
         players: collectPlayers(w),
         episodesList: Array.isArray(w.episodesList) ? w.episodesList : [],
         episodesLabel: "",
+        telegramUrl: (function () {
+          var rawTg = w.telegramUrl || (w.telegramB64 ? b64DecodeUtf8(w.telegramB64) : "");
+          return String(rawTg || "").trim();
+        })(),
         landingUrl: "",
         showOnHome: false,
         href: "/movie.html?type=watch&slug=" + encodeURIComponent(String(wSlug))
@@ -862,6 +866,10 @@
         return it.slug === reqSlug || (it.token && it.token === reqSlug);
       });
     }
+    if (!item && reqType === "watch" && reqSlug) {
+      root.innerHTML = '<div style="padding:48px 20px;text-align:center;">Այս գաղտնի էջը չի գտնվել կամ հեռացվել է։ <a href="/">Վերադառնալ գլխավոր</a></div>';
+      return;
+    }
     if (!item) item = allItems.find(function (it) { return it.type !== "watch"; }) || allItems[0];
     if (!item) {
       root.innerHTML = '<div style="padding:40px;text-align:center;">Տվյալներ չեն գտնվել։ <a href="/">Վերադառնալ գլխավոր</a></div>';
@@ -885,6 +893,9 @@
           document.head.appendChild(el);
         }
         el.setAttribute("content", val);
+      }
+      if (item.type === "watch") {
+        setMeta("name", "robots", "noindex, nofollow");
       }
       setMeta("name", "description", descText);
       setMeta("name", "keywords", kwText);
