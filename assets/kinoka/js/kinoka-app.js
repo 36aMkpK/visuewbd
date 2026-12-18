@@ -1320,128 +1320,76 @@
     return map[low] || clean;
   }
 
-  function populateMobileMenuGenres(allItems) {
+  function populateMobileMenuGenres() {
     var menuBlocks = document.querySelectorAll(".js-this-in-mobile-menu .side-block__menu");
     if (!menuBlocks.length) return;
 
-    function getUniqueGenres(items) {
-      var map = {};
-      items.forEach(function (it) {
-        if (!it || it.type === "watch" || !Array.isArray(it.genresList)) return;
-        it.genresList.forEach(function (g) {
-          var clean = translateGenreArmenian(g);
-          var norm = clean.toLowerCase();
-          if (!clean || norm === "հեռուստաալիք" || norm === "ուղիղ եթեր" || norm === "ընդհանուր") return;
-          if (!map[norm]) map[norm] = clean;
-        });
-      });
-      return Object.keys(map).map(function (k) { return map[k]; }).sort();
-    }
+    function enc(s) { return encodeURIComponent(s); }
 
-    function isCartoonItem(it) {
-      if (!it || it.type === "watch" || it.type === "channel") return false;
-      var gStr = String(it.genre || "").toLowerCase();
-      return gStr.indexOf("մուլտ") !== -1 || gStr.indexOf("animation") !== -1 || gStr.indexOf("cartoon") !== -1 || gStr.indexOf("мульт") !== -1;
-    }
-
-    var movieItems = allItems.filter(function (it) { return it.type === "movie" && !isCartoonItem(it); });
-    var seriesItems = allItems.filter(function (it) { return it.type === "series" && !isCartoonItem(it); });
-    var cartoonItems = allItems.filter(isCartoonItem);
-
-    var movieGenres = getUniqueGenres(movieItems);
-    var seriesGenres = getUniqueGenres(seriesItems);
-    var cartoonGenres = getUniqueGenres(cartoonItems).filter(function (g) {
-      return g.toLowerCase().indexOf("մուլտ") === -1;
-    });
-    var allGenres = getUniqueGenres(allItems);
-
-    function subLinksHtml(basePath, list, maxCount) {
-      return list.slice(0, maxCount).map(function (g) {
-        return '<a class="kn-nav-sublink" href="' + basePath + '?genre=' + encodeURIComponent(g) + '">' + escHtml(g) + '</a>';
-      }).join("");
-    }
-
-    function accordionGroup(iconClass, title, subHtml) {
-      return '<li class="kn-nav-group">' +
-        '<a href="#" role="button" class="kn-nav-head kn-nav-toggle" aria-expanded="false">' +
-          '<span class="kn-nav-head-left">' +
-            '<span class="fal ' + iconClass + ' kn-nav-ico"></span>' +
-            '<span>' + escHtml(title) + '</span>' +
-          '</span>' +
-          '<span class="fal fa-chevron-down kn-nav-arrow"></span>' +
+    var html =
+      '<li class="kn-nav-group">' +
+        '<a class="kn-nav-head" href="/movies/">' +
+          '<span class="fal fa-camera-movie kn-nav-ico"></span>' +
+          '<span>Ֆիլմեր</span>' +
         '</a>' +
-        '<div class="kn-nav-subbox" hidden>' + subHtml + '</div>' +
-      '</li>';
-    }
+        '<div class="kn-nav-subbox">' +
+          '<a class="kn-nav-sublink" href="/movies/?country=' + enc("Հայաստան") + '">Հայկական ֆիլմեր</a>' +
+          '<a class="kn-nav-sublink" href="/movies/?genre=' + enc("Դրամա") + '">Հին հայկական ֆիլմեր</a>' +
+          '<a class="kn-nav-sublink" href="/movies/">Ֆիլմեր հայերեն</a>' +
+        '</div>' +
+      '</li>' +
 
-    var html = '';
+      '<li class="kn-nav-group">' +
+        '<a class="kn-nav-head" href="/series/">' +
+          '<span class="fal fa-popcorn kn-nav-ico"></span>' +
+          '<span>Սերիալներ</span>' +
+        '</a>' +
+        '<div class="kn-nav-subbox">' +
+          '<a class="kn-nav-sublink" href="/series/?country=' + enc("Հայաստան") + '">Հայկական սերիալներ</a>' +
+          '<a class="kn-nav-sublink" href="/series/">Սերիալներ հայերեն</a>' +
+          '<a class="kn-nav-sublink" href="/?genre=' + enc("Դորամա") + '">Դորամա հայերեն</a>' +
+          '<a class="kn-nav-sublink" href="/?genre=' + enc("Դորամա") + '">Դորամաներ ռուսերեն</a>' +
+        '</div>' +
+      '</li>' +
 
-    // 1. Ֆիլմեր (separate collapsible submenu)
-    html += accordionGroup(
-      "fa-camera-movie",
-      "Ֆիլմեր",
-      '<a class="kn-nav-sublink" href="/movies/">Բոլոր ֆիլմերը</a>' + subLinksHtml("/movies/", movieGenres, 10)
-    );
+      '<li class="kn-nav-group">' +
+        '<a class="kn-nav-head" href="/?genre=' + enc("Մուլտֆիլմ") + '">' +
+          '<span class="fal fa-paw kn-nav-ico"></span>' +
+          '<span>Մուլտֆիլմեր</span>' +
+        '</a>' +
+        '<div class="kn-nav-subbox">' +
+          '<a class="kn-nav-sublink" href="/?genre=' + enc("Մուլտֆիլմ") + '">Հայկական մուլտֆիլմեր</a>' +
+          '<a class="kn-nav-sublink" href="/?genre=' + enc("Մուլտֆիլմ") + '">Մուլտֆիլմեր հայերեն</a>' +
+        '</div>' +
+      '</li>' +
 
-    // 2. Սերիալներ (separate collapsible submenu)
-    html += accordionGroup(
-      "fa-popcorn",
-      "Սերիալներ",
-      '<a class="kn-nav-sublink" href="/series/">Բոլոր սերիալները</a>' + subLinksHtml("/series/", seriesGenres, 10)
-    );
+      '<li class="kn-nav-group">' +
+        '<a class="kn-nav-head" href="/?genre=' + enc("Վավերագրական") + '">' +
+          '<span class="fal fa-film kn-nav-ico"></span>' +
+          '<span>Վավերագրական</span>' +
+        '</a>' +
+      '</li>' +
 
-    // 3. Մուլտֆիլմեր (separate collapsible submenu)
-    var cartoonSub = '<a class="kn-nav-sublink" href="/?genre=' + encodeURIComponent("Մուլտֆիլմ") + '">Բոլոր մուլտֆիլմերը</a>' +
-      (cartoonGenres.length ? subLinksHtml("/", cartoonGenres, 8) : '');
-    html += accordionGroup("fa-film", "Մուլտֆիլմեր", cartoonSub);
+      '<li class="kn-nav-group">' +
+        '<a class="kn-nav-head" href="/?genre=' + enc("Կատակերգություն") + '">' +
+          '<span class="fal fa-smile kn-nav-ico"></span>' +
+          '<span>Հումոր</span>' +
+        '</a>' +
+      '</li>' +
 
-    // 4. Ժանրեր (separate top-level collapsible submenu, never nested inside Մուլտֆիլմեր!)
-    if (allGenres.length) {
-      html += accordionGroup("fa-tags", "Ժանրեր", subLinksHtml("/", allGenres, 16));
-    }
-
-    // 5. TV Ալիքներ (direct link)
-    html += '<li class="kn-nav-group">' +
-      '<a class="kn-nav-head" href="/tv/">' +
-        '<span class="kn-nav-head-left">' +
+      '<li class="kn-nav-group">' +
+        '<a class="kn-nav-head" href="/tv/">' +
           '<span class="fal fa-tv kn-nav-ico"></span>' +
-          '<span>TV Ալիքներ</span>' +
-        '</span>' +
-      '</a>' +
-    '</li>';
+          '<span>TV օնլայն</span>' +
+        '</a>' +
+      '</li>';
 
     menuBlocks.forEach(function (ul) {
       if (ul.getAttribute("data-genres-added") === "1") return;
       ul.setAttribute("data-genres-added", "1");
       ul.classList.add("kn-nav-menu");
       ul.innerHTML = html;
-
     });
-
-    if (!window.__kinokaAccordionBound) {
-      window.__kinokaAccordionBound = true;
-      document.addEventListener("click", function (e) {
-        var btn = e.target.closest(".kn-nav-toggle");
-        if (!btn) return;
-        e.preventDefault();
-        e.stopPropagation();
-        var menu = btn.closest(".kn-nav-menu") || document;
-        var group = btn.closest(".kn-nav-group");
-        var box = group ? group.querySelector(".kn-nav-subbox") : null;
-        if (!box) return;
-        var willOpen = box.hasAttribute("hidden");
-        menu.querySelectorAll(".kn-nav-subbox").forEach(function (b) { b.setAttribute("hidden", ""); });
-        menu.querySelectorAll(".kn-nav-toggle").forEach(function (t) {
-          t.setAttribute("aria-expanded", "false");
-          t.classList.remove("is-open");
-        });
-        if (willOpen) {
-          box.removeAttribute("hidden");
-          btn.setAttribute("aria-expanded", "true");
-          btn.classList.add("is-open");
-        }
-      }, true);
-    }
   }
 
     document.addEventListener("DOMContentLoaded", function () {

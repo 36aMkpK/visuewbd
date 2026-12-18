@@ -353,11 +353,12 @@ body.dt-is-active #pmovie .pmovie__poster {
   max-width: 680px;
 }
 
-/* Collapsible accordion navigation menu — exact old design, normal case, arrow on right */
+/* Exact reference navigation menu (matches image_4e9d17.png in Armenian) */
 .kn-nav-menu {
   padding: 0 !important;
   margin: 0 !important;
   list-style: none !important;
+  background: #111e2a !important;
 }
 .kn-nav-menu > li.kn-nav-group {
   display: block !important;
@@ -374,79 +375,54 @@ body.dt-is-active #pmovie .pmovie__poster {
   display: flex !important;
   flex-direction: row !important;
   align-items: center !important;
-  justify-content: space-between !important;
+  justify-content: flex-start !important;
+  gap: 14px !important;
   width: 100% !important;
   box-sizing: border-box !important;
-  padding: 15px 18px !important;
+  padding: 16px 20px !important;
   font-size: 16px !important;
-  font-weight: 600 !important;
+  font-weight: 500 !important;
   text-transform: none !important;
   letter-spacing: normal !important;
   color: #f1f5f9 !important;
-  background: #13202c !important;
+  background: #111e2a !important;
   text-decoration: none !important;
   line-height: 1.25 !important;
   border: 0 !important;
   margin: 0 !important;
-  cursor: pointer !important;
   transition: color 0.15s ease, background 0.15s ease;
 }
-.kn-nav-menu a.kn-nav-head:hover,
-.kn-nav-menu a.kn-nav-head.is-open {
+.kn-nav-menu a.kn-nav-head:hover {
   color: #ff5722 !important;
-  background: #162635 !important;
-}
-.kn-nav-head-left {
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 12px !important;
-  text-transform: none !important;
-  letter-spacing: normal !important;
+  background: #152433 !important;
 }
 .kn-nav-ico {
-  width: 20px !important;
+  width: 22px !important;
   text-align: center !important;
-  font-size: 16px !important;
-  color: rgba(255, 255, 255, 0.78) !important;
-  flex: 0 0 20px !important;
+  font-size: 18px !important;
+  color: rgba(241, 245, 249, 0.85) !important;
+  flex: 0 0 22px !important;
   position: static !important;
   margin: 0 !important;
 }
-.kn-nav-menu a.kn-nav-head.is-open .kn-nav-ico,
 .kn-nav-menu a.kn-nav-head:hover .kn-nav-ico {
-  color: #ff5722 !important;
-}
-.kn-nav-arrow {
-  margin-left: auto !important;
-  padding-left: 12px !important;
-  font-size: 12px !important;
-  color: rgba(255, 255, 255, 0.6) !important;
-  flex: 0 0 auto !important;
-  position: static !important;
-  transition: transform 0.2s ease, color 0.15s ease;
-}
-.kn-nav-menu a.kn-nav-head.is-open .kn-nav-arrow {
-  transform: rotate(180deg);
   color: #ff5722 !important;
 }
 .kn-nav-subbox {
   display: flex !important;
   flex-direction: column !important;
-  padding: 6px 0 8px 0 !important;
-  background: #1a2937 !important;
+  padding: 10px 0 12px 0 !important;
+  background: #182736 !important;
   border-top: 1px solid rgba(255, 255, 255, 0.04) !important;
-}
-.kn-nav-subbox[hidden] {
-  display: none !important;
 }
 .kn-nav-menu a.kn-nav-sublink {
   display: block !important;
-  padding: 8px 20px 8px 50px !important;
-  font-size: 14px !important;
-  font-weight: 500 !important;
+  padding: 9px 20px 9px 20px !important;
+  font-size: 14.5px !important;
+  font-weight: 400 !important;
   text-transform: none !important;
   letter-spacing: normal !important;
-  color: rgba(241, 245, 249, 0.88) !important;
+  color: #dce5ef !important;
   text-decoration: none !important;
   line-height: 1.35 !important;
   border: 0 !important;
