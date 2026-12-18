@@ -1259,7 +1259,7 @@
       bindImgFallbacks(relatedEl);
     }
 
-    // Share bar + Bookmark + Like/Dislike under player (no megaphone/report button)
+    // Share bar + Bookmark + Like/Dislike under player (crisp inline SVGs matching image_4eb7db.png, no megaphone)
     if (playerWrap && playerWrap.parentNode && !document.getElementById("kinoka-share-widget")) {
       var shareUrl = window.location.href;
       var shareTitle = item.title || document.title || "KINO KA";
@@ -1276,6 +1276,14 @@
       var likeCount = voteState === "like" ? 1 : 0;
       var dislikeCount = voteState === "dislike" ? 1 : 0;
 
+      var svgVK = '<svg viewBox="0 0 24 24" width="18" height="18" fill="#fff" aria-hidden="true"><path d="M12.785 16.241s.288-.032.436-.194c.136-.148.132-.427.132-.427s-.02-1.304.587-1.496c.596-.19 1.363 1.259 2.175 1.815.616.422 1.084.33 1.084.33l2.178-.03s1.14-.071.599-.967c-.044-.073-.314-.661-1.618-1.869-1.366-1.265-1.183-1.06.462-3.248.999-1.329 1.398-2.14 1.273-2.487-.119-.331-.854-.244-.854-.244l-2.451.015s-.182-.025-.316.056c-.131.079-.216.262-.216.262s-.387 1.03-.903 1.906c-1.088 1.85-1.524 1.948-1.703 1.834-.415-.267-.311-1.075-.311-1.648 0-1.793.272-2.54-.529-2.733-.266-.064-.461-.107-1.141-.114-.872-.009-1.609.003-2.027.207-.278.136-.492.439-.361.456.161.022.526.099.719.362.25.341.241 1.107.241 1.107s.144 2.11-.335 2.371c-.329.179-.779-.187-1.747-1.865-.496-.859-.87-1.809-.87-1.809s-.072-.177-.201-.272c-.156-.115-.375-.151-.375-.151l-2.328.015s-.35.01-.478.162c-.114.135-.009.414-.009.414s1.823 4.264 3.887 6.413c1.893 1.971 4.041 1.841 4.041 1.841h.974z"/></svg>';
+      var svgOK = '<svg viewBox="0 0 24 24" width="17" height="17" fill="#fff" aria-hidden="true"><path d="M12 11.7a3.35 3.35 0 1 0 0-6.7 3.35 3.35 0 0 0 0 6.7zm0-4.78a1.43 1.43 0 1 1 0 2.86 1.43 1.43 0 0 1 0-2.86zm3.95 5.47a1 1 0 0 0-1.36-.34 4.86 4.86 0 0 1-5.18 0 1 1 0 0 0-1.02 1.72 6.84 6.84 0 0 0 2.12.83l-1.94 1.94a1 1 0 0 0 1.42 1.42L12 15.95l2.01 2.01a1 1 0 0 0 1.42-1.42l-1.94-1.94a6.84 6.84 0 0 0 2.12-.83 1 1 0 0 0 .34-1.38z"/></svg>';
+      var svgTG = '<svg viewBox="0 0 24 24" width="16" height="16" fill="#fff" aria-hidden="true"><path d="M21.9 4.6a1.1 1.1 0 0 0-1.2-.2L2.8 11.2a1 1 0 0 0 .1 1.9l4.5 1.4 1.7 5.3a1 1 0 0 0 1.7.4l2.5-2.6 4.9 3.6a1.1 1.1 0 0 0 1.7-.7L22.4 5.8a1.1 1.1 0 0 0-.5-1.2zM8.5 13.7l8.9-5.5-7 6.8-.3 3.1-1.6-4.4z"/></svg>';
+      var svgWA = '<svg viewBox="0 0 24 24" width="16" height="16" fill="#fff" aria-hidden="true"><path d="M12 2a9.9 9.9 0 0 0-8.5 15L2 22l5.2-1.4A9.9 9.9 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3.1.8.8-3-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.5.2-.4c.1-.1 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.4c.1.2 1.6 2.5 3.9 3.5.5.2 1 .4 1.3.5.6.2 1.1.2 1.5.1.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1-.1-.1-.2-.2-.4-.3z"/></svg>';
+      var svgBm = '<svg viewBox="0 0 24 24" width="16" height="16" fill="' + (isBookmarked ? '#fff' : 'none') + '" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>';
+      var svgUp = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3H14z"/><path d="M7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg>';
+      var svgDown = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3H10z"/><path d="M17 2h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg>';
+
       var widget = document.createElement("div");
       widget.id = "kinoka-share-widget";
       widget.className = "kn-share-widget";
@@ -1283,23 +1291,23 @@
         '<div class="kn-share-bar">' +
           '<span class="kn-share-label">Կիսվել․</span>' +
           '<div class="kn-share-icons">' +
-            '<a class="kn-soc kn-soc-vk" href="https://vk.com/share.php?url=' + encUrl + '&title=' + encTitle + '" target="_blank" rel="noopener noreferrer" aria-label="VK"><span class="fab fa-vk"></span></a>' +
-            '<a class="kn-soc kn-soc-ok" href="https://connect.ok.ru/offer?url=' + encUrl + '&title=' + encTitle + '" target="_blank" rel="noopener noreferrer" aria-label="OK"><span class="fab fa-odnoklassniki"></span></a>' +
-            '<a class="kn-soc kn-soc-tg" href="https://t.me/share/url?url=' + encUrl + '&text=' + encTitle + '" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><span class="fab fa-telegram-plane"></span></a>' +
-            '<a class="kn-soc kn-soc-wa" href="https://api.whatsapp.com/send?text=' + encTitle + '%20' + encUrl + '" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><span class="fab fa-whatsapp"></span></a>' +
+            '<a class="kn-soc kn-soc-vk" href="https://vk.com/share.php?url=' + encUrl + '&title=' + encTitle + '" target="_blank" rel="noopener noreferrer" aria-label="VK">' + svgVK + '</a>' +
+            '<a class="kn-soc kn-soc-ok" href="https://connect.ok.ru/offer?url=' + encUrl + '&title=' + encTitle + '" target="_blank" rel="noopener noreferrer" aria-label="OK">' + svgOK + '</a>' +
+            '<a class="kn-soc kn-soc-tg" href="https://t.me/share/url?url=' + encUrl + '&text=' + encTitle + '" target="_blank" rel="noopener noreferrer" aria-label="Telegram">' + svgTG + '</a>' +
+            '<a class="kn-soc kn-soc-wa" href="https://api.whatsapp.com/send?text=' + encTitle + '%20' + encUrl + '" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">' + svgWA + '</a>' +
           '</div>' +
         '</div>' +
         '<div class="kn-actions-bar">' +
           '<button type="button" class="kn-bm-btn' + (isBookmarked ? " is-saved" : "") + '" id="kn-bm-btn">' +
-            '<span class="' + (isBookmarked ? "fas" : "far") + ' fa-bookmark"></span>' +
+            svgBm +
             '<span class="kn-bm-text">' + (isBookmarked ? "Պահպանված է" : "Պահպանել") + '</span>' +
           '</button>' +
           '<div class="kn-vote-group">' +
             '<button type="button" class="kn-vote-btn kn-vote-like' + (voteState === "like" ? " is-active" : "") + '" id="kn-like-btn" aria-label="Հավանել">' +
-              '<span class="far fa-thumbs-up"></span><span id="kn-like-cnt">' + likeCount + '</span>' +
+              svgUp + '<span id="kn-like-cnt">' + likeCount + '</span>' +
             '</button>' +
             '<button type="button" class="kn-vote-btn kn-vote-dislike' + (voteState === "dislike" ? " is-active" : "") + '" id="kn-dislike-btn" aria-label="Չհավանել">' +
-              '<span class="far fa-thumbs-down"></span><span id="kn-dislike-cnt">' + dislikeCount + '</span>' +
+              svgDown + '<span id="kn-dislike-cnt">' + dislikeCount + '</span>' +
             '</button>' +
           '</div>' +
         '</div>';
@@ -1327,9 +1335,9 @@
           }
           try { localStorage.setItem("kinoka_bookmarks", JSON.stringify(arr)); } catch (e) {}
           bmBtn.classList.toggle("is-saved", nowSaved);
-          var ic = bmBtn.querySelector("span:first-child");
+          var svgEl = bmBtn.querySelector("svg");
           var tx = bmBtn.querySelector(".kn-bm-text");
-          if (ic) ic.className = (nowSaved ? "fas" : "far") + " fa-bookmark";
+          if (svgEl) svgEl.setAttribute("fill", nowSaved ? "#fff" : "none");
           if (tx) tx.textContent = nowSaved ? "Պահպանված է" : "Պահպանել";
         });
       }
@@ -1355,7 +1363,7 @@
       if (dislikeBtn) dislikeBtn.addEventListener("click", function () { applyVote("dislike"); });
     }
 
-    bindImgFallbacks(root);
+        bindImgFallbacks(root);
   }
 
   function translateGenreArmenian(raw) {
