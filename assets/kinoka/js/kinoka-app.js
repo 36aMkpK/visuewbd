@@ -1259,35 +1259,82 @@
   function populateMobileMenuGenres(allItems) {
     var menuBlocks = document.querySelectorAll(".js-this-in-mobile-menu .side-block__menu");
     if (!menuBlocks.length) return;
-    var genreMap = {};
-    allItems.forEach(function (it) {
-      if (!it || it.type === "watch" || !Array.isArray(it.genresList)) return;
-      it.genresList.forEach(function (g) {
-        var clean = String(g || "").trim();
-        var norm = clean.toLowerCase();
-        if (!clean || norm === "հեռուստաալիք" || norm === "live") return;
-        if (!genreMap[norm]) genreMap[norm] = clean;
+
+    function getUniqueGenres(items) {
+      var map = {};
+      items.forEach(function (it) {
+        if (!it || it.type === "watch" || !Array.isArray(it.genresList)) return;
+        it.genresList.forEach(function (g) {
+          var clean = String(g || "").trim();
+          var norm = clean.toLowerCase();
+          if (!clean || norm === "հեռուստաալիք" || norm === "live") return;
+          if (!map[norm]) map[norm] = clean;
+        });
       });
-    });
-    var genres = Object.keys(genreMap).map(function (k) { return genreMap[k]; }).sort();
-    if (!genres.length) return;
+      return Object.keys(map).map(function (k) { return map[k]; }).sort();
+    }
+
+    var movieGenres = getUniqueGenres(allItems.filter(function (it) { return it.type === "movie"; }));
+    var seriesGenres = getUniqueGenres(allItems.filter(function (it) { return it.type === "series"; }));
+    var allGenres = getUniqueGenres(allItems);
+
+    function subLinksHtml(basePath, list, maxCount) {
+      return list.slice(0, maxCount).map(function (g) {
+        return '<a class="kn-nav-sublink" href="' + basePath + '?genre=' + encodeURIComponent(g) + '">' + escHtml(g) + '</a>';
+      }).join("");
+    }
+
+    var html = '';
+
+    // Section 1: Ֆիլմեր
+    html += '<li class="kn-nav-group">';
+    html += '<a class="kn-nav-head" href="/movies/"><span class="fal fa-camera-movie kn-nav-ico"></span><span>Ֆիլմեր</span></a>';
+    if (movieGenres.length) {
+      html += '<div class="kn-nav-subbox">' +
+        '<a class="kn-nav-sublink" href="/movies/">Բոլոր ֆիլմերը</a>' +
+        subLinksHtml("/movies/", movieGenres, 5) +
+        '</div>';
+    }
+    html += '</li>';
+
+    // Section 2: Սերիալներ
+    html += '<li class="kn-nav-group">';
+    html += '<a class="kn-nav-head" href="/series/"><span class="fal fa-popcorn kn-nav-ico"></span><span>Սերիալներ</span></a>';
+    if (seriesGenres.length) {
+      html += '<div class="kn-nav-subbox">' +
+        '<a class="kn-nav-sublink" href="/series/">Բոլոր սերիալները</a>' +
+        subLinksHtml("/series/", seriesGenres, 5) +
+        '</div>';
+    }
+    html += '</li>';
+
+    // Section 3: Մուլտֆիլմեր (if present in genres)
+    html += '<li class="kn-nav-group">';
+    html += '<a class="kn-nav-head" href="/?genre=' + encodeURIComponent("Մուլտֆիլմ") + '"><span class="fal fa-film kn-nav-ico"></span><span>Մուլտֆիլմեր</span></a>';
+    html += '</li>';
+
+    // Section 4: Ժանրեր
+    if (allGenres.length) {
+      html += '<li class="kn-nav-group">';
+      html += '<div class="kn-nav-head"><span class="fal fa-tags kn-nav-ico"></span><span>Ժանրեր</span></div>';
+      html += '<div class="kn-nav-subbox">' + subLinksHtml("/", allGenres, 12) + '</div>';
+      html += '</li>';
+    }
+
+    // Section 5: TV Ալիքներ
+    html += '<li class="kn-nav-group">';
+    html += '<a class="kn-nav-head" href="/tv/"><span class="fal fa-tv kn-nav-ico"></span><span>TV Ալիքներ</span></a>';
+    html += '</li>';
+
     menuBlocks.forEach(function (ul) {
       if (ul.getAttribute("data-genres-added") === "1") return;
       ul.setAttribute("data-genres-added", "1");
-      var li = document.createElement("li");
-      li.className = "kinoka-mob-genres-section";
-      li.innerHTML =
-        '<div class="kinoka-mob-genres-title"><span class="fal fa-tags"></span> Ժանրեր</div>' +
-        '<div class="kinoka-mob-genres-list">' +
-        genres.slice(0, 16).map(function (g) {
-          return '<a href="/?genre=' + encodeURIComponent(g) + '">' + escHtml(g) + '</a>';
-        }).join("") +
-        '</div>';
-      ul.appendChild(li);
+      ul.classList.add("kn-nav-menu");
+      ul.innerHTML = html;
     });
   }
 
-  document.addEventListener("DOMContentLoaded", function () {
+    document.addEventListener("DOMContentLoaded", function () {
     cleanHomeUrl();
     window.switchLight();
     bindThemeToggle();
