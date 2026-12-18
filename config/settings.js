@@ -2,7 +2,7 @@
  * Hayerov TV — Հիմնական կարգավորումներ և Base64 մշակում
  */
 window.HAYEROV_CONFIG = Object.freeze({
-  siteName: "Hayerov TV",
+  siteName: "KINOKA",
   domain: (typeof window !== "undefined" && window.location && window.location.origin && window.location.origin !== "null") ? window.location.origin : "",
   defaultLang: "hy",
   redirectDelayMs: 2100,
