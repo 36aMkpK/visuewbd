@@ -1,5 +1,5 @@
 window.HAYEROV_DONATION = {
-  "enabled": true,
+  "enabled": false,
   "buttonLabel": "Աջակցել Hayerov TV-ին",
   "modalTitle": "Աջակցել Hayerov TV-ին",
   "description": "Ձեր աջակցությունն օգնում է հարթակը պահել արագ, անվճար և անխափան։ Ընտրեք ցանցը և պատճենեք հասցեն մեկ սեղմումով։",
