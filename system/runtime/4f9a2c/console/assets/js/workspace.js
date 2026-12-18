@@ -246,7 +246,7 @@ watchpages: [],
       links[key] = match ? decodeLink(match[2]) : "";
     });
     return {
-      siteName: readStringProperty(source, "siteName", "Hayerov TV"),
+      siteName: readStringProperty(source, "siteName", "KINO KA"),
       defaultLang: readStringProperty(source, "defaultLang", "hy"),
       redirectDelayMs: readNumberProperty(source, "redirectDelayMs", 1900),
       dayStartHour: readNumberProperty(source, "dayStartHour", 6),
@@ -1227,8 +1227,8 @@ watchpages: [],
     const slug = String(item.slug || "");
     const pagePath = "/pages/channels/" + slug + ".html";
     const title = String(item.title || slug);
-    const seoTitle = title + " — Ուղիղ եթեր | Hayerov TV";
-    const description = "Դիտեք " + title + " հայկական հեռուստաալիքը ուղիղ եթերով՝ Hayerov TV հարթակում։";
+    const seoTitle = title + " — Ուղիղ եթեր | KINO KA";
+    const description = "Դիտեք " + title + " հայկական հեռուստաալիքը ուղիղ եթերով՝ KINO KA հարթակում։";
     const keywords = [slug, title, "հայկական հեռուստաալիքներ", "ուղիղ եթեր", "hayerov tv"].join(", ");
     const image = /^https?:\/\//i.test(String(item.remotePoster || ""))
       ? String(item.remotePoster)
@@ -1330,10 +1330,10 @@ watchpages: [],
       ? (item.description.hy || item.description.en || item.description.ru || "")
       : (item.description || "");
     html = html.replace(/data-series-slug=['"][^'"]*['"]/i, 'data-series-slug="' + item.slug + '"');
-    html = html.replace(/<title>[\s\S]*?<\/title>/i, "<title>" + escapeHtml(item.title) + " — Դիտել անվճար Telegram-ում | Hayerov TV</title>");
-    html = replaceMeta(html, "description", descText || (item.title + " հայկական սերիալը դիտեք Telegram-ում՝ Hayerov TV հարթակով։"));
-    html = replaceMeta(html, "og:title", item.title + " — Դիտել անվճար Telegram-ում | Hayerov TV");
-    html = replaceMeta(html, "og:description", descText || (item.title + " հայկական սերիալը դիտեք Telegram-ում՝ Hayerov TV հարթակով։"));
+    html = html.replace(/<title>[\s\S]*?<\/title>/i, "<title>" + escapeHtml(item.title) + " — Դիտել անվճար Telegram-ում | KINO KA</title>");
+    html = replaceMeta(html, "description", descText || (item.title + " հայկական սերիալը դիտեք Telegram-ում՝ KINO KA հարթակով։"));
+    html = replaceMeta(html, "og:title", item.title + " — Դիտել անվճար Telegram-ում | KINO KA");
+    html = replaceMeta(html, "og:description", descText || (item.title + " հայկական սերիալը դիտեք Telegram-ում՝ KINO KA հարթակով։"));
     return html;
   }
 
@@ -1497,7 +1497,7 @@ async function buildMovieLandingFromTemplate(movieItem) {
   const slug = movieItem.slug;
   const title = (movieItem.title && (movieItem.title.hy || movieItem.title.ru || movieItem.title.en)) || slug;
   const desc = (movieItem.description && (movieItem.description.hy || movieItem.description.ru || movieItem.description.en)) || "";
-  const seoTitle = `${title} — Դիտել առցանց | Hayerov TV`;
+  const seoTitle = `${title} — Դիտել առցանց | KINO KA`;
   const seoDesc = movieItem.seoDescription || desc;
   const seoKeywords = movieItem.seoKeywords || title;
   const canonical = `https://hayerovtv.online/pages/movies/${slug}.html`;
