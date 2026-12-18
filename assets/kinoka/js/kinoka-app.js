@@ -93,6 +93,86 @@
     }
   }
 
+  /* XOR + Base64 decoder for obfuscated TV stream URLs (UTF-8 safe) */
+  function b64ToBytes(str) {
+    var clean = String(str || "").replace(/\s+/g, "");
+    var bin = atob(clean);
+    var out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  function decodeXorB64(payload, keyOverride) {
+    if (!payload) return "";
+    try {
+      var dataB64 = "";
+      var keyStr = "";
+      if (typeof payload === "object") {
+        dataB64 = String(payload.d || payload.data || "");
+        keyStr = String(keyOverride || payload.k || payload.key || "");
+      } else if (typeof payload === "string") {
+        var s = payload.trim();
+        var sep = s.indexOf(":");
+        if (sep > 0 && !keyOverride) {
+          keyStr = s.slice(0, sep);
+          dataB64 = s.slice(sep + 1);
+        } else {
+          keyStr = String(keyOverride || "");
+          dataB64 = s;
+        }
+      }
+      if (!dataB64 || !keyStr) return "";
+      var dataBytes = b64ToBytes(dataB64);
+      var keyBytes = b64ToBytes(keyStr);
+      if (!keyBytes.length) return "";
+      var out = new Uint8Array(dataBytes.length);
+      for (var i = 0; i < dataBytes.length; i++) {
+        out[i] = dataBytes[i] ^ keyBytes[i % keyBytes.length];
+      }
+      if (window.TextDecoder) return new TextDecoder("utf-8").decode(out);
+      var esc = "";
+      for (var j = 0; j < out.length; j++) {
+        esc += "%" + ("00" + out[j].toString(16)).slice(-2);
+      }
+      return decodeURIComponent(esc);
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function resolveChannelStream(ch, slug) {
+    if (!ch && !slug) return "";
+    var key = slug || (ch && (ch.slug || (ch.id != null ? String(ch.id) : ""))) || "";
+    try {
+      if (key && window.KINOKA_TV_VAULT && window.KINOKA_TV_VAULT[key]) {
+        var fromVault = decodeXorB64(window.KINOKA_TV_VAULT[key]);
+        if (fromVault) return fromVault;
+      }
+    } catch (e) {}
+    if (ch) {
+      if (ch.streamXor) {
+        var fromXor = decodeXorB64(ch.streamXor);
+        if (fromXor) return fromXor;
+      }
+      if (ch.streamParts) {
+        var fromParts = decodeStreamParts(ch.streamParts);
+        if (fromParts) return fromParts;
+      }
+      if (ch.streamB64) {
+        var fromB64 = b64DecodeUtf8(ch.streamB64);
+        if (fromB64) return fromB64;
+      }
+      var plain = ch.streamUrl || ch.hlsUrl || ch.url || "";
+      if (plain) return String(plain).trim();
+    }
+    return "";
+  }
+
+  window.KinokaStreamCodec = {
+    decodeXorB64: decodeXorB64,
+    resolveChannelStream: resolveChannelStream
+  };
+
   function extractIframeUrl(raw) {
     if (!raw) return "";
     var s = raw;
@@ -300,7 +380,8 @@
         wide: pickImage(c.logo, c.remotePoster, FALLBACK_BG),
         quality: c.quality || "HD",
         iframeUrl: "",
-        streamUrl: (c.streamUrl || c.hlsUrl || c.url || decodeStreamParts(c.streamParts)),
+        streamUrl: "",
+        _channelRaw: c,
         episodesList: [],
         episodesLabel: "Ուղիղ եթեր",
         landingUrl: playerHref,
@@ -1097,7 +1178,18 @@
       if (!playerWrap) return;
       if (item.type === "channel") {
         // NEVER embed old /pages/channels/*.html Hayerov TV page inside an iframe
-        playHlsStream(item.streamUrl || "");
+        var direct = resolveChannelStream(item._channelRaw, item.slug);
+        if (direct) {
+          playHlsStream(direct);
+          return;
+        }
+        if (window.KINOKA_TV_VAULT) {
+          playHlsStream("");
+          return;
+        }
+        ensureScript("/data/tv-vault.js", function () { return !!window.KINOKA_TV_VAULT; }, function () {
+          playHlsStream(resolveChannelStream(item._channelRaw, item.slug));
+        });
         return;
       }
       if (url && url.indexOf(".m3u8") !== -1) {
