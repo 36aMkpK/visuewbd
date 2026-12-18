@@ -1113,7 +1113,7 @@
             container: container,
             url: streamUrl,
             type: "m3u8",
-            poster: item.poster || "",
+            poster: isLive ? "" : (item.poster || ""),
             theme: "#ff5722",
             isLive: isLive,
             autoplay: true,
