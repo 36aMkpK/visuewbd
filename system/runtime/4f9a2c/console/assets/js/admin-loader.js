@@ -37,4 +37,4 @@
       if (errEl) errEl.textContent = "Մուտքի մոդուլները չբեռնվեցին։ Թարմացրեք էջը։";
       console.error(err);
     });
-})();(
+})();
