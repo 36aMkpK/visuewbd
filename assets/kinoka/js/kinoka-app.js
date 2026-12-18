@@ -958,6 +958,16 @@
       };
       if (item.type === "channel" && posterImg.parentElement) {
         posterImg.parentElement.classList.add("kinoka-channel-poster");
+        posterImg.parentElement.style.background = "#10151e";
+        posterImg.parentElement.style.display = "flex";
+        posterImg.parentElement.style.alignItems = "center";
+        posterImg.parentElement.style.justifyContent = "center";
+        posterImg.parentElement.style.padding = "12px";
+        posterImg.style.width = "100%";
+        posterImg.style.height = "100%";
+        posterImg.style.objectFit = "contain";
+        posterImg.style.padding = "0";
+        posterImg.style.background = "transparent";
       }
     }
     if (bgContainer) bgContainer.setAttribute("data-imgbg", item.wide || item.poster);
@@ -986,7 +996,7 @@
         var gLinks = (item.genresList && item.genresList.length ? item.genresList : [item.genre]).map(function (g) {
           var cleanG = String(g || "").trim();
           if (!cleanG) return "";
-          return '<a class="kinoka-meta-link" href="/?genre=' + encodeURIComponent(cleanG) + '">' + escHtml(cleanG) + '</a>';
+          return '<a class="kinoka-meta-link" href="' + (item.type === "channel" ? "/tv/" : ("/?genre=" + encodeURIComponent(cleanG))) + '">' + escHtml(cleanG) + '</a>';
         }).filter(Boolean).join(", ");
         rows.push('<li><span>Ժանր.</span> ' + (gLinks || escHtml(item.genre)) + '</li>');
       }
@@ -998,7 +1008,7 @@
         }).filter(Boolean).join(", ");
         rows.push('<li><span>Երկիր.</span> ' + (cLinks || escHtml(item.country)) + '</li>');
       }
-      if (item.year) rows.push('<li><span>Տարի.</span> <a class="kinoka-meta-link" href="/?year=' + encodeURIComponent(String(item.year).trim()) + '">' + escHtml(item.year) + '</a></li>');
+      if (item.year) rows.push('<li><span>Տարի.</span> <a class="kinoka-meta-link" href="' + (item.type === "channel" ? "/tv/" : ("/?year=" + encodeURIComponent(String(item.year).trim()))) + '">' + escHtml(item.year) + '</a></li>');
       if (item.duration) rows.push('<li><span>Տևողություն.</span> ' + escHtml(item.duration) + '</li>');
       if (item.actors && item.actors.length) {
         var aLinks = item.actors.map(function (a) {
