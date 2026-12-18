@@ -421,3 +421,9 @@ a.kn-nav-head:hover {
   color: #ff5722 !important;
   background: rgba(255, 255, 255, 0.04) !important;
 }
+
+/* Tight logo spacing: bring KINO and KA close together */
+.logo__title {
+  letter-spacing: 1px !important;
+  word-spacing: -2px !important;
+}
