@@ -514,7 +514,7 @@
     }
 
     var lockedType = document.body.getAttribute("data-page-type") || "";
-    var state = { type: lockedType, genre: "", yearFrom: 0, yearExact: 0, q: "", page: 1 };
+    var state = { type: lockedType, genre: "", country: "", yearFrom: 0, yearExact: 0, q: "", page: 1 };
 
     function renderHomeCarouselSection(title, typeKey, items, carouselClass) {
       if (!items.length) return "";
@@ -533,7 +533,7 @@
     }
 
     function renderGrid() {
-      var isDefaultHome = !state.type && !state.genre && !state.yearFrom && !state.yearExact && !state.q;
+      var isDefaultHome = !state.type && !state.genre && !state.country && !state.yearFrom && !state.yearExact && !state.q;
 
       if (isDefaultHome) {
         if (sectTitleEl) sectTitleEl.style.display = "none";
@@ -569,8 +569,13 @@
           var y = parseInt(it.year, 10);
           if (!y || y < state.yearFrom) return false;
         }
+        if (state.country) {
+          var targetC = state.country.trim().toLowerCase();
+          if (!String(it.country || "").toLowerCase().includes(targetC)) return false;
+        }
         if (state.q) {
-          var hay = (it.title + " " + it.originalTitle + " " + it.genre + " " + it.director).toLowerCase();
+          var actorsStr = Array.isArray(it.actors) ? it.actors.join(" ") : "";
+          var hay = (it.title + " " + it.originalTitle + " " + it.genre + " " + it.director + " " + it.country + " " + actorsStr).toLowerCase();
           if (hay.indexOf(state.q) === -1) return false;
         }
         return true;
@@ -587,6 +592,9 @@
         } else if (state.genre) {
           sectTitleEl.style.display = "";
           sectTitleEl.textContent = state.genre;
+        } else if (state.country) {
+          sectTitleEl.style.display = "";
+          sectTitleEl.textContent = "Երկիր՝ " + state.country;
         } else if (state.yearExact > 0) {
           sectTitleEl.style.display = "";
           sectTitleEl.textContent = "Տարի՝ " + state.yearExact;
@@ -625,6 +633,7 @@
       state.genre = "";
       state.yearFrom = 0;
       state.yearExact = 0;
+      state.country = "";
       state.q = "";
       state.page = 1;
       if (typeSelect) typeSelect.value = state.type;
@@ -674,7 +683,7 @@
     var resetBtn = document.querySelector('[data-dlefilter="reset"]');
     if (resetBtn) {
       resetBtn.addEventListener("click", function () {
-        state = { type: "", genre: "", yearFrom: 0, yearExact: 0, q: "", page: 1 };
+        state = { type: "", genre: "", country: "", yearFrom: 0, yearExact: 0, q: "", page: 1 };
         if (searchInput) searchInput.value = "";
         if (typeSelect) typeSelect.value = "";
         if (genreSelect) genreSelect.value = "";
@@ -736,6 +745,9 @@
         state.yearExact = yrParam;
         if (yearInput) yearInput.value = String(yrParam);
       }
+    }
+    if (params.get("country")) {
+      state.country = params.get("country").trim();
     }
     if (params.get("story")) {
       state.q = params.get("story").trim().toLowerCase();
@@ -862,7 +874,14 @@
 
     if (infoListEl) {
       var rows = [];
-      if (item.director) rows.push('<li><span>Ռեժիսոր.</span> ' + escHtml(item.director) + '</li>');
+      if (item.director) {
+        var dLinks = String(item.director).split(/[,/]+/).map(function (d) {
+          var cleanD = d.trim();
+          if (!cleanD) return "";
+          return '<a class="kinoka-meta-link" href="/?story=' + encodeURIComponent(cleanD) + '">' + escHtml(cleanD) + '</a>';
+        }).filter(Boolean).join(", ");
+        rows.push('<li><span>Ռեժիսոր.</span> ' + (dLinks || escHtml(item.director)) + '</li>');
+      }
       if (item.genre) {
         var gLinks = (item.genresList && item.genresList.length ? item.genresList : [item.genre]).map(function (g) {
           var cleanG = String(g || "").trim();
@@ -871,10 +890,24 @@
         }).filter(Boolean).join(", ");
         rows.push('<li><span>Ժանր.</span> ' + (gLinks || escHtml(item.genre)) + '</li>');
       }
-      if (item.country) rows.push('<li><span>Երկիր.</span> ' + escHtml(item.country) + '</li>');
+      if (item.country) {
+        var cLinks = String(item.country).split(/[,/]+/).map(function (c) {
+          var cleanC = c.trim();
+          if (!cleanC) return "";
+          return '<a class="kinoka-meta-link" href="/?country=' + encodeURIComponent(cleanC) + '">' + escHtml(cleanC) + '</a>';
+        }).filter(Boolean).join(", ");
+        rows.push('<li><span>Երկիր.</span> ' + (cLinks || escHtml(item.country)) + '</li>');
+      }
       if (item.year) rows.push('<li><span>Տարի.</span> <a class="kinoka-meta-link" href="/?year=' + encodeURIComponent(String(item.year).trim()) + '">' + escHtml(item.year) + '</a></li>');
       if (item.duration) rows.push('<li><span>Տևողություն.</span> ' + escHtml(item.duration) + '</li>');
-      if (item.actors && item.actors.length) rows.push('<li><span>Դերերում.</span> ' + escHtml(item.actors.join(", ")) + '</li>');
+      if (item.actors && item.actors.length) {
+        var aLinks = item.actors.map(function (a) {
+          var cleanA = String(a || "").trim();
+          if (!cleanA) return "";
+          return '<a class="kinoka-meta-link" href="/?story=' + encodeURIComponent(cleanA) + '">' + escHtml(cleanA) + '</a>';
+        }).filter(Boolean).join(", ");
+        rows.push('<li><span>Դերերում.</span> ' + (aLinks || escHtml(item.actors.join(", "))) + '</li>');
+      }
       if (item.episodesLabel) rows.push('<li><span>Թողարկում.</span> ' + escHtml(item.episodesLabel) + '</li>');
       infoListEl.innerHTML = rows.join("");
     }
@@ -1216,11 +1249,43 @@
     bindImgFallbacks(root);
   }
 
+  function populateMobileMenuGenres(allItems) {
+    var menuBlocks = document.querySelectorAll(".js-this-in-mobile-menu .side-block__menu");
+    if (!menuBlocks.length) return;
+    var genreMap = {};
+    allItems.forEach(function (it) {
+      if (!it || it.type === "watch" || !Array.isArray(it.genresList)) return;
+      it.genresList.forEach(function (g) {
+        var clean = String(g || "").trim();
+        var norm = clean.toLowerCase();
+        if (!clean || norm === "հեռուստաալիք" || norm === "live") return;
+        if (!genreMap[norm]) genreMap[norm] = clean;
+      });
+    });
+    var genres = Object.keys(genreMap).map(function (k) { return genreMap[k]; }).sort();
+    if (!genres.length) return;
+    menuBlocks.forEach(function (ul) {
+      if (ul.getAttribute("data-genres-added") === "1") return;
+      ul.setAttribute("data-genres-added", "1");
+      var li = document.createElement("li");
+      li.className = "kinoka-mob-genres-section";
+      li.innerHTML =
+        '<div class="kinoka-mob-genres-title"><span class="fal fa-tags"></span> Ժանրեր</div>' +
+        '<div class="kinoka-mob-genres-list">' +
+        genres.slice(0, 16).map(function (g) {
+          return '<a href="/?genre=' + encodeURIComponent(g) + '">' + escHtml(g) + '</a>';
+        }).join("") +
+        '</div>';
+      ul.appendChild(li);
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     cleanHomeUrl();
     window.switchLight();
     bindThemeToggle();
     var allItems = normalizeData();
+    populateMobileMenuGenres(allItems);
     initIndexPage(allItems);
     initMoviePage(allItems);
   });

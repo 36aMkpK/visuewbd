@@ -322,3 +322,102 @@
   color: #ff5722;
   text-decoration-style: solid;
 }
+
+/* Detail page (#pmovie): Transparent header sitting over full-bleed blurred movie backdrop (matches HayFilms & original HDRezka4K) */
+#pmovie .header {
+  background: transparent !important;
+  position: relative;
+  z-index: 10;
+}
+#pmovie .page__subcols {
+  margin-top: -120px;
+  padding-top: 132px;
+}
+#pmovie #detail-bg .blurred-bg {
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 360px !important;
+}
+#pmovie #detail-bg .blurred-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(0.25) brightness(0.75) blur(1px);
+}
+#pmovie #detail-bg .blurred-bg::after {
+  background: linear-gradient(180deg, rgba(12, 16, 22, 0.48) 0%, rgba(12, 16, 22, 0.72) 60%, rgba(12, 16, 22, 0.92) 100%) !important;
+}
+
+/* Detail page poster: clean unobstructed poster & subtle dark border in dark mode (no glaring white box) */
+#pmovie #detail-badge {
+  display: none !important;
+}
+body.dt-is-active #pmovie .pmovie__poster {
+  border: 4px solid #15202b !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55) !important;
+  background: #0f1620;
+  border-radius: 3px;
+}
+body:not(.dt-is-active) #pmovie .pmovie__poster {
+  border: 4px solid #ffffff;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+  border-radius: 3px;
+}
+
+/* Keep header text & search bar readable over movie backdrop on detail page (even in light mode!) */
+#pmovie .header .logo__title {
+  color: #fff;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
+}
+#pmovie .header .header__search-box {
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(8px);
+}
+#pmovie .header .header__search-box input {
+  color: #fff;
+}
+#pmovie .header .header__search-box input::placeholder {
+  color: rgba(255, 255, 255, 0.85);
+}
+#pmovie .header .header__search-box .search-btn {
+  color: #fff;
+}
+#pmovie .header .theme-toggle {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(8px);
+}
+
+/* Mobile menu genre submenu (clean HayFilms-style grouped look) */
+.kinoka-mob-genres-section {
+  display: block !important;
+  padding: 12px 18px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.kinoka-mob-genres-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.kinoka-mob-genres-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-left: 4px;
+}
+.kinoka-mob-genres-list a {
+  display: block !important;
+  padding: 7px 6px !important;
+  font-size: 14px !important;
+  color: rgba(255, 255, 255, 0.82) !important;
+  text-decoration: none !important;
+  border-bottom: none !important;
+}
+.kinoka-mob-genres-list a:hover {
+  color: #ff5722 !important;
+}
