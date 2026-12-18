@@ -146,8 +146,9 @@
   function normalizeData() {
     var items = [];
 
-    // 1. Movies
+    // 1. Movies (newest added first)
     var movies = Array.isArray(window.HAYEROV_MOVIES) ? window.HAYEROV_MOVIES : [];
+    movies = movies.slice().reverse();
     movies.forEach(function (m, idx) {
       if (!m || m.status === "draft") return;
       var title = pickText(m.title) || m.slug || ("Ֆիլմ " + (idx + 1));
@@ -181,6 +182,9 @@
         episodesLabel: "",
         landingUrl: m.landingUrl || "",
         showOnHome: m.showOnHome !== false,
+        showInSlider: m.showInSlider === true,
+        inSlider: m.inSlider === true,
+        featured: m.featured === true,
         href: "/movie.html?type=movie&slug=" + encodeURIComponent(slug)
       });
     });
@@ -189,6 +193,7 @@
     var series = Array.isArray(window.HAYEROV_SERIES) && window.HAYEROV_SERIES.length
       ? window.HAYEROV_SERIES
       : decodeJSON(window.HAYEROV_SERIES_B64);
+    series = series.slice().reverse();
     series.forEach(function (s, idx) {
       if (!s) return;
       var title = pickText(s.title) || s.slug || ("Սերիալ " + (idx + 1));
@@ -228,6 +233,9 @@
         episodesLabel: epLabel,
         landingUrl: s.landingUrl || "",
         showOnHome: s.showOnHome !== false,
+        showInSlider: s.showInSlider === true,
+        inSlider: s.inSlider === true,
+        featured: s.featured === true,
         href: "/movie.html?type=series&slug=" + encodeURIComponent(slug)
       });
     });
@@ -395,12 +403,17 @@
     }
     if (genreMenuEl) {
       genreMenuEl.innerHTML = genres.slice(0, 20).map(function (g) {
-        return '<li><a href="#movie-grid" data-pick-genre="' + escHtml(g) + '">' + escHtml(g) + '</a></li>';
+        return '<li><a href="/?genre=' + encodeURIComponent(g) + '" data-pick-genre="' + escHtml(g) + '">' + escHtml(g) + '</a></li>';
       }).join("");
     }
 
-    // Slider
-    var featured = publicItems.filter(function (i) { return (i.type === "movie" || i.type === "series") && i.showOnHome; }).slice(0, 5);
+    // Slider (supports explicit admin flag showInSlider / inSlider / featured; falls back to showOnHome)
+    var sliderFlagged = publicItems.filter(function (i) {
+      return (i.type === "movie" || i.type === "series") && (i.showInSlider === true || i.inSlider === true || i.featured === true);
+    });
+    var featured = (sliderFlagged.length ? sliderFlagged : publicItems.filter(function (i) {
+      return (i.type === "movie" || i.type === "series") && i.showOnHome;
+    })).slice(0, 5);
     if (!featured.length) featured = publicItems.filter(function (i) { return i.type !== "channel"; }).slice(0, 5);
     if (sliderEl && featured.length) {
       sliderEl.innerHTML = featured.map(function (it) {
@@ -512,7 +525,12 @@
 
       var filtered = publicItems.filter(function (it) {
         if (state.type && it.type !== state.type) return false;
-        if (state.genre && it.genre.toLowerCase().indexOf(state.genre.toLowerCase()) === -1) return false;
+        if (state.genre) {
+          var targetG = state.genre.trim().toLowerCase();
+          var matchedG = it.genresList.some(function (g) { return String(g || "").trim().toLowerCase() === targetG; }) ||
+            it.genre.toLowerCase().indexOf(targetG) !== -1;
+          if (!matchedG) return false;
+        }
         if (state.yearFrom > 0) {
           var y = parseInt(it.year, 10);
           if (!y || y < state.yearFrom) return false;
@@ -530,12 +548,17 @@
       var pageItems = filtered.slice(start, start + PAGE_SIZE);
 
       if (sectTitleEl) {
-        var label = "Բոլորը";
-        if (state.type === "movie") label = "Ֆիլմեր";
-        else if (state.type === "series") label = "Սերիալներ";
-        else if (state.type === "channel") label = "TV Ալիքներ";
-        if (state.genre) label += " · " + state.genre;
-        sectTitleEl.textContent = label + " (" + filtered.length + ")";
+        if (lockedType && !state.genre && !state.q && !state.yearFrom) {
+          sectTitleEl.style.display = "none";
+        } else if (state.genre) {
+          sectTitleEl.style.display = "";
+          sectTitleEl.textContent = state.genre;
+        } else if (state.q) {
+          sectTitleEl.style.display = "";
+          sectTitleEl.textContent = "Որոնում՝ " + state.q;
+        } else {
+          sectTitleEl.style.display = "none";
+        }
       }
 
       grid.innerHTML = pageItems.length
@@ -645,8 +668,15 @@
       var gp = e.target.closest("[data-pick-genre]");
       if (gp) {
         e.preventDefault();
-        state.genre = gp.getAttribute("data-pick-genre") || "";
+        var pickedGenre = gp.getAttribute("data-pick-genre") || "";
+        if (lockedType) {
+          window.location.href = "/?genre=" + encodeURIComponent(pickedGenre);
+          return;
+        }
+        state.type = "";
+        state.genre = pickedGenre;
         state.page = 1;
+        if (typeSelect) typeSelect.value = "";
         if (genreSelect) genreSelect.value = state.genre;
         renderGrid();
         grid.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -657,6 +687,10 @@
     if (!lockedType && params.get("type")) {
       state.type = params.get("type");
       if (typeSelect) typeSelect.value = state.type;
+    }
+    if (params.get("genre")) {
+      state.genre = params.get("genre");
+      if (genreSelect) genreSelect.value = state.genre;
     }
     if (params.get("story")) {
       state.q = params.get("story").trim().toLowerCase();

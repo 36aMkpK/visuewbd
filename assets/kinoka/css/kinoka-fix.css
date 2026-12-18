@@ -65,15 +65,13 @@
 /* Prevent cropping TV channel logos on detail page */
 .pmovie__poster.kinoka-channel-poster {
   background: #0f141c;
-  padding: 14px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  padding: 0;
+  overflow: hidden;
 }
 .pmovie__poster.kinoka-channel-poster img {
   width: 100%;
   height: 100%;
-  object-fit: contain !important;
+  object-fit: cover !important;
 }
 
 /* Clean mobile slider dot spacing */
