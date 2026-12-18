@@ -345,7 +345,7 @@ window.HAYEROV_MOVIES = [
       "Samvel Topalyan",
       "Rozi Avetisova"
     ],
-    "poster": "",
+    "poster": "https://i.ibb.co/gbd5Fj89/Montefileport.avif",
     "wideBanner": "",
     "remotePoster": "https://i.ibb.co/gbd5Fj89/Montefileport.avif",
     "remoteWide": "https://i.ibb.co/zV7NSJpf/2.webp",
