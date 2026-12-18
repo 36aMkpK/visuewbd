@@ -440,7 +440,7 @@ body.dt-is-active #pmovie .pmovie__poster {
   word-spacing: -2px !important;
 }
 
-/* Share bar + Bookmark + Like/Dislike widget (exact match to image_4eb7db.png, crisp inline SVGs, no megaphone) */
+/* Share bar + Bookmark + Like/Dislike widget — full edge-to-edge player width, locked teal/coral button colors */
 .kn-share-widget {
   margin: 0 0 18px 0;
   width: 100%;
@@ -450,7 +450,10 @@ body.dt-is-active #pmovie .pmovie__poster {
   align-items: center;
   flex-wrap: wrap;
   gap: 6px;
-  padding: 8px 14px;
+  padding: 9px 16px;
+  margin: 0 var(--indent-negative, 0);
+  width: auto;
+  box-sizing: border-box;
   background: #73764b;
   color: #f4f6f8;
   font-size: 13.5px;
@@ -464,7 +467,7 @@ body.dt-is-active #pmovie .pmovie__poster {
 .kn-share-icons {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
 }
 .kn-soc {
   display: inline-flex;
@@ -485,10 +488,10 @@ body.dt-is-active #pmovie .pmovie__poster {
   transform: translateY(-1px);
   opacity: 0.9;
 }
-.kn-soc-vk { background: #0077ff; }
-.kn-soc-ok { background: #ee8208; }
-.kn-soc-tg { background: #54a9eb; }
-.kn-soc-wa { background: #65bc54; }
+.kn-soc-vk { background: #0077ff !important; }
+.kn-soc-ok { background: #ee8208 !important; }
+.kn-soc-tg { background: #54a9eb !important; }
+.kn-soc-wa { background: #65bc54 !important; }
 
 .kn-actions-bar {
   display: flex;
@@ -496,7 +499,10 @@ body.dt-is-active #pmovie .pmovie__poster {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 10px;
-  padding: 14px 2px 6px 2px;
+  padding: 14px 0 6px 0;
+  margin: 0 var(--indent-negative, 0);
+  padding-left: var(--indent, 0);
+  padding-right: var(--indent, 0);
 }
 .kn-bm-btn {
   display: inline-flex;
@@ -506,8 +512,8 @@ body.dt-is-active #pmovie .pmovie__poster {
   padding: 0 20px;
   border-radius: 999px;
   border: 0;
-  background: #0c141d;
-  color: #dce4ee;
+  background: #0c141d !important;
+  color: #dce4ee !important;
   font-size: 13px;
   font-weight: 600;
   text-transform: uppercase;
@@ -521,8 +527,8 @@ body.dt-is-active #pmovie .pmovie__poster {
 }
 .kn-bm-btn:hover,
 .kn-bm-btn.is-saved {
-  background: #ff5722;
-  color: #fff;
+  background: #ff5722 !important;
+  color: #fff !important;
 }
 .kn-vote-group {
   display: inline-flex;
@@ -537,7 +543,7 @@ body.dt-is-active #pmovie .pmovie__poster {
   padding: 0 18px;
   border-radius: 999px;
   border: 0;
-  color: #fff;
+  color: #fff !important;
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
@@ -551,11 +557,17 @@ body.dt-is-active #pmovie .pmovie__poster {
   filter: brightness(1.08);
   transform: translateY(-1px);
 }
-.kn-vote-like {
-  background: #0099a8;
+.kn-vote-like,
+.kn-vote-like:hover,
+.kn-vote-like:focus,
+.kn-vote-like.is-active {
+  background: #0099a8 !important;
 }
-.kn-vote-dislike {
-  background: #e06262;
+.kn-vote-dislike,
+.kn-vote-dislike:hover,
+.kn-vote-dislike:focus,
+.kn-vote-dislike.is-active {
+  background: #e06262 !important;
 }
 .kn-vote-btn.is-active {
   box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.72);
