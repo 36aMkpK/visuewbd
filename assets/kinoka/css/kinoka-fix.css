@@ -1,4 +1,8 @@
-/* Original HDRezka4K design preserved. Only ArtPlayer, mobile menu/button fixes, TV logos, and series controls below. */
+/* KINO KA — Pure HDRezka4K layout preserved.
+ * Zero overrides on .header, .header__search-box, .theme-toggle, or .page__subcols spacing.
+ */
+
+/* ArtPlayer & HLS player wrapper — square corners */
 .kinoka-art-wrap {
   position: relative;
   width: 100%;
@@ -11,6 +15,23 @@
 .kinoka-art-container {
   width: 100%;
   height: 100%;
+}
+#kinoka-hls-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #000;
+}
+#detail-player-wrap,
+#detail-player-wrap .video-inside,
+#detail-player-wrap iframe,
+#detail-player-wrap video,
+#detail-player-wrap .art-video-player,
+.kinoka-art-wrap,
+.kinoka-art-container,
+#kinoka-hls-video {
+  border-radius: 0 !important;
 }
 .kinoka-live-badge {
   position: absolute;
@@ -43,26 +64,24 @@
   0%, 100% { opacity: 1; transform: scale(1); }
   50% { opacity: 0.35; transform: scale(0.75); }
 }
-#kinoka-hls-video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  background: #000;
-}
 
-/* Fix detail buttons clipping on mobile */
+/* Detail page: clean backdrop contrast + unobstructed poster (no badge overlay) */
+#detail-bg .blurred-bg::after {
+  background: linear-gradient(180deg, rgba(12, 16, 22, 0.52) 0%, rgba(12, 16, 22, 0.88) 100%) !important;
+}
+#pmovie #detail-badge {
+  display: none !important;
+}
+body.dt-is-active #pmovie .pmovie__poster {
+  border-color: #15202b;
+  background: #0f1620;
+}
 .page__subcols .bslide__btns {
   flex-wrap: wrap;
   gap: 10px;
 }
 
-/* Make detail title readable over bright/text channel backgrounds */
-#detail-bg .blurred-bg::after {
-  background: linear-gradient(180deg, rgba(12, 16, 22, 0.62) 0%, rgba(12, 16, 22, 0.88) 100%) !important;
-}
-
-/* Prevent cropping TV channel logos on detail page */
+/* TV channel logos fill their 2:3 poster edge-to-edge */
 .pmovie__poster.kinoka-channel-poster {
   background: #0f141c;
   padding: 0;
@@ -83,7 +102,45 @@
   border-radius: 999px;
 }
 
-/* Series episode selector dropdown + Telegram button */
+/* Multi-player tabs above video player (shown only when 2+ player URLs exist) */
+.kinoka-player-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0;
+  margin: 0;
+  background: #131d27;
+  border-radius: 0;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.kinoka-player-tab {
+  flex: 1 1 auto;
+  min-width: 96px;
+  padding: 11px 16px;
+  border: 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0;
+  background: #131d27;
+  color: #cbd5e1;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.kinoka-player-tab:last-child {
+  border-right: 0;
+}
+.kinoka-player-tab:hover {
+  background: #1c2938;
+  color: #fff;
+}
+.kinoka-player-tab.is-active {
+  background: #ff5722;
+  color: #fff;
+}
+
+/* Series episode bar + Telegram button */
 .kinoka-ep-bar {
   display: flex;
   flex-wrap: wrap;
@@ -91,10 +148,9 @@
   gap: 10px;
   padding: 12px 14px;
   margin-top: 12px;
-  margin-bottom: 0;
   background: rgba(20, 26, 36, 0.9);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 10px;
+  border-radius: 8px;
 }
 .kinoka-ep-select {
   flex: 1 1 200px;
@@ -134,12 +190,12 @@
   cursor: not-allowed;
 }
 .kinoka-tg-btn {
-  display: flex;
+  display: inline-flex;
   width: 100%;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  height: 44px;
+  height: 40px;
   padding: 0 18px;
   box-sizing: border-box;
   border-radius: 8px;
@@ -156,7 +212,43 @@
 .kinoka-tg-standalone {
   margin: 12px 0;
   display: flex;
-  justify-content: flex-start;
+  justify-content: center;
+}
+@media (min-width: 768px) {
+  .kinoka-tg-btn {
+    width: auto;
+    min-width: 210px;
+    max-width: 280px;
+  }
+}
+
+/* Clickable metadata links (Year, Genre, Country, Director, Actors) */
+.pmovie__header-list a.kinoka-meta-link {
+  color: #1aa3b8;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 3px;
+}
+.pmovie__header-list a.kinoka-meta-link:hover {
+  color: #ff5722;
+  text-decoration-style: solid;
+}
+
+/* Related section ("Դիտեք նաև"): balanced responsive grid */
+#detail-related {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+@media (min-width: 640px) {
+  #detail-related {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  #detail-related {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
 }
 
 /* Homepage separated sections with horizontal swipeable carousels */
@@ -245,19 +337,7 @@
   }
 }
 
-/* Force straight square edges on ALL video players */
-#detail-player-wrap,
-#detail-player-wrap .video-inside,
-#detail-player-wrap iframe,
-#detail-player-wrap video,
-#detail-player-wrap .art-video-player,
-.kinoka-art-wrap,
-.kinoka-art-container,
-#kinoka-hls-video {
-  border-radius: 0 !important;
-}
-
-/* Clean category header for /movies/, /series/, /tv/ */
+/* Category header for /movies/, /series/, /tv/ */
 .kinoka-cat-hero {
   padding: 26px var(--indent) 12px;
 }
@@ -273,182 +353,7 @@
   max-width: 680px;
 }
 
-/* Multi-player tabs above video player (HayFilms style, shown only when 2+ players exist) */
-.kinoka-player-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: stretch;
-  gap: 0;
-  margin: 0;
-  background: #131d27;
-  border-radius: 0;
-  overflow: hidden;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-}
-.kinoka-player-tab {
-  flex: 1 1 auto;
-  min-width: 96px;
-  padding: 11px 16px;
-  border: 0;
-  border-right: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 0;
-  background: #131d27;
-  color: #cbd5e1;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease;
-}
-.kinoka-player-tab:last-child {
-  border-right: 0;
-}
-.kinoka-player-tab:hover {
-  background: #1c2938;
-  color: #fff;
-}
-.kinoka-player-tab.is-active {
-  background: #ff5722;
-  color: #fff;
-}
-
-/* Clickable metadata links (Year & Genre) matching HayFilms style */
-.pmovie__header-list a.kinoka-meta-link {
-  color: #1aa3b8;
-  text-decoration: underline;
-  text-decoration-style: dotted;
-  text-underline-offset: 3px;
-}
-.pmovie__header-list a.kinoka-meta-link:hover {
-  color: #ff5722;
-  text-decoration-style: solid;
-}
-
-/* Detail page (#pmovie): transparent header over full-bleed blurred movie backdrop (desktop + mobile) */
-#pmovie .header {
-  background: transparent !important;
-  z-index: 10;
-}
-@media (min-width: 1220px) {
-  #pmovie .header {
-    position: absolute !important;
-    left: 0;
-    top: 0;
-    right: 0;
-    height: 80px;
-  }
-  #pmovie .page__subcols {
-    margin-top: 0 !important;
-    padding-top: 112px !important;
-  }
-  #pmovie #detail-bg .blurred-bg {
-    top: 0;
-    left: 0;
-    right: 0;
-    width: 100%;
-    height: 100% !important;
-    max-height: 440px;
-  }
-}
-@media (max-width: 1219px) {
-  #pmovie .header {
-    position: relative !important;
-    height: 120px;
-  }
-  #pmovie .page__subcols {
-    margin-top: -120px !important;
-    padding-top: 132px !important;
-  }
-  #pmovie #detail-bg .blurred-bg {
-    top: 0;
-    left: 0;
-    right: 0;
-    width: 100%;
-    height: 360px !important;
-  }
-}
-#pmovie #detail-bg .blurred-bg img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: grayscale(0.25) brightness(0.72) blur(1px);
-}
-#pmovie #detail-bg .blurred-bg::after {
-  background: linear-gradient(180deg, rgba(12, 16, 22, 0.48) 0%, rgba(12, 16, 22, 0.76) 65%, rgba(12, 16, 22, 0.94) 100%) !important;
-}
-
-/* Keep header text & search readable over backdrop on detail page (light & dark mode) */
-#pmovie .header .logo__title {
-  color: #fff !important;
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
-}
-#pmovie .header .header__search-box {
-  background: rgba(255, 255, 255, 0.18);
-  backdrop-filter: blur(8px);
-}
-#pmovie .header .header__search-box input {
-  color: #fff;
-}
-#pmovie .header .header__search-box input::placeholder {
-  color: rgba(255, 255, 255, 0.85);
-}
-#pmovie .header .header__search-box .search-btn {
-  color: #fff;
-}
-#pmovie .header .theme-toggle {
-  background: rgba(255, 255, 255, 0.18);
-  backdrop-filter: blur(8px);
-}
-
-/* Detail poster: remove badge overlay & glaring white frame in dark mode */
-#pmovie #detail-badge {
-  display: none !important;
-}
-body.dt-is-active #pmovie .pmovie__poster {
-  border: 4px solid #15202b !important;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55) !important;
-  background: #0f1620;
-  border-radius: 3px;
-}
-body:not(.dt-is-active) #pmovie .pmovie__poster {
-  border: 4px solid #ffffff;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
-  border-radius: 3px;
-}
-
-/* Compact Telegram button on desktop (no giant 1100px stretched bar) */
-@media (min-width: 768px) {
-  .kinoka-ep-bar {
-    flex-wrap: nowrap;
-  }
-  .kinoka-tg-btn {
-    width: auto !important;
-    min-width: 220px;
-    max-width: 300px;
-    flex: 0 0 auto;
-  }
-  .kinoka-tg-standalone {
-    justify-content: center;
-  }
-}
-
-/* Related section ("Դիտեք նաև"): clean even grid with no empty right-hand hole */
-#detail-related {
-  display: grid !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-}
-@media (min-width: 640px) {
-  #detail-related {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-@media (min-width: 1024px) {
-  #detail-related {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
-}
-
-/* Mobile menu genre submenu (clean HayFilms-style grouped look) */
+/* Mobile menu genre submenu */
 .kinoka-mob-genres-section {
   display: block !important;
   padding: 12px 18px !important;
@@ -480,335 +385,4 @@ body:not(.dt-is-active) #pmovie .pmovie__poster {
 }
 .kinoka-mob-genres-list a:hover {
   color: #ff5722 !important;
-}
-
-/* === HDRezka4K Native 1:1 Layout === */
-#pmovie .kinoka-desktop-side {
-  display: none;
-}
-@media (min-width: 1220px) {
-  #pmovie .cols {
-    align-items: stretch;
-  }
-  #pmovie .kinoka-desktop-side {
-    display: block;
-    width: 240px;
-    min-width: 240px;
-    max-width: 240px;
-    flex: 0 0 240px;
-    background: #11212e;
-    padding: 96px 16px 24px;
-    box-sizing: border-box;
-    border-right: 1px solid rgba(255, 255, 255, 0.06);
-  }
-  body:not(.dt-is-active) #pmovie .kinoka-desktop-side {
-    background: #f5f7fa;
-    border-right-color: rgba(0, 0, 0, 0.08);
-  }
-  #pmovie .col-main {
-    min-width: 0;
-  }
-  #pmovie #detail-bg.page__subcols {
-    min-height: auto !important;
-    padding: 96px 40px 24px !important;
-    row-gap: 12px !important;
-  }
-  #pmovie .pmovie__header-list {
-    margin-right: 0 !important;
-  }
-  #pmovie #detail-bg .blurred-bg {
-    max-height: 100% !important;
-  }
-  #pmovie #detail-bg .page__subcol-header {
-    margin-bottom: 4px !important;
-  }
-  #pmovie #detail-bg .page__subcol-meta {
-    margin-top: 0 !important;
-    margin-bottom: 8px !important;
-  }
-  #pmovie #detail-bg .page__subcol-ctrl {
-    margin-top: 6px !important;
-  }
-  #pmovie #detail-bg .page__subtitle {
-    margin-top: 8px !important;
-    margin-bottom: 6px !important;
-  }
-  #pmovie #detail-bg .page__text {
-    margin-bottom: 0 !important;
-  }
-  #pmovie .kinoka-footer-links {
-    padding-right: 76px;
-  }
-}
-
-.kinoka-side-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding-top: 6px;
-}
-.kinoka-side-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  text-decoration: none;
-  color: inherit;
-  padding: 5px;
-  border-radius: 4px;
-  transition: background 0.2s ease;
-}
-.kinoka-side-item:hover {
-  background: rgba(255, 255, 255, 0.06);
-}
-.kinoka-side-item__img {
-  width: 48px;
-  height: 68px;
-  flex: 0 0 48px;
-  border-radius: 3px;
-  overflow: hidden;
-  background: #0b161f;
-}
-.kinoka-side-item__img img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-.kinoka-side-item__info {
-  min-width: 0;
-  flex: 1;
-}
-.kinoka-side-item__title {
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.3;
-  color: #e6e6e6;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-body:not(.dt-is-active) .kinoka-side-item__title {
-  color: #1f2937;
-}
-.kinoka-side-item__meta {
-  font-size: 11px;
-  color: #a3a3a3;
-  margin-top: 3px;
-}
-
-/* Player tabs polish */
-.kinoka-player-tabs {
-  gap: 8px;
-  padding: 8px 10px;
-  background: #11212e;
-}
-.kinoka-player-tab {
-  border-radius: 4px;
-  background: #1b2935;
-}
-.kinoka-player-tab.is-active {
-  background: #da5c08 !important;
-  color: #fff !important;
-}
-
-/* Native olive share bar */
-#pmovie .pmovie__player-bottom {
-  min-height: 50px;
-  padding: 6px 0 6px 15px;
-  margin-top: 10px;
-  gap: 10px;
-}
-#pmovie .pmovie__share {
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.kinoka-share-label {
-  font-size: 14px;
-  font-weight: 600;
-  color: #fff;
-  margin-right: 4px;
-}
-.kinoka-share-btn {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  border: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: #fff !important;
-  font-size: 15px;
-  cursor: pointer;
-  text-decoration: none;
-  transition: transform 0.15s ease, opacity 0.15s ease;
-}
-.kinoka-share-btn:hover {
-  transform: translateY(-1px);
-  opacity: 0.92;
-}
-.kinoka-share-txt {
-  font-weight: 800;
-  font-size: 11px;
-  letter-spacing: -0.4px;
-}
-.kinoka-share-tg { background: #229ed9; }
-.kinoka-share-wa { background: #25d366; }
-.kinoka-share-vk { background: #0077ff; }
-.kinoka-share-ok { background: #ee8208; }
-.kinoka-share-copy { background: rgba(0, 0, 0, 0.35); }
-.kinoka-share-copied {
-  font-size: 12px;
-  background: rgba(0, 0, 0, 0.5);
-  color: #fff;
-  padding: 4px 10px;
-  border-radius: 12px;
-}
-
-/* Native dark bookmarks + likes bar */
-#pmovie .pmovie__player-bottom-2 {
-  gap: 12px;
-  flex-wrap: wrap;
-}
-#pmovie .pmovie__fav a.is-saved {
-  background: #da5c08 !important;
-  color: #fff !important;
-}
-#pmovie .pmovie__rating-likes {
-  gap: 8px;
-}
-#pmovie .pmovie__rating-likes > a {
-  padding: 0 14px;
-  color: #fff;
-  background: #05b5c5;
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 13px;
-}
-#pmovie .pmovie__rating-likes > a + a {
-  background: #df565a;
-}
-#pmovie .pmovie__rating-likes > a.is-voted {
-  outline: 2px solid #fff;
-  outline-offset: 1px;
-}
-
-/* Footer links */
-.kinoka-footer-links {
-  gap: 16px;
-  flex-wrap: wrap;
-  font-size: 13px;
-}
-.kinoka-footer-links a {
-  color: #a3a3a3;
-  text-decoration: none;
-  transition: color 0.15s ease;
-}
-.kinoka-footer-links a:hover {
-  color: #fff;
-}
-
-/* === Native HDRezka4K bar styles & scrolltop fix === */
-#pmovie .pmovie__player-bottom { min-height: 50px; padding: 6px 0 6px 15px; margin-top: 10px; gap: 10px; }
-#pmovie .pmovie__share { gap: 8px; flex-wrap: wrap; }
-.kinoka-share-label { font-size: 14px; font-weight: 600; color: #fff; margin-right: 4px; }
-.kinoka-share-txt { font-weight: 800; font-size: 11px; letter-spacing: -0.4px; }
-#pmovie .pmovie__player-bottom-2 { gap: 12px; flex-wrap: wrap; }
-#pmovie .pmovie__fav a.is-saved { background: #da5c08 !important; color: #fff !important; }
-#pmovie .pmovie__rating-likes { gap: 8px; }
-#pmovie .pmovie__rating-likes > a { padding: 0 14px; color: #fff; background: #05b5c5; text-decoration: none; font-weight: 600; font-size: 13px; }
-#pmovie .pmovie__rating-likes > a + a { background: #df565a; }
-#pmovie .pmovie__rating-likes > a.is-voted { outline: 2px solid #fff; outline-offset: 1px; }
-@media (min-width: 1220px) { #pmovie .kinoka-footer-links { padding-right: 96px !important; } }
-
-/* === EXACT HDRezka4K / hayfilms.com Desktop Restore === */
-@media (min-width: 1220px) {
-  #pmovie .cols {
-    align-items: stretch !important;
-  }
-  #pmovie .col-side.kinoka-desktop-side {
-    display: block !important;
-    width: 240px !important;
-    min-width: 240px !important;
-    max-width: 240px !important;
-    flex: 0 0 240px !important;
-    padding: 20px 20px 30px !important;
-    background: #11212e url(../images/bg.jpg) center top no-repeat !important;
-    background-size: cover !important;
-    border-right: none !important;
-  }
-  body:not(.dt-is-active) #pmovie .col-side.kinoka-desktop-side {
-    background: #11212e url(../images/bg.jpg) center top no-repeat !important;
-  }
-  #pmovie .col-main {
-    padding-top: 80px !important;
-    min-width: 0 !important;
-  }
-  #pmovie #detail-bg.page__subcols {
-    position: relative !important;
-    margin: -110px -60px 30px -60px !important;
-    padding: 124px 60px 30px 60px !important;
-    min-height: auto !important;
-    row-gap: 0 !important;
-    background: #1b2935 !important;
-  }
-  body:not(.dt-is-active) #pmovie #detail-bg.page__subcols {
-    background: #f3f3f3 !important;
-  }
-  #pmovie #detail-bg .blurred-bg {
-    position: absolute !important;
-    left: 0 !important;
-    top: 0 !important;
-    right: 0 !important;
-    width: 100% !important;
-    height: 230px !important;
-    max-height: 230px !important;
-    overflow: hidden !important;
-    z-index: 1 !important;
-    background: #11212e !important;
-  }
-  #pmovie #detail-bg .blurred-bg img {
-    width: 100% !important;
-    height: 100% !important;
-    object-fit: cover !important;
-    filter: grayscale(0.8) brightness(0.65) blur(0px) !important;
-  }
-  #pmovie #detail-bg .blurred-bg::after {
-    content: '' !important;
-    position: absolute !important;
-    left: 0 !important;
-    bottom: 0 !important;
-    width: 100% !important;
-    height: 100% !important;
-    background: linear-gradient(to bottom, #11212e 0%, rgba(17, 33, 46, 0.45) 55%, #11212e 100%) !important;
-  }
-  #pmovie .pmovie__header-list {
-    margin-right: -60px !important;
-    width: 300px !important;
-    background: #1b2935 !important;
-    padding: 20px 30px 20px 30px !important;
-    box-sizing: border-box !important;
-  }
-  body:not(.dt-is-active) #pmovie .pmovie__header-list {
-    background: #f3f3f3 !important;
-  }
-  #pmovie #detail-bg .page__subtitle,
-  #pmovie #detail-bg .page__text {
-    width: 100% !important;
-    margin-top: 24px !important;
-  }
-  #pmovie #detail-bg .page__subcol-header {
-    margin-bottom: 0 !important;
-  }
-  #pmovie #detail-bg .page__subcol-meta {
-    top: 250px !important;
-    margin: 0 !important;
-  }
-  #pmovie #detail-bg .page__subcol-ctrl {
-    top: 380px !important;
-    margin: 0 !important;
-  }
-  #pmovie .kinoka-footer-links {
-    padding-right: 96px !important;
-  }
 }
