@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env node
+#!/usr/bin/env node
 /**
  * KINO KA — Automatic Static SEO Pages & Sitemap Generator
  * Generates individual HTML pages with unique meta tags, Open Graph, Twitter Cards,
