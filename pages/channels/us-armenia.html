@@ -4,13 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="index, follow">
-  <title>US Armenia — Ուղիղ եթեր | Hayerov TV</title>
-  <meta name="description" content="US Armenia հայկական հեռուստաալիքը առցանց ուղիղ եթերով՝ Hayerov TV-ում։">
-  <meta name="keywords" content="us armenia, us armenia live, hayerov tv, հայկական հեռուստատեսություն">
+  <title>US Armenia — Ուղիղ եթեր | KINO KA</title>
+  <meta name="description" content="Դիտեք US Armenia հայկական հեռուստաալիքը ուղիղ եթերով՝ KINO KA հարթակում։">
+  <meta name="keywords" content="us-armenia, US Armenia, հայկական հեռուստաալիքներ, ուղիղ եթեր, hayerov tv">
   <link rel="canonical" href="/pages/channels/us-armenia.html">
   <meta property="og:type" content="video.other">
-  <meta property="og:title" content="US Armenia — Ուղիղ եթեր | Hayerov TV">
-  <meta property="og:description" content="US Armenia հայկական հեռուստաալիքը առցանց ուղիղ եթերով՝ Hayerov TV-ում։">
+  <meta property="og:title" content="US Armenia — Ուղիղ եթեր | KINO KA">
+  <meta property="og:description" content="Դիտեք US Armenia հայկական հեռուստաալիքը ուղիղ եթերով՝ KINO KA հարթակում։">
   <meta property="og:url" content="/pages/channels/us-armenia.html">
   <link rel="icon" type="image/x-icon" href="../../favicon.ico">
   <link rel="icon" type="image/png" sizes="32x32" href="../../favicon-32x32.png">
@@ -20,13 +20,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Noto+Sans+Armenian:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../assets/css/tokens.css?v=20261210">
-  <link rel="stylesheet" href="../../assets/css/main.css?v=20261209-winterclean">
-  <link rel="stylesheet" href="../../assets/css/components.css?v=20261210">
-  <link rel="stylesheet" href="../../assets/css/player.css?v=20261210">
-  <meta property="og:image" content="/assets/images/channels/us-armenia.webp">
+  <link rel="stylesheet" href="../../assets/css/tokens.css?v=20261224">
+  <link rel="stylesheet" href="../../assets/css/main.css?v=20261224">
+  <link rel="stylesheet" href="../../assets/css/components.css?v=20261224">
+  <link rel="stylesheet" href="../../assets/css/player.css?v=20261224">
+  <meta property="og:image" content="https://i.ibb.co/fdZfYnXN/IMG-6420.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="/assets/images/channels/us-armenia.webp">
+  <meta name="twitter:image" content="https://i.ibb.co/fdZfYnXN/IMG-6420.png">
 </head>
 <body data-channel-slug="us-armenia">
   <header class="site-header">
@@ -74,7 +74,7 @@
     <div class="player-head">
       <div>
         <h1 class="section-title" id="channelTitle">US Armenia</h1>
-        <p class="section-subtitle" id="channelMeta">US Armenia հայկական հեռուստաալիքը առցանց ուղիղ եթերով՝ Hayerov TV-ում։</p>
+        <p class="section-subtitle" id="channelMeta">Դիտեք US Armenia հայկական հեռուստաալիքը ուղիղ եթերով՝ KINO KA հարթակում։</p>
       </div>
     </div>
     <div id="playerMount"></div>
@@ -174,11 +174,11 @@
       <div id="infoBody"></div>
     </div>
   </div>
-  <script src="../../config/settings.js?v=20261210"></script>
-  <script src="../../data/channels.js?v=20261201-stream-parts"></script>
-  <script src="../../data/donation/donation-config.js?v=20261210"></script>
-  <script src="../../assets/js/core.js?v=20261201-pathfix"></script>
-  <script src="../../assets/js/player.js?v=20261201-p2p2-parts"></script>
+  <script src="../../config/settings.js?v=20261224"></script>
+  <script src="../../data/channels.js?v=20261224"></script>
+  <script src="../../data/donation/donation-config.js?v=20261224"></script>
+  <script src="../../assets/js/core.js?v=20261224"></script>
+  <script src="../../assets/js/player.js?v=20261224"></script>
   <script>
     (function () {
       const core = window.HayerovCore;
@@ -208,11 +208,53 @@
         shareMount.innerHTML = core.buildShareMarkup(ch.title, window.location.href);
         core.bindShareCopyButtons(shareMount);
       }
-      if (ch.streamParts) player.loadFromParts(ch.streamParts, ch.slug);
-      else player.loadFromBase64(ch.streamB64, ch.slug);
+      const renderChannelIframe = (url) => {
+        mount.innerHTML = '<div style="position:relative;width:100%;padding-top:56.25%;background:#000;border-radius:14px;overflow:hidden;"><iframe src="' + url.replace(/"/g, '&quot;') + '" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen webkitallowfullscreen mozallowfullscreen referrerpolicy="no-referrer-when-downgrade" style="position:absolute;inset:0;width:100%;height:100%;border:0;"></iframe></div>';
+      };
+      const decodeStreamUrl = () => {
+        try {
+          if (ch.streamParts && ch.streamParts.v === 1 && Array.isArray(ch.streamParts.order) && Array.isArray(ch.streamParts.chunks)) {
+            const ordered = new Array(ch.streamParts.chunks.length);
+            ch.streamParts.chunks.forEach((part, i) => { ordered[ch.streamParts.order[i]] = part; });
+            return decodeURIComponent(escape(atob(ordered.join("")))).trim();
+          }
+          if (Array.isArray(ch.streamParts) && ch.streamParts.length) {
+            return decodeURIComponent(escape(atob(ch.streamParts.join("")))).trim();
+          }
+          if (ch.streamB64) return decodeURIComponent(escape(atob(ch.streamB64))).trim();
+        } catch (e) {}
+        return "";
+      };
+      const loadDefaultHls = () => {
+        if (ch.streamParts) player.loadFromParts(ch.streamParts, ch.slug);
+        else player.loadFromBase64(ch.streamB64, ch.slug);
+      };
+
+      if (ch.iframeB64) {
+        renderChannelIframe(atob(ch.iframeB64).trim());
+      } else {
+        const streamUrl = decodeStreamUrl();
+        if (streamUrl && !/\.m3u8(\?|$)/i.test(streamUrl)) {
+          fetch(streamUrl)
+            .then((res) => {
+              const ct = (res.headers.get("content-type") || "").toLowerCase();
+              if (ct.includes("text/html")) { renderChannelIframe(streamUrl); return null; }
+              return res.text();
+            })
+            .then((txt) => {
+              if (txt === null) return;
+              if (/^\s*#EXTM3U/i.test(txt)) loadDefaultHls();
+              else renderChannelIframe(streamUrl);
+            })
+            .catch(() => renderChannelIframe(streamUrl));
+        } else {
+          loadDefaultHls();
+        }
+      }
     })();
   </script>
-  <script src="/assets/js/ads.js?v=20261209" defer></script>
-  <script src="/assets/js/winter.js?v=20261209" defer></script>
+  <script defer src="/assets/js/ads.js?v=20261221"></script>
+  <script src="/assets/js/winter.js?v=20261224" defer></script>
+  <script defer src="/assets/js/site-enhancements.js?v=20261221"></script>
 </body>
 </html>
