@@ -707,3 +707,16 @@ body:not(.dt-is-active) .kinoka-side-item__title {
 .kinoka-footer-links a:hover {
   color: #fff;
 }
+
+/* === Native HDRezka4K bar styles & scrolltop fix === */
+#pmovie .pmovie__player-bottom { min-height: 50px; padding: 6px 0 6px 15px; margin-top: 10px; gap: 10px; }
+#pmovie .pmovie__share { gap: 8px; flex-wrap: wrap; }
+.kinoka-share-label { font-size: 14px; font-weight: 600; color: #fff; margin-right: 4px; }
+.kinoka-share-txt { font-weight: 800; font-size: 11px; letter-spacing: -0.4px; }
+#pmovie .pmovie__player-bottom-2 { gap: 12px; flex-wrap: wrap; }
+#pmovie .pmovie__fav a.is-saved { background: #da5c08 !important; color: #fff !important; }
+#pmovie .pmovie__rating-likes { gap: 8px; }
+#pmovie .pmovie__rating-likes > a { padding: 0 14px; color: #fff; background: #05b5c5; text-decoration: none; font-weight: 600; font-size: 13px; }
+#pmovie .pmovie__rating-likes > a + a { background: #df565a; }
+#pmovie .pmovie__rating-likes > a.is-voted { outline: 2px solid #fff; outline-offset: 1px; }
+@media (min-width: 1220px) { #pmovie .kinoka-footer-links { padding-right: 96px !important; } }
