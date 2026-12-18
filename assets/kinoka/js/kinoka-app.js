@@ -438,13 +438,19 @@
     }
 
     // Slider (supports explicit admin flag showInSlider / inSlider / featured; falls back to showOnHome)
-    var sliderFlagged = publicItems.filter(function (i) {
-      return (i.type === "movie" || i.type === "series") && (i.showInSlider === true || i.inSlider === true || i.featured === true);
+    var sliderPageType = document.body.getAttribute("data-page-type") || "";
+    var sliderPool = publicItems.filter(function (i) {
+      if (sliderPageType === "movie") return i.type === "movie";
+      if (sliderPageType === "series") return i.type === "series";
+      return i.type === "movie" || i.type === "series";
     });
-    var featured = (sliderFlagged.length ? sliderFlagged : publicItems.filter(function (i) {
-      return (i.type === "movie" || i.type === "series") && i.showOnHome;
+    var sliderFlagged = sliderPool.filter(function (i) {
+      return i.showInSlider === true || i.inSlider === true || i.featured === true;
+    });
+    var featured = (sliderFlagged.length ? sliderFlagged : sliderPool.filter(function (i) {
+      return i.showOnHome;
     })).slice(0, 5);
-    if (!featured.length) featured = publicItems.filter(function (i) { return i.type !== "channel"; }).slice(0, 5);
+    if (!featured.length) featured = sliderPool.slice(0, 5);
     if (sliderEl && featured.length) {
       sliderEl.innerHTML = featured.map(function (it) {
         var bgFallback = it.remotePoster ? ' data-fallback="' + escHtml(it.remotePoster) + '"' : "";
