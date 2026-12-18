@@ -272,3 +272,53 @@
   opacity: 0.78;
   max-width: 680px;
 }
+
+/* Multi-player tabs above video player (HayFilms style, shown only when 2+ players exist) */
+.kinoka-player-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0;
+  margin: 0;
+  background: #131d27;
+  border-radius: 0;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.kinoka-player-tab {
+  flex: 1 1 auto;
+  min-width: 96px;
+  padding: 11px 16px;
+  border: 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0;
+  background: #131d27;
+  color: #cbd5e1;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.kinoka-player-tab:last-child {
+  border-right: 0;
+}
+.kinoka-player-tab:hover {
+  background: #1c2938;
+  color: #fff;
+}
+.kinoka-player-tab.is-active {
+  background: #ff5722;
+  color: #fff;
+}
+
+/* Clickable metadata links (Year & Genre) matching HayFilms style */
+.pmovie__header-list a.kinoka-meta-link {
+  color: #1aa3b8;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 3px;
+}
+.pmovie__header-list a.kinoka-meta-link:hover {
+  color: #ff5722;
+  text-decoration-style: solid;
+}

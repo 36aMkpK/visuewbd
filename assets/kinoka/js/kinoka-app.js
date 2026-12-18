@@ -143,6 +143,33 @@
     });
   }
 
+  function collectPlayers(obj) {
+    var list = [];
+    var seen = {};
+    function pushUrl(raw, label) {
+      var u = extractIframeUrl(raw);
+      if (!u || seen[u]) return;
+      seen[u] = true;
+      list.push({ label: (label && String(label).trim()) || ("Player " + (list.length + 1)), url: u });
+    }
+    if (!obj) return list;
+    if (Array.isArray(obj.players)) {
+      obj.players.forEach(function (p, i) {
+        if (!p) return;
+        if (typeof p === "string") {
+          pushUrl(p, "Player " + (i + 1));
+        } else if (typeof p === "object") {
+          pushUrl(p.url || p.src || p.iframeUrl || p.embedUrl || p.streamUrl || p.iframeB64, p.label || p.name || p.title || ("Player " + (i + 1)));
+        }
+      });
+    }
+    pushUrl(obj.iframeUrl || obj.embedUrl || obj.url || obj.iframe || obj.iframeB64);
+    pushUrl(obj.iframeUrl2 || obj.embedUrl2 || obj.iframeB64_2);
+    pushUrl(obj.iframeUrl3 || obj.embedUrl3 || obj.iframeB64_3);
+    pushUrl(obj.iframeUrl4 || obj.embedUrl4 || obj.iframeB64_4);
+    return list;
+  }
+
   function normalizeData() {
     var items = [];
 
@@ -178,6 +205,7 @@
         wide: pickImage(m.wideBanner || m.poster, m.remoteWide || m.remotePoster, FALLBACK_BG),
         quality: m.origin === "armenian" ? "HD" : (m.quality || "Full HD"),
         iframeUrl: extractIframeUrl(m.iframeUrl || m.embedUrl || m.url || m.iframeB64),
+        players: collectPlayers(m),
         episodesList: [],
         episodesLabel: "",
         landingUrl: m.landingUrl || "",
@@ -227,7 +255,8 @@
         remotePoster: s.remotePoster || "",
         wide: pickImage(s.wideBanner || s.poster, s.remoteWide || s.remotePoster, FALLBACK_BG),
         quality: "HD",
-        iframeUrl: epList.length > 0 ? extractIframeUrl(epList[0].iframeB64) : "",
+        iframeUrl: epList.length > 0 ? extractIframeUrl(epList[0].iframeUrl || epList[0].embedUrl || epList[0].url || epList[0].iframeB64) : "",
+        players: collectPlayers(s),
         telegramUrl: b64DecodeUtf8(s.telegramB64),
         episodesList: epList,
         episodesLabel: epLabel,
@@ -312,7 +341,8 @@
         remotePoster: w.remotePoster || "",
         wide: pickImage(w.wideBanner || w.poster, w.remoteWide || w.remotePoster, FALLBACK_BG),
         quality: w.quality || "HD",
-        iframeUrl: extractIframeUrl(w.iframeB64 || w.iframe || w.url || w.embedUrl),
+        iframeUrl: extractIframeUrl(w.iframeUrl || w.embedUrl || w.url || w.iframe || w.iframeB64),
+        players: collectPlayers(w),
         episodesList: Array.isArray(w.episodesList) ? w.episodesList : [],
         episodesLabel: "",
         landingUrl: "",
@@ -484,7 +514,7 @@
     }
 
     var lockedType = document.body.getAttribute("data-page-type") || "";
-    var state = { type: lockedType, genre: "", yearFrom: 0, q: "", page: 1 };
+    var state = { type: lockedType, genre: "", yearFrom: 0, yearExact: 0, q: "", page: 1 };
 
     function renderHomeCarouselSection(title, typeKey, items, carouselClass) {
       if (!items.length) return "";
@@ -503,7 +533,7 @@
     }
 
     function renderGrid() {
-      var isDefaultHome = !state.type && !state.genre && !state.yearFrom && !state.q;
+      var isDefaultHome = !state.type && !state.genre && !state.yearFrom && !state.yearExact && !state.q;
 
       if (isDefaultHome) {
         if (sectTitleEl) sectTitleEl.style.display = "none";
@@ -531,6 +561,10 @@
             it.genre.toLowerCase().indexOf(targetG) !== -1;
           if (!matchedG) return false;
         }
+        if (state.yearExact > 0) {
+          var yEx = parseInt(it.year, 10);
+          if (!yEx || yEx !== state.yearExact) return false;
+        }
         if (state.yearFrom > 0) {
           var y = parseInt(it.year, 10);
           if (!y || y < state.yearFrom) return false;
@@ -548,11 +582,14 @@
       var pageItems = filtered.slice(start, start + PAGE_SIZE);
 
       if (sectTitleEl) {
-        if (lockedType && !state.genre && !state.q && !state.yearFrom) {
+        if (lockedType && !state.genre && !state.q && !state.yearFrom && !state.yearExact) {
           sectTitleEl.style.display = "none";
         } else if (state.genre) {
           sectTitleEl.style.display = "";
           sectTitleEl.textContent = state.genre;
+        } else if (state.yearExact > 0) {
+          sectTitleEl.style.display = "";
+          sectTitleEl.textContent = "Տարի՝ " + state.yearExact;
         } else if (state.q) {
           sectTitleEl.style.display = "";
           sectTitleEl.textContent = "Որոնում՝ " + state.q;
@@ -587,6 +624,7 @@
       state.type = btn.getAttribute("data-view-all") || "";
       state.genre = "";
       state.yearFrom = 0;
+      state.yearExact = 0;
       state.q = "";
       state.page = 1;
       if (typeSelect) typeSelect.value = state.type;
@@ -636,7 +674,7 @@
     var resetBtn = document.querySelector('[data-dlefilter="reset"]');
     if (resetBtn) {
       resetBtn.addEventListener("click", function () {
-        state = { type: "", genre: "", yearFrom: 0, q: "", page: 1 };
+        state = { type: "", genre: "", yearFrom: 0, yearExact: 0, q: "", page: 1 };
         if (searchInput) searchInput.value = "";
         if (typeSelect) typeSelect.value = "";
         if (genreSelect) genreSelect.value = "";
@@ -691,6 +729,13 @@
     if (params.get("genre")) {
       state.genre = params.get("genre");
       if (genreSelect) genreSelect.value = state.genre;
+    }
+    if (params.get("year")) {
+      var yrParam = parseInt(params.get("year"), 10);
+      if (yrParam > 0) {
+        state.yearExact = yrParam;
+        if (yearInput) yearInput.value = String(yrParam);
+      }
     }
     if (params.get("story")) {
       state.q = params.get("story").trim().toLowerCase();
@@ -818,9 +863,16 @@
     if (infoListEl) {
       var rows = [];
       if (item.director) rows.push('<li><span>Ռեժիսոր.</span> ' + escHtml(item.director) + '</li>');
-      if (item.genre) rows.push('<li><span>Ժանր.</span> ' + escHtml(item.genre) + '</li>');
+      if (item.genre) {
+        var gLinks = (item.genresList && item.genresList.length ? item.genresList : [item.genre]).map(function (g) {
+          var cleanG = String(g || "").trim();
+          if (!cleanG) return "";
+          return '<a class="kinoka-meta-link" href="/?genre=' + encodeURIComponent(cleanG) + '">' + escHtml(cleanG) + '</a>';
+        }).filter(Boolean).join(", ");
+        rows.push('<li><span>Ժանր.</span> ' + (gLinks || escHtml(item.genre)) + '</li>');
+      }
       if (item.country) rows.push('<li><span>Երկիր.</span> ' + escHtml(item.country) + '</li>');
-      if (item.year) rows.push('<li><span>Տարի.</span> ' + escHtml(item.year) + '</li>');
+      if (item.year) rows.push('<li><span>Տարի.</span> <a class="kinoka-meta-link" href="/?year=' + encodeURIComponent(String(item.year).trim()) + '">' + escHtml(item.year) + '</a></li>');
       if (item.duration) rows.push('<li><span>Տևողություն.</span> ' + escHtml(item.duration) + '</li>');
       if (item.actors && item.actors.length) rows.push('<li><span>Դերերում.</span> ' + escHtml(item.actors.join(", ")) + '</li>');
       if (item.episodesLabel) rows.push('<li><span>Թողարկում.</span> ' + escHtml(item.episodesLabel) + '</li>');
@@ -1034,9 +1086,55 @@
       return ep.title || ("Սերիա " + (idx + 1));
     }
 
+    function getEpisodePlayers(ep) {
+      if (!ep) return [];
+      return collectPlayers(ep);
+    }
+
     function getEpisodeUrl(ep) {
-      if (!ep) return "";
-      return extractIframeUrl(ep.iframeUrl || ep.embedUrl || ep.url || ep.streamUrl || ep.iframeB64);
+      var list = getEpisodePlayers(ep);
+      return list.length ? list[0].url : "";
+    }
+
+    function ensurePlayerTabsEl() {
+      var existing = document.getElementById("kinoka-player-tabs");
+      if (existing) return existing;
+      if (!playerWrap || !playerWrap.parentNode) return null;
+      var el = document.createElement("div");
+      el.id = "kinoka-player-tabs";
+      el.className = "kinoka-player-tabs";
+      el.style.display = "none";
+      playerWrap.parentNode.insertBefore(el, playerWrap);
+      return el;
+    }
+
+    function renderPlayerTabs(players) {
+      var tabsEl = ensurePlayerTabsEl();
+      var valid = Array.isArray(players) ? players.filter(function (p) { return p && p.url; }) : [];
+      if (!tabsEl) {
+        if (valid.length) setPlayerUrl(valid[0].url);
+        else setPlayerUrl("");
+        return;
+      }
+      if (valid.length <= 1) {
+        tabsEl.style.display = "none";
+        tabsEl.innerHTML = "";
+        setPlayerUrl(valid.length ? valid[0].url : "");
+        return;
+      }
+      tabsEl.style.display = "flex";
+      tabsEl.innerHTML = valid.map(function (p, i) {
+        return '<button type="button" class="kinoka-player-tab' + (i === 0 ? " is-active" : "") + '" data-player-idx="' + i + '">' + escHtml(p.label || ("Player " + (i + 1))) + '</button>';
+      }).join("");
+      tabsEl.querySelectorAll(".kinoka-player-tab").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var idx = parseInt(btn.getAttribute("data-player-idx"), 10) || 0;
+          tabsEl.querySelectorAll(".kinoka-player-tab").forEach(function (b) { b.classList.remove("is-active"); });
+          btn.classList.add("is-active");
+          setPlayerUrl(valid[idx].url);
+        });
+      });
+      setPlayerUrl(valid[0].url);
     }
 
     var tgBtnHtml = item.telegramUrl
@@ -1073,7 +1171,7 @@
           if (epPrev) epPrev.disabled = (safeIdx === 0);
           if (epNext) epNext.disabled = (safeIdx === item.episodesList.length - 1);
           var ep = item.episodesList[safeIdx];
-          setPlayerUrl(getEpisodeUrl(ep));
+          renderPlayerTabs(getEpisodePlayers(ep));
         }
 
         if (epSelect) {
@@ -1096,14 +1194,15 @@
         // Always open the latest added episode by default
         loadEpisode(latestIdx);
       } else {
-        setPlayerUrl(getEpisodeUrl(item.episodesList[latestIdx]));
+        renderPlayerTabs(getEpisodePlayers(item.episodesList[latestIdx]));
       }
     } else {
       if (epWrap && tgBtnHtml) {
         epWrap.style.display = "";
         epWrap.innerHTML = '<div class="kinoka-tg-standalone">' + tgBtnHtml + '</div>';
       }
-      setPlayerUrl(item.iframeUrl);
+      var itemPlayers = (item.players && item.players.length) ? item.players : (item.iframeUrl ? [{ label: "Player 1", url: item.iframeUrl }] : []);
+      renderPlayerTabs(itemPlayers);
     }
 
     if (relatedEl) {
