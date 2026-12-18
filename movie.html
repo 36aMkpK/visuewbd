@@ -40,7 +40,7 @@
   <link href="/assets/kinoka/css/engine.css" type="text/css" rel="stylesheet" />
   <link href="/assets/kinoka/css/fontawesome.css" type="text/css" rel="stylesheet" />
   <link href="/assets/kinoka/css/styles-support.css" type="text/css" rel="stylesheet" media="screen and (min-width: 1220px)" />
-  <link href="/assets/kinoka/css/kinoka-fix.css" type="text/css" rel="stylesheet" />
+  <link href="/assets/kinoka/css/kinoka-fix.css?v=20261218" type="text/css" rel="stylesheet" />
 </head>
 <body id="pmovie">
   <script>
@@ -55,7 +55,7 @@
     <div class="wrapper-container wrapper-main">
       <header class="header d-flex jc-space-between ai-center">
         <a href="/" class="logo header__logo">
-          <div class="logo__title"><span>KINO</span> KA</div>
+          <div class="logo__title"><span>KINO</span>KA</div>
         </a>
         <div class="header__search">
           <form id="quicksearch" method="get" action="/">
@@ -73,6 +73,21 @@
       </header>
 
       <div class="content flex-grow-1 cols d-flex">
+        <aside class="col-side kinoka-desktop-side">
+          <div class="side-block">
+            <div class="side-block__title">Բաժիններ</div>
+            <ul class="side-block__content side-block__menu">
+              <li><a href="/">Բոլորը</a><span class="fal fa-th-large"></span></li>
+              <li><a href="/movies/">Ֆիլմեր</a><span class="fal fa-camera-movie"></span></li>
+              <li><a href="/series/">Սերիալներ</a><span class="fal fa-popcorn"></span></li>
+              <li><a href="/tv/">TV Ալիքներ</a><span class="fal fa-tv"></span></li>
+            </ul>
+          </div>
+          <div class="side-block">
+            <div class="side-block__title">Նոր ավելացված</div>
+            <div class="side-block__content kinoka-side-list" id="sidebar-new-list"></div>
+          </div>
+        </aside>
         <main class="col-main flex-grow-1">
           <div class="page-padding" id="movie-detail-root">
             <article class="page ignore-select pmovie">
@@ -109,10 +124,32 @@
               </div>
               <div id="detail-episodes" style="display:none;"></div>
 
+              <div class="kinoka-share-bar d-flex ai-center jc-space-between" id="kinoka-share-bar">
+                <div class="kinoka-share-bar__left d-flex ai-center">
+                  <span class="kinoka-share-bar__label">Կիսվել․</span>
+                  <a class="kinoka-share-btn kinoka-share-tg" id="share-tg" target="_blank" rel="noopener noreferrer" title="Telegram" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
+                  <a class="kinoka-share-btn kinoka-share-wa" id="share-wa" target="_blank" rel="noopener noreferrer" title="WhatsApp" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                  <a class="kinoka-share-btn kinoka-share-vk" id="share-vk" target="_blank" rel="noopener noreferrer" title="VK" aria-label="VK"><i class="fab fa-vk"></i></a>
+                  <a class="kinoka-share-btn kinoka-share-ok" id="share-ok" target="_blank" rel="noopener noreferrer" title="OK" aria-label="OK"><i class="fab fa-odnoklassniki"></i></a>
+                  <button type="button" class="kinoka-share-btn kinoka-share-copy" id="share-copy" title="Պատճենել հղումը" aria-label="Պատճենել հղումը"><i class="fal fa-link"></i></button>
+                  <span class="kinoka-share-copied" id="share-copied" style="display:none;">Հղումը պատճենված է</span>
+                </div>
+              </div>
+
+              <div class="kinoka-actions-bar d-flex ai-center jc-space-between" id="kinoka-actions-bar">
+                <button type="button" class="kinoka-bookmark-btn" id="kinoka-bookmark-btn">
+                  <i class="fal fa-bookmark"></i> <span id="kinoka-bookmark-text">Էջանիշներ</span>
+                </button>
+              </div>
+
               <section class="sect pmovie__related" style="margin-top:28px;">
                 <h2 class="sect__title sect__header">Դիտեք նաև</h2>
                 <div class="sect__content d-grid" id="detail-related"></div>
               </section>
+
+              <div class="speedbar" id="detail-speedbar">
+                <a href="/">KINOKA</a>
+              </div>
             </article>
           </div>
         </main>
@@ -131,11 +168,17 @@
 
       <footer class="footer d-flex ai-center">
         <div class="footer__text flex-grow-1">© 2026 KINO KA. Ֆիլմեր, սերիալներ և հեռուստաալիքներ օնլայն։</div>
+        <div class="kinoka-footer-links d-flex ai-center">
+          <a href="/">Գլխավոր</a>
+          <a href="/movies/">Ֆիլմեր</a>
+          <a href="/series/">Սերիալներ</a>
+          <a href="/tv/">TV Ալիքներ</a>
+        </div>
       </footer>
     </div>
   </div>
 
-  <script src="/assets/kinoka/js/kinoka-app.js"></script>
+  <script src="/assets/kinoka/js/kinoka-app.js?v=20261218"></script>
   <script src="/data/movies.js"></script>
   <script src="/data/series.js"></script>
   <script src="/data/channels.js"></script>
