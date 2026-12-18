@@ -272,29 +272,3 @@
   opacity: 0.78;
   max-width: 680px;
 }
-
-/* Fix invisible logo, search text, magnifying glass, and mobile menu button in Light Mode on /movies/, /series/, /tv/ */
-body[data-page-type]:not(.dt-is-active) .header .logo__title {
-  color: #0f172a !important;
-}
-body[data-page-type]:not(.dt-is-active) .header .logo__title span {
-  color: #ff5722 !important;
-}
-body[data-page-type]:not(.dt-is-active) .header__search-box {
-  background: #ffffff !important;
-  border: 1px solid rgba(15, 23, 42, 0.14) !important;
-}
-body[data-page-type]:not(.dt-is-active) .header__search-box input,
-body[data-page-type]:not(.dt-is-active) .header__search-box input::placeholder,
-body[data-page-type]:not(.dt-is-active) .header__search-box .search-btn {
-  color: #334155 !important;
-  opacity: 1 !important;
-}
-body[data-page-type]:not(.dt-is-active) .header__btn-menu {
-  background: #ff5722 !important;
-  color: #ffffff !important;
-}
-body[data-page-type]:not(.dt-is-active) .theme-toggle {
-  background: #f1f5f9 !important;
-  border: 1px solid rgba(15, 23, 42, 0.12) !important;
-}
