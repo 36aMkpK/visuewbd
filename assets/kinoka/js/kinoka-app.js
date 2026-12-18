@@ -1363,7 +1363,24 @@
       if (dislikeBtn) dislikeBtn.addEventListener("click", function () { applyVote("dislike"); });
     }
 
-        bindImgFallbacks(root);
+        var detailSideUp = document.getElementById("sidebar-upcoming");
+    if (detailSideUp && !detailSideUp.innerHTML.trim()) {
+      var sideItems = allItems.filter(function (i) { return i.type === "movie" || i.type === "series"; }).slice(0, 6);
+      detailSideUp.innerHTML = sideItems.map(function (it) {
+        return (
+          '<a class="popular d-flex ai-center" href="' + escHtml(it.href) + '">' +
+            '<div class="popular__img img-fit-cover"><img src="' + escHtml(it.poster) + '" loading="lazy" alt="' + escHtml(it.title) + '" /></div>' +
+            '<div class="popular__desc flex-grow-1">' +
+              '<div class="popular__title line-clamp">' + escHtml(it.title) + '</div>' +
+              '<ul class="poster__subtitle"><li class="ws-nowrap">' + escHtml(it.year || it.typeLabel) + '</li></ul>' +
+            '</div>' +
+          '</a>'
+        );
+      }).join("");
+      bindImgFallbacks(detailSideUp);
+    }
+
+    bindImgFallbacks(root);
   }
 
   function translateGenreArmenian(raw) {

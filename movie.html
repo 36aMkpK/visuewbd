@@ -73,6 +73,21 @@
       </header>
 
       <div class="content flex-grow-1 cols d-flex">
+        <aside class="col-side">
+          <div class="side-block js-this-in-mobile-menu">
+            <ul class="side-block__content side-block__menu">
+              <li><a href="/movies/">Ֆիլմեր</a><span class="fal fa-camera-movie"></span></li>
+              <li><a href="/series/">Սերիալներ</a><span class="fal fa-popcorn"></span></li>
+              <li><a href="/tv/">TV օնլայն</a><span class="fal fa-tv"></span></li>
+            </ul>
+          </div>
+
+          <div class="side-block">
+            <div class="side-block__title">Ընտրված ֆիլմեր</div>
+            <div class="side-block__content d-grid-mob" id="sidebar-upcoming"></div>
+          </div>
+        </aside>
+
         <main class="col-main flex-grow-1">
           <div class="page-padding" id="movie-detail-root">
             <article class="page ignore-select pmovie">
@@ -118,16 +133,7 @@
         </main>
       </div>
 
-      <div class="d-none">
-        <div class="side-block js-this-in-mobile-menu">
-          <ul class="side-block__content side-block__menu">
-            <li><a href="/">Բոլորը</a><span class="fal fa-th-large"></span></li>
-            <li><a href="/movies/">Ֆիլմեր</a><span class="fal fa-camera-movie"></span></li>
-            <li><a href="/series/">Սերիալներ</a><span class="fal fa-popcorn"></span></li>
-            <li><a href="/tv/">TV Ալիքներ</a><span class="fal fa-tv"></span></li>
-          </ul>
-        </div>
-      </div>
+
 
       <footer class="footer d-flex ai-center">
         <div class="footer__text flex-grow-1">© 2026 KINO KA. Ֆիլմեր, սերիալներ և հեռուստաալիքներ օնլայն։</div>
