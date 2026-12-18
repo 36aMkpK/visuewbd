@@ -86,7 +86,7 @@
     if (!parts || !Array.isArray(parts.chunks) || !Array.isArray(parts.order)) return "";
     try {
       var out = new Array(parts.chunks.length);
-      for (var i = 0; i < parts.order.length; i++) out[i] = parts.chunks[parts.order[i]] || "";
+      for (var i = 0; i < parts.order.length; i++) out[parts.order[i]] = parts.chunks[i] || "";
       return b64DecodeUtf8(out.join(""));
     } catch (e) {
       return "";
