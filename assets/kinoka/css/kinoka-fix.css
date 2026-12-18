@@ -727,3 +727,27 @@ body:not(.dt-is-active) #detail-speedbar.speedbar a {
 .kinoka-footer-links a:hover {
   color: #fff;
 }
+
+/* ===== Polish pass: hero alignment, spacing, and footer scrolltop clearance ===== */
+@media (min-width: 1220px) {
+  #pmovie .pmovie__header-list {
+    margin-right: 0 !important;
+  }
+  #pmovie #detail-bg.page__subcols {
+    padding: 96px 40px 24px !important;
+    row-gap: 12px !important;
+  }
+  #pmovie #detail-bg .page__subcol-header {
+    margin-bottom: 6px !important;
+  }
+  #pmovie #detail-bg .page__subcol-meta {
+    margin-top: 0 !important;
+    margin-bottom: 10px !important;
+  }
+  #pmovie #detail-bg .page__subcol-ctrl {
+    margin-top: 8px !important;
+  }
+  #pmovie .kinoka-footer-links {
+    padding-right: 76px;
+  }
+}
