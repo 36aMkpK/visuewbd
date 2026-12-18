@@ -572,3 +572,27 @@ body.dt-is-active #pmovie .pmovie__poster {
 .kn-vote-btn.is-active {
   box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.72);
 }
+
+/* Desktop (>=1220px): clean transparent 6-row sidebar over original background artwork (exact match to image_4f24db.jpg).
+ * Mobile (<1220px): keeps the full expanded dark menu (image_4e9d17.png) intact!
+ */
+@media (min-width: 1220px) {
+  .col-side .kn-nav-menu {
+    background: transparent !important;
+  }
+  .col-side .kn-nav-menu > li.kn-nav-group {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
+  }
+  .col-side .kn-nav-menu a.kn-nav-head {
+    background: transparent !important;
+    padding: 13px 16px !important;
+    font-size: 14.5px !important;
+  }
+  .col-side .kn-nav-menu a.kn-nav-head:hover {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #ff5722 !important;
+  }
+  .col-side .kn-nav-subbox {
+    display: none !important;
+  }
+}
