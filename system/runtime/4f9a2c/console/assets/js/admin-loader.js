@@ -30,7 +30,7 @@
   ])
     .then(function () {
       assemble();
-      return loadScript("assets/js/workspace.js?v=20261224b");
+      return loadScript("assets/js/workspace.js?v=20261218b");
     })
     .catch(function (err) {
       var errEl = document.getElementById("loginError");
