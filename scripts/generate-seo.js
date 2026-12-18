@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+﻿#!/usr/bin/env node
 /**
  * KINO KA — Automatic Static SEO Pages & Sitemap Generator
  * Generates individual HTML pages with unique meta tags, Open Graph, Twitter Cards,
@@ -174,7 +174,7 @@ function buildPageHtml(template, info) {
 
 function writeItemPage(relFile, html) {
   const outFile = path.join(ROOT, relFile);
-  fs.mkdirSync(path.dirname(outFile), exist_ok=True);
+  fs.mkdirSync(path.dirname(outFile), { recursive: true });
   fs.writeFileSync(outFile, html, "utf8");
 }
 
