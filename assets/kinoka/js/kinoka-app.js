@@ -157,9 +157,9 @@
       obj.players.forEach(function (p, i) {
         if (!p) return;
         if (typeof p === "string") {
-          pushUrl(p, "Player " + (i + 1));
+          pushUrl(p, "Աղբյուր " + (i + 1));
         } else if (typeof p === "object") {
-          pushUrl(p.url || p.src || p.iframeUrl || p.embedUrl || p.streamUrl || p.iframeB64, p.label || p.name || p.title || ("Player " + (i + 1)));
+          pushUrl(p.url || p.src || p.iframeUrl || p.embedUrl || p.streamUrl || p.iframeB64, p.label || p.name || p.title || ("Աղբյուր " + (i + 1)));
         }
       });
     }
@@ -1149,15 +1149,15 @@
         else setPlayerUrl("");
         return;
       }
-      if (valid.length <= 1) {
+      if (!valid.length) {
         tabsEl.style.display = "none";
         tabsEl.innerHTML = "";
-        setPlayerUrl(valid.length ? valid[0].url : "");
+        setPlayerUrl("");
         return;
       }
       tabsEl.style.display = "flex";
       tabsEl.innerHTML = valid.map(function (p, i) {
-        return '<button type="button" class="kinoka-player-tab' + (i === 0 ? " is-active" : "") + '" data-player-idx="' + i + '">' + escHtml(p.label || ("Player " + (i + 1))) + '</button>';
+        return '<button type="button" class="kinoka-player-tab' + (i === 0 ? " is-active" : "") + '" data-player-idx="' + i + '">' + escHtml(p.label || ("Աղբյուր " + (i + 1))) + '</button>';
       }).join("");
       tabsEl.querySelectorAll(".kinoka-player-tab").forEach(function (btn) {
         btn.addEventListener("click", function () {
@@ -1251,6 +1251,90 @@
       }
       relatedEl.innerHTML = rel.map(renderCard).join("");
       bindImgFallbacks(relatedEl);
+    }
+
+    var sideNewEl = document.getElementById("sidebar-new-list");
+    if (sideNewEl) {
+      var sideItems = allItems.filter(function (it) {
+        return it.type !== "watch" && it.type !== "channel" && it.slug !== item.slug;
+      }).slice(0, 6);
+      sideNewEl.innerHTML = sideItems.map(function (it) {
+        var meta = [it.year, it.typeLabel].filter(Boolean).join(" · ");
+        return (
+          '<a class="kinoka-side-item" href="' + escHtml(it.href) + '">' +
+            '<div class="kinoka-side-item__img"><img src="' + escHtml(it.poster) + '" loading="lazy" alt="' + escHtml(it.title) + '" /></div>' +
+            '<div class="kinoka-side-item__info">' +
+              '<div class="kinoka-side-item__title">' + escHtml(it.title) + '</div>' +
+              '<div class="kinoka-side-item__meta">' + escHtml(meta) + '</div>' +
+            '</div>' +
+          '</a>'
+        );
+      }).join("");
+      bindImgFallbacks(sideNewEl);
+    }
+
+    var speedbarEl = document.getElementById("detail-speedbar");
+    if (speedbarEl) {
+      var secUrl = item.type === "series" ? "/series/" : (item.type === "channel" ? "/tv/" : "/movies/");
+      var secLabel = item.type === "series" ? "Սերիալներ" : (item.type === "channel" ? "TV Ալիքներ" : "Ֆիլմեր");
+      speedbarEl.innerHTML =
+        '<a href="/">KINOKA</a>' +
+        '<span>»</span>' +
+        '<a href="' + secUrl + '">' + escHtml(secLabel) + '</a>' +
+        '<span>»</span>' +
+        '<span>' + escHtml(item.title) + '</span>';
+    }
+
+    var shareUrl = encodeURIComponent(window.location.href);
+    var shareTitle = encodeURIComponent(item.title || "KINOKA");
+    var tgEl = document.getElementById("share-tg");
+    var waEl = document.getElementById("share-wa");
+    var vkEl = document.getElementById("share-vk");
+    var okEl = document.getElementById("share-ok");
+    if (tgEl) tgEl.href = "https://t.me/share/url?url=" + shareUrl + "&text=" + shareTitle;
+    if (waEl) waEl.href = "https://api.whatsapp.com/send?text=" + shareTitle + "%20" + shareUrl;
+    if (vkEl) vkEl.href = "https://vk.com/share.php?url=" + shareUrl + "&title=" + shareTitle;
+    if (okEl) okEl.href = "https://connect.ok.ru/offer?url=" + shareUrl + "&title=" + shareTitle;
+
+    var copyBtn = document.getElementById("share-copy");
+    var copiedMsg = document.getElementById("share-copied");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(window.location.href).catch(function () {});
+        }
+        if (copiedMsg) {
+          copiedMsg.style.display = "inline-block";
+          setTimeout(function () { copiedMsg.style.display = "none"; }, 2200);
+        }
+      });
+    }
+
+    var bmBtn = document.getElementById("kinoka-bookmark-btn");
+    var bmText = document.getElementById("kinoka-bookmark-text");
+    if (bmBtn) {
+      var bmKey = "kinoka_bookmarks";
+      var itemKey = item.type + ":" + item.slug;
+      function readBookmarks() {
+        try { return JSON.parse(localStorage.getItem(bmKey) || "[]"); } catch (e) { return []; }
+      }
+      function updateBmUi(saved) {
+        bmBtn.classList.toggle("is-saved", saved);
+        if (bmText) bmText.textContent = saved ? "Էջանիշներում է" : "Էջանիշներ";
+      }
+      updateBmUi(readBookmarks().indexOf(itemKey) !== -1);
+      bmBtn.addEventListener("click", function () {
+        var list = readBookmarks();
+        var idx = list.indexOf(itemKey);
+        if (idx === -1) {
+          list.push(itemKey);
+          updateBmUi(true);
+        } else {
+          list.splice(idx, 1);
+          updateBmUi(false);
+        }
+        try { localStorage.setItem(bmKey, JSON.stringify(list)); } catch (e) {}
+      });
     }
 
     bindImgFallbacks(root);
