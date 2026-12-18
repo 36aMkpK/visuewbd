@@ -92,7 +92,8 @@
   align-items: center;
   gap: 10px;
   padding: 12px 14px;
-  margin-bottom: 12px;
+  margin-top: 12px;
+  margin-bottom: 0;
   background: rgba(20, 26, 36, 0.9);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 10px;
@@ -135,12 +136,14 @@
   cursor: not-allowed;
 }
 .kinoka-tg-btn {
-  display: inline-flex;
+  display: flex;
+  width: 100%;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  height: 40px;
-  padding: 0 16px;
+  height: 44px;
+  padding: 0 18px;
+  box-sizing: border-box;
   border-radius: 8px;
   background: #229ed9;
   color: #fff !important;
@@ -156,4 +159,95 @@
   margin: 12px 0;
   display: flex;
   justify-content: flex-start;
+}
+
+/* Homepage separated sections with horizontal swipeable carousels */
+#movie-grid.kinoka-home-sections {
+  display: block !important;
+  grid-template-columns: none !important;
+}
+.kinoka-home-sec {
+  margin-bottom: 28px;
+}
+.kinoka-sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.kinoka-sec-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.2;
+}
+.kinoka-view-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(255, 87, 34, 0.16);
+  border: 1px solid rgba(255, 87, 34, 0.42);
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease;
+}
+.kinoka-view-all:hover {
+  background: #ff5722;
+  color: #fff;
+}
+body:not(.dt-is-active) .kinoka-view-all {
+  color: #c2410c;
+}
+body:not(.dt-is-active) .kinoka-view-all:hover {
+  color: #fff;
+}
+.kinoka-carousel-2row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(2, minmax(0, auto));
+  grid-auto-columns: calc(50% - 7px);
+  gap: 14px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 10px;
+  scrollbar-width: thin;
+}
+.kinoka-carousel-1row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: auto;
+  grid-auto-columns: calc(50% - 7px);
+  gap: 14px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 10px;
+  scrollbar-width: thin;
+}
+.kinoka-carousel-2row > *,
+.kinoka-carousel-1row > * {
+  scroll-snap-align: start;
+  min-width: 0;
+}
+@media (min-width: 640px) {
+  .kinoka-carousel-2row,
+  .kinoka-carousel-1row {
+    grid-auto-columns: calc(33.333% - 10px);
+  }
+}
+@media (min-width: 960px) {
+  .kinoka-carousel-2row,
+  .kinoka-carousel-1row {
+    grid-auto-columns: calc(25% - 11px);
+  }
 }

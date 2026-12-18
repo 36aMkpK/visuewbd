@@ -376,15 +376,18 @@
     var paginationEl = document.getElementById("pagination");
     var sectTitleEl = document.getElementById("section-title");
 
-    // Genres
-    var genreSet = {};
+    // Genres (deduplicated by trimmed lowercase NFC key)
+    var genreMap = {};
     publicItems.forEach(function (it) {
       if (it.type === "channel") return;
       it.genresList.forEach(function (g) {
-        if (g && g.length < 28) genreSet[g] = true;
+        var clean = String(g || "").trim();
+        if (!clean || clean.length >= 28) return;
+        var norm = clean.normalize ? clean.normalize("NFC").toLowerCase() : clean.toLowerCase();
+        if (!genreMap[norm]) genreMap[norm] = clean;
       });
     });
-    var genres = Object.keys(genreSet).sort();
+    var genres = Object.keys(genreMap).map(function (k) { return genreMap[k]; }).sort();
 
     if (genreSelect) {
       genreSelect.innerHTML = '<option value="">Ժանր (բոլորը)</option>' +
@@ -469,7 +472,43 @@
 
     var state = { type: "", genre: "", yearFrom: 0, q: "", page: 1 };
 
+    function renderHomeCarouselSection(title, typeKey, items, carouselClass) {
+      if (!items.length) return "";
+      var sliced = items.slice(0, 10);
+      return (
+        '<div class="kinoka-home-sec">' +
+        '<div class="kinoka-sec-head">' +
+        '<h2 class="kinoka-sec-title">' + escHtml(title) + '</h2>' +
+        '<button type="button" class="kinoka-view-all" data-view-all="' + escHtml(typeKey) + '">Դիտել բոլորը →</button>' +
+        '</div>' +
+        '<div class="' + carouselClass + '">' +
+        sliced.map(renderCard).join("") +
+        '</div>' +
+        '</div>'
+      );
+    }
+
     function renderGrid() {
+      var isDefaultHome = !state.type && !state.genre && !state.yearFrom && !state.q;
+
+      if (isDefaultHome) {
+        if (sectTitleEl) sectTitleEl.style.display = "none";
+        grid.classList.add("kinoka-home-sections");
+        var moviesList = publicItems.filter(function (it) { return it.type === "movie"; });
+        var seriesList = publicItems.filter(function (it) { return it.type === "series"; });
+        var channelsList = publicItems.filter(function (it) { return it.type === "channel"; });
+        grid.innerHTML =
+          renderHomeCarouselSection("Ֆիլմեր", "movie", moviesList, "kinoka-carousel-2row") +
+          renderHomeCarouselSection("Սերիալներ", "series", seriesList, "kinoka-carousel-2row") +
+          renderHomeCarouselSection("TV Ալիքներ", "channel", channelsList, "kinoka-carousel-1row");
+        bindImgFallbacks(grid);
+        if (paginationEl) paginationEl.innerHTML = "";
+        return;
+      }
+
+      if (sectTitleEl) sectTitleEl.style.display = "";
+      grid.classList.remove("kinoka-home-sections");
+
       var filtered = publicItems.filter(function (it) {
         if (state.type && it.type !== state.type) return false;
         if (state.genre && it.genre.toLowerCase().indexOf(state.genre.toLowerCase()) === -1) return false;
@@ -517,6 +556,22 @@
         }
       }
     }
+
+    grid.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-view-all]");
+      if (!btn) return;
+      state.type = btn.getAttribute("data-view-all") || "";
+      state.genre = "";
+      state.yearFrom = 0;
+      state.q = "";
+      state.page = 1;
+      if (typeSelect) typeSelect.value = state.type;
+      if (genreSelect) genreSelect.value = "";
+      if (yearInput) yearInput.value = "";
+      if (searchInput) searchInput.value = "";
+      renderGrid();
+      grid.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
 
     if (searchForm) {
       searchForm.addEventListener("submit", function (e) {
