@@ -324,9 +324,13 @@ window.HAYEROV_MOVIES = [
     "id": 106,
     "pageToken": "39122",
     "slug": "monte",
-    "title": "Monte",
+    "title": {
+      "hy": "Մոնթե",
+      "ru": "",
+      "en": ""
+    },
     "originalTitle": "Մոնթե",
-    "year": "2026",
+    "year": 2026,
     "episodes": "Ֆիլմ",
     "description": {
       "hy": "Ֆիլմը Հայաստանի ազգային հերոս Մոնթե Մելքոնյանի մասին է։ Մոնթեի ինքնությունը ձևավորվում է սեփական հայրենիքից դուրս, որտեղ էլ նա առաջին անգամ՝ տասներկու տարեկանում, իմանում է իր հայկական ծագման մասին։ Իր արմատների այս առաջին ճանաչողությունը նրա ներաշխարհում անշրջելի դրոշմ է թողնում՝ տարիների ընթացքում ուղենշելով Մոնթեի՝ որպես վճռական, գաղափարական և կարգապահ անձնավորության ձևավորումը։ Ինքնաճանաչման և ինքնակայացման այդ ընթացքը վերածվում է փորձություններով, վտանգներով և ներքին հակասություններով լի մի ճանապարհի, որի միակ և հաստատուն հանգրվանը դառնում է հայրենիքը։ Երկար ու բարդ փորձություններ հաղթահարած Մոնթեն ի վերջո հասնում է Հայաստան՝ մասնակցելու սեփական հայրենիքի պաշտպանության իրական գործին՝ որպես այն «անանձնական» մեկը, ով մտածում է, հաշվարկում, ռազմավարություն մշակում և կռվում։",
@@ -346,10 +350,25 @@ window.HAYEROV_MOVIES = [
     "remotePoster": "https://i.ibb.co/gbd5Fj89/Montefileport.avif",
     "remoteWide": "https://i.ibb.co/zV7NSJpf/2.webp",
     "showOnHome": true,
-    "landingUrl": "pages/landing/monte.html",
+    "landingUrl": "/pages/movies/monte.html",
     "telegramB64": "aHR0cHM6Ly90Lm1lL21vbnRlZmlsbQ==",
     "seoKeywords": "",
     "seoDescription": "",
-    "type": "movie"
+    "type": "movie",
+    "origin": "armenian",
+    "status": "published",
+    "duration": "",
+    "genre": {
+      "hy": "Փաստագրական, Թրիլեր",
+      "ru": "Документальный, Триллер",
+      "en": "Documentary, Thriller"
+    },
+    "country": {
+      "hy": "",
+      "ru": "",
+      "en": ""
+    },
+    "director": "",
+    "iframeB64": "aHR0cHM6Ly95b3V0dS5iZS8xSC1xeld4WjZRQT9zaT1sU2w4Y09SWm5SYVlNV2U1"
   }
 ];
