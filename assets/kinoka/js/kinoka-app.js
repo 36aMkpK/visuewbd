@@ -332,7 +332,7 @@
   }
 
   function renderCard(item) {
-    var imgStyle = item.type === "channel" ? ' style="object-fit:contain;padding:12px;background:#10151e;"' : "";
+    var imgStyle = item.type === "channel" ? ' style="object-fit:cover;padding:0;background:#10151e;"' : "";
     var metaText = [item.year, item.quality].filter(Boolean).join(", ");
     var seriesBadge = item.episodesLabel ? '<div class="poster__series">' + escHtml(item.episodesLabel) + '</div>' : "";
     var fallbackAttr = item.remotePoster && item.remotePoster !== item.poster ? ' data-fallback="' + escHtml(item.remotePoster) + '"' : "";
