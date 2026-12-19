@@ -612,10 +612,10 @@ img[src*="TV1000action.svg"] {
 }
 
 /* KINOKA_TV_ADAPTIVE_START */
-/* Smart white / brand backgrounds for all 27 TV logos (2:3 preserved) */
+/* All 27 TV channel backgrounds (2:3 preserved) */
 .kinoka-channel-poster {
   padding: 12px !important;
-  background: #10151e !important;
+  background: #ffffff !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -629,30 +629,30 @@ img[src*="TV1000action.svg"] {
 }
 img[src="https://logos.myepg.top/Armenia/H1.am.png"] { background: #ffffff !important; padding: 10px !important; object-fit: contain !important; }
 .kinoka-channel-poster:has(img[src="https://logos.myepg.top/Armenia/H1.am.png"]) { background: #ffffff !important; padding: 10px !important; }
-img[src="https://logos.myepg.top/Armenia/ArmeniaTV.am.png"] { background: #10151e !important; padding: 10px !important; object-fit: contain !important; }
-.kinoka-channel-poster:has(img[src="https://logos.myepg.top/Armenia/ArmeniaTV.am.png"]) { background: #10151e !important; padding: 10px !important; }
+img[src="https://logos.myepg.top/Armenia/ArmeniaTV.am.png"] { background: #ffffff !important; padding: 10px !important; object-fit: contain !important; }
+.kinoka-channel-poster:has(img[src="https://logos.myepg.top/Armenia/ArmeniaTV.am.png"]) { background: #ffffff !important; padding: 10px !important; }
 img[src="https://www.fastmedia.am/images/fastsports-logo.svg"] { background: #ffffff !important; padding: 10px !important; object-fit: contain !important; }
 .kinoka-channel-poster:has(img[src="https://www.fastmedia.am/images/fastsports-logo.svg"]) { background: #ffffff !important; padding: 10px !important; }
 img[src="https://i.ibb.co/RTXcBqtH/Shoghakat-TV-min-If0xsu6.png"] { background: #ffffff !important; padding: 10px !important; object-fit: contain !important; }
 .kinoka-channel-poster:has(img[src="https://i.ibb.co/RTXcBqtH/Shoghakat-TV-min-If0xsu6.png"]) { background: #ffffff !important; padding: 10px !important; }
 img[src="https://logos.myepg.top/Armenia/ARTN.am.png"] { background: #ffffff !important; padding: 10px !important; object-fit: contain !important; }
 .kinoka-channel-poster:has(img[src="https://logos.myepg.top/Armenia/ARTN.am.png"]) { background: #ffffff !important; padding: 10px !important; }
-img[src="https://logos.myepg.top/Armenia/ATVKinoman.am.png"] { background: #10151e !important; padding: 10px !important; object-fit: contain !important; }
-.kinoka-channel-poster:has(img[src="https://logos.myepg.top/Armenia/ATVKinoman.am.png"]) { background: #10151e !important; padding: 10px !important; }
-img[src="https://logos.myepg.top/Armenia/5TV.am.png"] { background: #10151e !important; padding: 10px !important; object-fit: contain !important; }
-.kinoka-channel-poster:has(img[src="https://logos.myepg.top/Armenia/5TV.am.png"]) { background: #10151e !important; padding: 10px !important; }
-img[src="https://logos.myepg.top/Armenia/DeltaTV.am.png"] { background: #10151e !important; padding: 10px !important; object-fit: contain !important; }
-.kinoka-channel-poster:has(img[src="https://logos.myepg.top/Armenia/DeltaTV.am.png"]) { background: #10151e !important; padding: 10px !important; }
-img[src="https://commons.wikimedia.org/wiki/Special:FilePath/USArmenia_logo.png"] { background: #10151e !important; padding: 10px !important; object-fit: contain !important; }
-.kinoka-channel-poster:has(img[src="https://commons.wikimedia.org/wiki/Special:FilePath/USArmenia_logo.png"]) { background: #10151e !important; padding: 10px !important; }
+img[src="https://logos.myepg.top/Armenia/ATVKinoman.am.png"] { background: #ffffff !important; padding: 10px !important; object-fit: contain !important; }
+.kinoka-channel-poster:has(img[src="https://logos.myepg.top/Armenia/ATVKinoman.am.png"]) { background: #ffffff !important; padding: 10px !important; }
+img[src="https://logos.myepg.top/Armenia/5TV.am.png"] { background: #9e0d25 !important; padding: 10px !important; object-fit: contain !important; }
+.kinoka-channel-poster:has(img[src="https://logos.myepg.top/Armenia/5TV.am.png"]) { background: #9e0d25 !important; padding: 10px !important; }
+img[src="https://logos.myepg.top/Armenia/DeltaTV.am.png"] { background: #ffffff !important; padding: 10px !important; object-fit: contain !important; }
+.kinoka-channel-poster:has(img[src="https://logos.myepg.top/Armenia/DeltaTV.am.png"]) { background: #ffffff !important; padding: 10px !important; }
+img[src="https://commons.wikimedia.org/wiki/Special:FilePath/USArmenia_logo.png"] { background: #ffffff !important; padding: 10px !important; object-fit: contain !important; }
+.kinoka-channel-poster:has(img[src="https://commons.wikimedia.org/wiki/Special:FilePath/USArmenia_logo.png"]) { background: #ffffff !important; padding: 10px !important; }
 img[src="https://logos.myepg.top/Armenia/H2.am.png"] { background: #00adee !important; padding: 10px !important; object-fit: contain !important; }
 .kinoka-channel-poster:has(img[src="https://logos.myepg.top/Armenia/H2.am.png"]) { background: #00adee !important; padding: 10px !important; }
 img[src="https://i.ibb.co/8nz5kZMY/images-2-1.png"] { background: #ffffff !important; padding: 10px !important; object-fit: contain !important; }
 .kinoka-channel-poster:has(img[src="https://i.ibb.co/8nz5kZMY/images-2-1.png"]) { background: #ffffff !important; padding: 10px !important; }
 img[src="https://static.tildacdn.com/tild3336-6534-4333-b366-396137313864/TV1000action.svg"] { background: #e04242 !important; padding: 0px !important; object-fit: contain !important; }
 .kinoka-channel-poster:has(img[src="https://static.tildacdn.com/tild3336-6534-4333-b366-396137313864/TV1000action.svg"]) { background: #e04242 !important; padding: 0px !important; }
-img[src="https://logos.myepg.top/Armenia/ATVBazmoc.am.png"] { background: #10151e !important; padding: 10px !important; object-fit: contain !important; }
-.kinoka-channel-poster:has(img[src="https://logos.myepg.top/Armenia/ATVBazmoc.am.png"]) { background: #10151e !important; padding: 10px !important; }
+img[src="https://logos.myepg.top/Armenia/ATVBazmoc.am.png"] { background: #ffffff !important; padding: 10px !important; object-fit: contain !important; }
+.kinoka-channel-poster:has(img[src="https://logos.myepg.top/Armenia/ATVBazmoc.am.png"]) { background: #ffffff !important; padding: 10px !important; }
 img[src="https://i.ibb.co/Qv1S72SW/kinosemya-256.png"] { background: #ffffff !important; padding: 8px !important; object-fit: contain !important; }
 .kinoka-channel-poster:has(img[src="https://i.ibb.co/Qv1S72SW/kinosemya-256.png"]) { background: #ffffff !important; padding: 8px !important; }
 img[src="https://i.ibb.co/PsY6zX1d/1630496274460.jpg"] { background: #ffffff !important; padding: 8px !important; object-fit: contain !important; }
@@ -671,12 +671,12 @@ img[src="https://i.ibb.co/Pvghv8fJ/images-4-1.png"] { background: #ffffff !impor
 .kinoka-channel-poster:has(img[src="https://i.ibb.co/Pvghv8fJ/images-4-1.png"]) { background: #ffffff !important; padding: 10px !important; }
 img[src="https://i.ibb.co/rfFH96mx/AQAClz-Fgd-CXaq-BU-ny-CCWTOq-Tz-KFcguw-XQo-ZVWFAY37f-oz-WZFpqn-VYmgi2-QOj-MNk8a5-Uu09o-NISyu1o2bn-Upj.webp"] { background: #ffffff !important; padding: 8px !important; object-fit: contain !important; }
 .kinoka-channel-poster:has(img[src="https://i.ibb.co/rfFH96mx/AQAClz-Fgd-CXaq-BU-ny-CCWTOq-Tz-KFcguw-XQo-ZVWFAY37f-oz-WZFpqn-VYmgi2-QOj-MNk8a5-Uu09o-NISyu1o2bn-Upj.webp"]) { background: #ffffff !important; padding: 8px !important; }
-img[src="https://iptvx.one/picons/nashe-novoe-kino.png"] { background: #10151e !important; padding: 10px !important; object-fit: contain !important; }
-.kinoka-channel-poster:has(img[src="https://iptvx.one/picons/nashe-novoe-kino.png"]) { background: #10151e !important; padding: 10px !important; }
+img[src="https://kt.server-img.lfstrm.tv/images/channel_logos/logo_5ef60cec81dc46653b569ef3.png"] { background: #ffffff !important; padding: 10px !important; object-fit: contain !important; }
+.kinoka-channel-poster:has(img[src="https://kt.server-img.lfstrm.tv/images/channel_logos/logo_5ef60cec81dc46653b569ef3.png"]) { background: #ffffff !important; padding: 10px !important; }
 img[src="https://logos.myepg.top/Armenia/KentronTV.am.png"] { background: #ffffff !important; padding: 10px !important; object-fit: contain !important; }
 .kinoka-channel-poster:has(img[src="https://logos.myepg.top/Armenia/KentronTV.am.png"]) { background: #ffffff !important; padding: 10px !important; }
-img[src="https://imgsharehub.com/i/bixpl67k.webp"] { background: #1a1830 !important; padding: 10px !important; object-fit: contain !important; }
-.kinoka-channel-poster:has(img[src="https://imgsharehub.com/i/bixpl67k.webp"]) { background: #1a1830 !important; padding: 10px !important; }
+img[src="https://logo-teka.com/wp-content/uploads/2025/09/smotrim-icon-logo.png"] { background: #ffffff !important; padding: 10px !important; object-fit: contain !important; }
+.kinoka-channel-poster:has(img[src="https://logo-teka.com/wp-content/uploads/2025/09/smotrim-icon-logo.png"]) { background: #ffffff !important; padding: 10px !important; }
 img[src="https://imgsharehub.com/i/aotb51ye.webp"] { background: #ffffff !important; padding: 10px !important; object-fit: contain !important; }
 .kinoka-channel-poster:has(img[src="https://imgsharehub.com/i/aotb51ye.webp"]) { background: #ffffff !important; padding: 10px !important; }
 img[src="https://logos.myepg.top/Armenia/AMGATV.am.png"] { background: #10151e !important; padding: 10px !important; object-fit: contain !important; }
