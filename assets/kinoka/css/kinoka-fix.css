@@ -599,3 +599,14 @@ aside.col-side .kn-nav-menu a.kn-nav-head:hover {
 aside.col-side .kn-nav-subbox {
   display: none !important;
 }
+
+/* Full-bleed brand red background for viju TV1000 action */
+img[src*="TV1000action.svg"] {
+  background: #e04242 !important;
+  padding: 0 !important;
+  object-fit: contain !important;
+}
+.kinoka-channel-poster:has(img[src*="TV1000action.svg"]) {
+  background: #e04242 !important;
+  padding: 0 !important;
+}
